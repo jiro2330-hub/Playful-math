@@ -424,6 +424,260 @@
     // ---- 만유인력 (공책 손그림) ----
     // ---- 덧셈과 뺄셈 (공책 손그림) ----
     // ---- 분수 (공책 손그림) ----
+    // ---- 소수 (공책 손그림) ----
+    'dc-intro'() {
+      const X = v => 70 + (v - 9.5) * 1500;
+      return SK(206, '100 m 기록 9.58초와 9.63초. 0.05초 차이로 금메달과 은메달이 갈린다. 1보다 작은 양을 정확히 쓰려면 소수가 필요하다', `
+        <path class="art-pen" d="M50 140 H330" stroke-width="2"/>
+        ${[9.5, 9.55, 9.6, 9.65].map(v => `<path class="art-pen" d="M${X(v)} 134 v12" stroke-width="1.6"/>`).join('')}
+        ${[9.51, 9.52, 9.53, 9.54, 9.56, 9.57, 9.58, 9.59, 9.61, 9.62, 9.63, 9.64].map(v => `<path class="art-pen" d="M${X(v).toFixed(1)} 137 v6" stroke-width="1"/>`).join('')}
+        <path class="art-accent-line" d="M${X(9.58)} 140 V86" stroke-width="2.4"/><path class="art-hl" d="M${X(9.63)} 140 V106" stroke-width="2.4"/>
+        <path class="art-bad-line" d="M${X(9.58)} 170 H${X(9.63)} M${X(9.58)} 164 v12 M${X(9.63)} 164 v12" stroke-width="2"/>`, `
+        <text class="art-hand" x="40" y="28" font-size="13.5">0.05초가 메달 색을 가른다</text>
+        ${[9.5, 9.55, 9.6, 9.65].map(v => `<text class="art-hand" x="${X(v)}" y="158" font-size="10" text-anchor="middle">${v.toFixed(2)}</text>`).join('')}
+        <text class="art-hand-accent" x="${X(9.58)}" y="78" font-size="12" font-weight="800" text-anchor="middle">금 9.58초</text>
+        <text class="art-hand" x="${X(9.63)}" y="98" font-size="11" font-weight="800" text-anchor="middle">은 9.63초</text>
+        <text class="art-hand-bad" x="${(X(9.58) + X(9.63)) / 2}" y="192" font-size="11" font-weight="800" text-anchor="middle">0.05초</text>`);
+    },
+    'dc-p-tenth'() {
+      const g = 13, x0 = 60, y0 = 50;
+      return SK(196, '1을 10등분한 한 칸이 0.1(1/10), 그 한 칸을 다시 10등분한 한 칸이 0.01(1/100). 오른쪽으로 한 자리 갈 때마다 1/10', `
+        ${BAR(x0, y0, 130, 130, 1, 1, 'hl')}
+        ${BAR(200, y0, 130, 130, 10, 1, 'ac')}
+        <rect x="200" y="${y0}" width="13" height="13" fill="${FILL.bad}" fill-opacity="0.5"/>
+        <path class="art-pen" d="${Array.from({ length: 9 }, (_, i) => `M200 ${y0 + (i + 1) * 13} h13`).join(' ')}" stroke-width="0.8"/>`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">1 → 0.1 → 0.01</text>
+        <text class="art-hand" x="125" y="120" font-size="16" font-weight="800" text-anchor="middle">1</text>
+        <text class="art-hand-accent" x="265" y="196" font-size="11" font-weight="800" text-anchor="middle">한 줄 0.1 = 1/10</text>
+        <text class="art-hand-bad" x="218" y="${y0 + 10}" font-size="9" font-weight="800">← 0.01</text>`);
+    },
+    'dc-p-same'() {
+      return SK(186, '0.5는 0.1이 5개, 0.50은 0.01이 50개. 칠한 넓이가 같으니 두 수는 같다', `
+        ${BAR(60, 56, 260, 26, 10, 5, 'hl')}
+        ${BAR(60, 106, 260, 26, 100, 50, 'ac')}`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">0.5 = 0.50</text>
+        <text class="art-hand" x="60" y="98" font-size="11" font-weight="800">0.5 = 0.1이 5개</text>
+        <text class="art-hand-accent" x="60" y="150" font-size="11" font-weight="800">0.50 = 0.01이 50개</text>
+        <path class="art-pen" d="M190 50 V140" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <text class="art-hand" x="40" y="174" font-size="10">과학에서 0.50은 "둘째 자리까지 쟀다"는 뜻을 담기도</text>`);
+    },
+    'dc-p-compare'() {
+      return SK(186, '0.8과 0.75: 소수 첫째 자리 8 > 7이라 0.8이 크다. 자릿수가 많다고 큰 것이 아니다', `
+        ${BAR(60, 56, 260, 26, 10, 8, 'hl')}
+        ${BAR(60, 106, 260, 26, 20, 15, 'ac')}`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">0.8 vs 0.75</text>
+        <text class="art-hand" x="326" y="74" font-size="12" font-weight="800">0.8</text>
+        <text class="art-hand-accent" x="326" y="124" font-size="12" font-weight="800">0.75</text>
+        <text class="art-hand" x="40" y="162" font-size="11">첫째 자리부터: 8 > 7 → 0.8이 더 크다</text>
+        <text class="art-hand-bad" x="40" y="180" font-size="10.5">자릿수가 많다고 큰 게 아니다</text>`);
+    },
+    'dc-p-align'() {
+      return SK(186, '1.5 + 0.25: 소수점을 세로로 맞추면 일의 자리, 0.1의 자리, 0.01의 자리가 나란히 서서 같은 자리끼리 더할 수 있다. 1.75', `
+        <path class="art-accent-line" d="M151 52 V148" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <path class="art-pen" d="M100 122 h110" stroke-width="2"/>`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">소수점을 맞춰 세운다</text>
+        <text class="art-hand" x="140" y="76" font-size="20" font-weight="800" text-anchor="end">1</text><text class="art-hand-accent" x="151" y="76" font-size="20" font-weight="800" text-anchor="middle">.</text><text class="art-hand" x="162" y="76" font-size="20" font-weight="800">5</text>
+        <text class="art-hand" x="110" y="110" font-size="20" font-weight="800">+</text>
+        <text class="art-hand" x="140" y="110" font-size="20" font-weight="800" text-anchor="end">0</text><text class="art-hand-accent" x="151" y="110" font-size="20" font-weight="800" text-anchor="middle">.</text><text class="art-hand" x="162" y="110" font-size="20" font-weight="800">25</text>
+        <text class="art-hand-accent" x="140" y="146" font-size="20" font-weight="800" text-anchor="end">1</text><text class="art-hand-accent" x="151" y="146" font-size="20" font-weight="800" text-anchor="middle">.</text><text class="art-hand-accent" x="162" y="146" font-size="20" font-weight="800">75</text>
+        <text class="art-hand" x="230" y="76" font-size="10.5">일 | 0.1 | 0.01</text>
+        <text class="art-hand" x="230" y="96" font-size="10.5">같은 자리끼리</text>
+        <text class="art-hand" x="230" y="112" font-size="10.5">세로로 나란히</text>`);
+    },
+    'dc-f-stevin'() {
+      return SK(176, '스테빈은 소수점 대신 숫자 뒤에 동그라미 번호를 붙여 자리를 표시했다. 2.35를 2⓪ 3① 5②처럼 썼다', `
+        ${[[90, '0'], [150, '1'], [210, '2']].map(c => `<circle class="art-accent-line" cx="${c[0] + 18}" cy="72" r="9" stroke-width="1.8"/>`).join('')}`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">소수점 이전의 소수 (스테빈)</text>
+        ${[[90, '2', '0'], [150, '3', '1'], [210, '5', '2']].map(c => `<text class="art-hand" x="${c[0]}" y="92" font-size="24" font-weight="800">${c[1]}</text><text class="art-hand-accent" x="${c[0] + 18}" y="76" font-size="11" font-weight="800" text-anchor="middle">${c[2]}</text>`).join('')}
+        <text class="art-hand" x="260" y="90" font-size="15" font-weight="800">= 2.35</text>
+        <text class="art-hand" x="40" y="140" font-size="10.5">⓪ 일의 자리, ① 1/10 자리, ② 1/100 자리</text>`);
+    },
+    'dc-f-small'() {
+      return SK(186, '쌀 한 톨은 약 0.02 g, 머리카락 굵기는 약 0.07 mm. 아주 작은 양을 말할 때 소수가 필요하다', `
+        <ellipse class="art-hl" cx="100" cy="90" rx="22" ry="11" stroke-width="2.4"/>
+        <path class="art-accent-line" d="M200 60 q40 30 120 50" stroke-width="2.2"/>
+        <path class="art-pen" d="M240 100 v24 M254 102 v24" stroke-width="1.2"/>`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">아주 작은 양</text>
+        <text class="art-hand" x="100" y="136" font-size="11" text-anchor="middle">쌀 한 톨</text>
+        <text class="art-hand" x="100" y="156" font-size="12" font-weight="800" text-anchor="middle">약 0.02 g</text>
+        <text class="art-hand-accent" x="260" y="146" font-size="11" text-anchor="middle">머리카락 굵기</text>
+        <text class="art-hand-accent" x="260" y="166" font-size="12" font-weight="800" text-anchor="middle">약 0.07 mm</text>`);
+    },
+    'dc-f-bank'() {
+      const R = [['연 이자 3.0%', '1억 → 300만 원'], ['연 이자 3.1%', '1억 → 310만 원']];
+      return SK(186, '이자율 0.1%포인트 차이도 1억 원이면 1년에 10만 원 차이. 은행과 환율은 소수 넷째 자리 이상까지 계산하기도 한다', ``, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">작은 소수, 큰돈</text>
+        ${R.map((r, i) => `<text class="${i ? 'art-hand-accent' : 'art-hand'}" x="60" y="${74 + i * 28}" font-size="13" font-weight="800">${r[0]}</text><text class="${i ? 'art-hand-accent' : 'art-hand'}" x="190" y="${74 + i * 28}" font-size="12">${r[1]}</text>`).join('')}
+        <text class="art-hand-bad" x="60" y="144" font-size="11.5" font-weight="800">0.1% 차이 → 1년에 10만 원</text>
+        <text class="art-hand" x="60" y="166" font-size="10">환율 예: 1달러 = 1,398.2500원 (예시 숫자)</text>`);
+    },
+    // ---- 약수와 배수 (공책 손그림) ----
+    'dm-intro'() {
+      const X = m => 60 + m * 5.4;
+      return SK(196, '8분 버스와 12분 버스가 7시에 함께 출발하면, 8의 배수와 12의 배수가 처음 겹치는 24분 뒤(7시 24분)에 다시 함께 출발한다', `
+        <path class="art-pen" d="M56 80 H330 M56 146 H330" stroke-width="1.8"/>
+        ${[0, 8, 16, 24, 32, 40, 48].map(m => `<circle class="art-hl" cx="${X(m)}" cy="80" r="5" stroke-width="2"/>`).join('')}
+        ${[0, 12, 24, 36, 48].map(m => `<circle class="art-accent-line" cx="${X(m)}" cy="146" r="5" stroke-width="2"/>`).join('')}
+        ${[0, 24, 48].map(m => `<path class="art-bad-line" d="M${X(m)} 66 V160" stroke-width="1.8" stroke-dasharray="4 3"/>`).join('')}`, `
+        <text class="art-hand" x="40" y="28" font-size="13.5">언제 다시 함께 출발할까?</text>
+        <text class="art-hand" x="68" y="62" font-size="10.5">8분마다</text>
+        <text class="art-hand-accent" x="68" y="124" font-size="10.5">12분마다</text>
+        ${[0, 8, 16, 24, 32, 40, 48].map(m => `<text class="art-hand" x="${X(m)}" y="98" font-size="9" text-anchor="middle">${m}</text>`).join('')}
+        ${[0, 12, 24, 36, 48].map(m => `<text class="art-hand-accent" x="${X(m)}" y="164" font-size="9" text-anchor="middle">${m}</text>`).join('')}
+        <text class="art-hand-bad" x="${X(24)}" y="186" font-size="11" font-weight="800" text-anchor="middle">24분 뒤 함께!</text>`);
+    },
+    'dm-p-pairs'() {
+      const P = [[1, 12], [2, 6], [3, 4]];
+      return SK(196, '12 = 1 × 12 = 2 × 6 = 3 × 4. 약수를 하나 찾으면 짝도 약수. 같은 넓이 12인 직사각형 세 가지로 볼 수 있다', `
+        ${P.map((p, i) => { const s = 11; const x = [56, 210, 280][i], y = 50; return `${BAR(x, y, p[1] * s, p[0] * s, p[1], 0)}${p[0] > 1 ? `<path class="art-pen" d="${Array.from({ length: p[0] - 1 }, (_, k) => `M${x} ${y + (k + 1) * s} h${p[1] * s}`).join(' ')}" stroke-width="1"/>` : ''}`; }).join('')}`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">약수는 짝으로 나온다</text>
+        <text class="art-hand" x="122" y="80" font-size="11" font-weight="800" text-anchor="middle">1 × 12</text>
+        <text class="art-hand" x="243" y="90" font-size="11" font-weight="800" text-anchor="middle">2 × 6</text>
+        <text class="art-hand" x="302" y="110" font-size="11" font-weight="800" text-anchor="middle">3 × 4</text>
+        <text class="art-hand-accent" x="40" y="150" font-size="12" font-weight="800">12의 약수: 1, 2, 3 | 4, 6, 12</text>
+        <text class="art-hand" x="40" y="172" font-size="10.5">작은 쪽부터 찾다가 짝이 겹치면 멈춘다</text>`);
+    },
+    'dm-p-gcd'() {
+      return SK(196, '사탕 24개와 초콜릿 36개를 남김없이 똑같이 나눠 담으면 가장 많은 봉지는 최대공약수 12개, 봉지마다 사탕 2개와 초콜릿 3개', `
+        ${Array.from({ length: 12 }, (_, b) => { const x = 50 + (b % 6) * 48, y = 50 + Math.floor(b / 6) * 56; return `<path class="art-pen" d="M${x} ${y + 6} q19 -10 38 0 v34 h-38 z" stroke-width="1.6"/>${[0, 1].map(k => `<circle class="art-hl" cx="${x + 9 + k * 9}" cy="${y + 22}" r="3.5" stroke-width="1.6"/>`).join('')}${[0, 1, 2].map(k => `<path class="art-accent-line" d="M${x + 6 + k * 9} ${y + 30} h6 v6 h-6 z" stroke-width="1.4"/>`).join('')}`; }).join('')}`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">남김없이 똑같이 → 최대공약수</text>
+        <text class="art-hand" x="40" y="180" font-size="11">24와 36의 최대공약수 = 12봉지</text>
+        <text class="art-hand-accent" x="240" y="180" font-size="10.5" font-weight="800">봉지마다 ●2 ■3</text>`);
+    },
+    'dm-p-lcm'() {
+      const X = m => 50 + m * 10.5;
+      return SK(186, '8의 배수 8, 16, 24, 32…와 12의 배수 12, 24, 36… 중 처음 겹치는 24가 최소공배수. 다시 함께 만나는 때', `
+        <path class="art-pen" d="M46 80 H330 M46 130 H330" stroke-width="1.6"/>
+        ${[8, 16, 24].map((m, i) => `<path class="art-hl" d="M${X(m - 8)} 80 q${4 * 10.5} -26 ${8 * 10.5} 0" stroke-width="2"/>`).join('')}
+        ${[12, 24].map(m => `<path class="art-accent-line" d="M${X(m - 12)} 130 q${6 * 10.5} -30 ${12 * 10.5} 0" stroke-width="2"/>`).join('')}
+        <path class="art-bad-line" d="M${X(24)} 60 V146" stroke-width="2" stroke-dasharray="4 3"/>`, `
+        <text class="art-hand" x="40" y="28" font-size="13.5">다시 만나는 때 → 최소공배수</text>
+        ${[0, 8, 16, 24].map(m => `<text class="art-hand" x="${X(m)}" y="96" font-size="10" text-anchor="middle">${m}</text>`).join('')}
+        ${[0, 12, 24].map(m => `<text class="art-hand-accent" x="${X(m)}" y="146" font-size="10" text-anchor="middle">${m}</text>`).join('')}
+        <text class="art-hand-bad" x="${X(24) + 8}" y="70" font-size="11" font-weight="800">24</text>
+        <text class="art-hand" x="40" y="174" font-size="11">8과 12의 최소공배수 = 24</text>`);
+    },
+    'dm-p-product'() {
+      return SK(176, '12 × 18 = 216, 최대공약수 6 × 최소공배수 36 = 216. 두 수의 곱은 최대공약수와 최소공배수의 곱과 같다', ``, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">두 수의 곱 = 최대공약수 × 최소공배수</text>
+        <text class="art-hand" x="60" y="76" font-size="15" font-weight="800">12 × 18 = 216</text>
+        <text class="art-hand-accent" x="60" y="110" font-size="15" font-weight="800">6 × 36 = 216</text>
+        <text class="art-hand" x="230" y="76" font-size="10.5">두 수</text>
+        <text class="art-hand-accent" x="230" y="110" font-size="10.5">최대공약수 × 최소공배수</text>
+        <text class="art-hand" x="40" y="150" font-size="10.5">하나를 알면 다른 하나를 바로 구한다 (이유는 중학교 소인수분해)</text>`);
+    },
+    'dm-f-cicada'() {
+      const X = y => 50 + y * 3.8;
+      return SK(196, '17년 매미와 주기가 4년인 천적은 68년마다 겹치지만, 주기가 6년인 매미는 12년마다 겹친다. 13, 17 같은 소수 주기는 천적과 덜 만난다는 가설', `
+        <path class="art-pen" d="M46 80 H330 M46 140 H330" stroke-width="1.6"/>
+        ${[0, 17, 34, 51, 68].map(y => `<circle class="art-accent-line" cx="${X(y)}" cy="80" r="5" stroke-width="2"/>`).join('')}
+        ${Array.from({ length: 12 }, (_, k) => k * 6).filter(y => y <= 70).map(y => `<circle class="art-hl" cx="${X(y)}" cy="140" r="4" stroke-width="1.8"/>`).join('')}
+        ${Array.from({ length: 18 }, (_, k) => k * 4).filter(y => y <= 70).map(y => `<path class="art-bad-line" d="M${X(y)} 104 v12" stroke-width="1.6"/>`).join('')}
+        <path class="art-pen" d="M46 110 H330" stroke-width="1" stroke-dasharray="3 3"/>`, `
+        <text class="art-hand" x="40" y="28" font-size="13.5">소수 주기 매미 (가설)</text>
+        <text class="art-hand-accent" x="46" y="66" font-size="10.5" font-weight="800">17년 매미: 68년마다 천적과 겹침</text>
+        <text class="art-hand-bad" x="250" y="126" font-size="9.5">천적: 4년마다</text>
+        <text class="art-hand" x="46" y="164" font-size="10.5">6년 매미였다면: 12년마다 겹침</text>
+        <text class="art-hand" x="40" y="188" font-size="10">(숫자는 이해를 위한 예시)</text>`);
+    },
+    'dm-f-perfect'() {
+      return SK(186, '완전수는 자기를 뺀 약수의 합이 자기 자신인 수: 6 = 1 + 2 + 3, 28 = 1 + 2 + 4 + 7 + 14. 다음은 496, 8128, 33550336. 홀수 완전수가 있는지는 아무도 모른다', ``, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">완전수: 약수의 합 = 자기 자신</text>
+        <text class="art-hand-accent" x="60" y="70" font-size="15" font-weight="800">6 = 1 + 2 + 3</text>
+        <text class="art-hand-accent" x="60" y="100" font-size="15" font-weight="800">28 = 1 + 2 + 4 + 7 + 14</text>
+        <text class="art-hand" x="60" y="132" font-size="12">496, 8128, 33550336, …</text>
+        <text class="art-hand-bad" x="60" y="164" font-size="11" font-weight="800">홀수 완전수? 아직 아무도 모른다</text>`);
+    },
+    'dm-f-birthday'() {
+      const D = ['월', '화', '수', '목', '금', '토', '일'];
+      return SK(176, '365 ÷ 7 = 52 … 1. 1년은 52주 하고 1일이라, 올해 생일이 월요일이면 내년 생일은 대개 화요일(윤년이면 이틀 밀림)', `
+        ${D.map((d, i) => `<path class="${i === 0 ? 'art-hl' : i === 1 ? 'art-accent-line' : 'art-pen'}" d="M${60 + i * 38} 60 h32 v32 h-32 z" stroke-width="${i < 2 ? 2.4 : 1.6}"/>`).join('')}
+        <path class="art-accent-line" d="M76 100 q19 16 38 0 M108 96 l6 4 -6 6" stroke-width="2"/>`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">생일 요일이 하루씩 밀린다</text>
+        ${D.map((d, i) => `<text class="${i === 1 ? 'art-hand-accent' : 'art-hand'}" x="${76 + i * 38}" y="82" font-size="12" font-weight="800" text-anchor="middle">${d}</text>`).join('')}
+        <text class="art-hand" x="40" y="136" font-size="11">365 ÷ 7 = 52 … 1 → 52주 + 1일</text>
+        <text class="art-hand-accent" x="40" y="158" font-size="10.5" font-weight="800">윤년(366일)이면 이틀</text>`);
+    },
+    // ---- 혼합 계산의 순서 (공책 손그림) ----
+    'oo-intro'() {
+      return SK(196, '2 + 3 × 4를 앞에서부터 계산하면 5 × 4 = 20, 약속대로 곱셈 먼저 하면 2 + 12 = 14. 기본 계산기와 공학용 계산기의 답이 다를 수 있다', `
+        <path class="art-pen" d="M60 60 h100 v110 h-100 z" stroke-width="2.2"/><path class="art-hl" d="M200 60 h100 v110 h-100 z" stroke-width="2.4"/>
+        <path class="art-pen" d="M70 70 h80 v24 h-80 z M210 70 h80 v24 h-80 z" stroke-width="1.6"/>
+        ${[0, 1, 2].map(r => [0, 1, 2].map(c => `<path class="art-pen" d="M${72 + c * 26} ${104 + r * 20} h20 v14 h-20 z M${212 + c * 26} ${104 + r * 20} h20 v14 h-20 z" stroke-width="1"/>`).join('')).join('')}`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">2 + 3 × 4 = ?</text>
+        <text class="art-hand-bad" x="146" y="88" font-size="15" font-weight="800" text-anchor="end">20</text>
+        <text class="art-hand-accent" x="286" y="88" font-size="15" font-weight="800" text-anchor="end">14</text>
+        <text class="art-hand" x="110" y="188" font-size="10.5" text-anchor="middle">앞에서부터: 5 × 4</text>
+        <text class="art-hand-accent" x="250" y="188" font-size="10.5" font-weight="800" text-anchor="middle">곱셈 먼저: 2 + 12</text>`);
+    },
+    'oo-p-mul'() {
+      return SK(186, '2 + 3 × 4는 "2와, 3이 4묶음". 3 × 4 = 3 + 3 + 3 + 3이 한 덩어리라서 먼저 계산해 2 + 12 = 14', `
+        ${[0, 1].map(k => `<circle class="art-hl" cx="${66 + k * 16}" cy="96" r="6" stroke-width="2"/>`).join('')}
+        ${[0, 1, 2, 3].map(g => `<path class="art-accent-line" d="M${116 + g * 54} 78 h46 v36 h-46 z" stroke-width="1.8"/>${[0, 1, 2].map(k => `<circle class="art-accent-line" cx="${126 + g * 54 + k * 13}" cy="96" r="5" stroke-width="1.8"/>`).join('')}`).join('')}`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">곱셈은 한 덩어리</text>
+        <text class="art-hand" x="74" y="134" font-size="11" text-anchor="middle">2</text>
+        <text class="art-hand" x="100" y="102" font-size="16" font-weight="800" text-anchor="middle">+</text>
+        <text class="art-hand-accent" x="221" y="134" font-size="11" font-weight="800" text-anchor="middle">3이 4묶음 = 12</text>
+        <text class="art-hand-accent" x="40" y="168" font-size="13" font-weight="800">2 + 12 = 14</text>`);
+    },
+    'oo-p-left'() {
+      return SK(186, '12 ÷ 3 × 2는 앞에서부터 (12 ÷ 3) × 2 = 8. 뒤를 먼저 하면 12 ÷ (3 × 2) = 2로 다른 답이 나온다', ``, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">같은 등급끼리는 앞에서부터</text>
+        <text class="art-hand" x="60" y="70" font-size="16" font-weight="800">12 ÷ 3 × 2</text>
+        <text class="art-hand-accent" x="60" y="108" font-size="14" font-weight="800">(12 ÷ 3) × 2 = 8 ✓</text>
+        <text class="art-hand-bad" x="60" y="140" font-size="14" font-weight="800" text-decoration="line-through">12 ÷ (3 × 2) = 2</text>
+        <text class="art-hand" x="40" y="172" font-size="10.5">덧셈·뺄셈끼리도 앞에서부터</text>`);
+    },
+    'oo-p-why'() {
+      return SK(186, '영수증 계산이 사람마다 다르면 큰일이다. 2개에 3000원인 빵과 1개에 500원인 우유: 2 × 3000 + 500 = 6500원. 헷갈리면 괄호로 분명하게', `
+        <path class="art-pen" d="M70 44 h150 v130 l-10 -6 -10 6 -10 -6 -10 6 -10 -6 -10 6 -10 -6 -10 6 -10 -6 -10 6 -10 -6 -10 6 -10 -6 -10 6 z" stroke-width="2"/>
+        <path class="art-pen" d="M84 120 h122" stroke-width="1.2" stroke-dasharray="3 3"/>`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">모두가 같은 답을 얻어야</text>
+        <text class="art-hand" x="84" y="72" font-size="11">빵 3000 × 2</text>
+        <text class="art-hand" x="84" y="94" font-size="11">우유 500 × 1</text>
+        <text class="art-hand-accent" x="84" y="142" font-size="12" font-weight="800">합계 6,500원</text>
+        <text class="art-hand" x="236" y="80" font-size="10.5">2 × 3000 + 500</text>
+        <text class="art-hand-accent" x="236" y="100" font-size="10.5" font-weight="800">= 6500 ✓</text>
+        <text class="art-hand-bad" x="236" y="124" font-size="10.5">2 × 3500 ✗</text>
+        <text class="art-hand" x="236" y="150" font-size="10">헷갈리면 괄호!</text>`);
+    },
+    'oo-p-swap'() {
+      return SK(176, '곱셈끼리는 순서를 바꿔도 된다. 25 × 7 × 4 = 25 × 4 × 7 = 100 × 7 = 700. 짝을 맞추면 암산이 쉽다', `
+        <path class="art-accent-line" d="M84 82 q60 -36 120 0" stroke-width="2" stroke-dasharray="5 4"/>`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">곱셈끼리는 짝 맞추기</text>
+        <text class="art-hand" x="60" y="104" font-size="16" font-weight="800">25 × 7 × 4</text>
+        <text class="art-hand-accent" x="60" y="136" font-size="16" font-weight="800">= (25 × 4) × 7 = 700</text>
+        <text class="art-hand" x="240" y="104" font-size="10.5">25 × 4 = 100</text>`);
+    },
+    'oo-f-pemdas'() {
+      const R = [['P', '괄호', 'Parentheses'], ['E', '지수', 'Exponents'], ['MD', '곱셈·나눗셈', '앞에서부터'], ['AS', '덧셈·뺄셈', '앞에서부터']];
+      return SK(186, '영어권에서는 계산 순서를 PEMDAS로 외운다: 괄호, 지수, 곱셈·나눗셈, 덧셈·뺄셈', `
+        ${R.map((r, i) => `<path class="${i === 0 ? 'art-accent-line' : 'art-hl'}" d="M60 ${44 + i * 32} h40 v26 h-40 z" stroke-width="2"/>`).join('')}`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">PEMDAS</text>
+        ${R.map((r, i) => `<text class="${i === 0 ? 'art-hand-accent' : 'art-hand'}" x="80" y="${62 + i * 32}" font-size="13" font-weight="800" text-anchor="middle">${r[0]}</text><text class="art-hand" x="116" y="${62 + i * 32}" font-size="11" font-weight="800">${i + 1}. ${r[1]}</text><text class="art-hand" x="230" y="${62 + i * 32}" font-size="10">${r[2]}</text>`).join('')}`);
+    },
+    'oo-f-divide'() {
+      return SK(176, '대학 이상에서는 ÷ 기호 대신 분수 꼴로 써서 순서의 애매함을 없앤다. 8 ÷ 2는 8/2', ``, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">÷ 대신 분수로</text>
+        <text class="art-hand" x="70" y="96" font-size="20" font-weight="800">8 ÷ 2</text>
+        <text class="art-hand" x="160" y="96" font-size="20">→</text>
+        <text class="art-hand-accent" x="230" y="80" font-size="18" font-weight="800" text-anchor="middle">8</text>
+        <path d="M210 88 h40" stroke="currentColor" class="art-accent-line" stroke-width="2"/>
+        <text class="art-hand-accent" x="230" y="110" font-size="18" font-weight="800" text-anchor="middle">2</text>
+        <text class="art-hand" x="40" y="150" font-size="10.5">무엇을 무엇으로 나누는지 한눈에 보인다</text>`);
+    },
+    'oo-f-phone'() {
+      return SK(186, '휴대폰을 세로로 들면 기본 계산기(앞에서부터 20일 수 있음), 가로로 돌리면 공학용 계산기로 바뀌어 2 + 3 × 4를 14로 계산하는 경우가 많다', `
+        <path class="art-pen" d="M70 44 h50 v100 h-50 z" stroke-width="2.4"/>
+        <path class="art-hl" d="M190 74 h130 v62 h-130 z" stroke-width="2.4"/>
+        <path class="art-pen" d="M136 94 q20 -20 40 0 M170 88 l6 6 -8 2" stroke-width="2"/>`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">돌리면 바뀌는 계산기</text>
+        <text class="art-hand" x="95" y="80" font-size="11" text-anchor="middle">기본</text>
+        <text class="art-hand-bad" x="95" y="110" font-size="15" font-weight="800" text-anchor="middle">20?</text>
+        <text class="art-hand" x="255" y="98" font-size="11" text-anchor="middle">공학용</text>
+        <text class="art-hand-accent" x="255" y="124" font-size="15" font-weight="800" text-anchor="middle">14</text>
+        <text class="art-hand" x="40" y="172" font-size="10">기기마다 다를 수 있음</text>`);
+    },
     'fb-intro'() {
       return SK(206, '피자 한 판을 넷이 똑같이 나누면 한 사람 몫은 4조각 중 1조각, 1/4 판. 1 ÷ 4 = 1/4', `
         ${PIE(110, 112, 58, 4, 1, 'ac')}
