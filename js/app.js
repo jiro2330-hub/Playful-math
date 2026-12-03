@@ -438,6 +438,115 @@
     // ---- 함수의 극한과 연속 (공책 손그림) ----
     // ---- 힘의 합성과 평형 (공책 손그림) ----
     // ---- 일과 에너지 (공책 손그림) ----
+    'se-intro'() {
+      return SK(210, '몸에 쌓인 전하가 손가락에서 손잡이로 한꺼번에 튄다', `
+        <rect class="art-pen" x="250" y="40" width="80" height="160" stroke-width="2" fill="#fffdf6"/>
+        <circle class="art-pen" cx="264" cy="118" r="12" stroke-width="2.2" fill="${FILL.hl}"/>
+        <path class="art-pen" d="M276 118 h30" stroke-width="5" stroke-linecap="round"/>
+        <path class="art-pen" d="M60 150 Q120 140 170 128 L210 122 M60 170 Q120 160 175 142 L200 136 Q212 132 210 124" stroke-width="2.2" fill="none"/>
+        <path class="art-pen" d="M210 122 q6 -2 6 4" stroke-width="2" fill="none"/>
+        <path class="art-accent-line" d="M218 122 l8 -8 l2 10 l8 -8 l2 10 l8 -8" stroke-width="2.4" fill="none"/>
+        ${[[90, 155], [120, 150], [150, 142], [180, 135], [105, 168]].map(([x, y]) => `<text class="art-hand-bad" x="${x}" y="${y}" font-size="11" font-weight="800">−</text>`).join('')}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">따끔! 작은 번개</text>
+        <text class="art-hand-accent" x="214" y="100" font-size="10.5" font-weight="800">스파크</text>
+        <text class="art-hand" x="60" y="196" font-size="10">걷는 동안 쌓인 전하 (수천~수만 V)</text>
+        <text class="art-hand" x="290" y="62" font-size="10" text-anchor="middle">문</text>`);
+    },
+    'se-p-transfer'() {
+      return SK(206, '문지르면 전자가 털가죽에서 막대로 옮겨 간다 — 합은 그대로 0', `
+        <rect class="art-pen" x="60" y="70" width="200" height="26" rx="13" stroke-width="2" fill="${FILL.hl}" fill-opacity="0.4"/>
+        <path class="art-pen" d="M70 130 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 v34 h-200 z" stroke-width="2" fill="${FILL.ac}" fill-opacity="0.4"/>
+        <path class="art-accent-line" d="M150 128 V102 m-5 6 l5 -6 l5 6 M200 128 V102 m-5 6 l5 -6 l5 6" stroke-width="2" fill="none"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">전자가 옮겨 간다</text>
+        ${[90, 130, 170, 210, 240].map(x => `<text class="art-hand-bad" x="${x}" y="88" font-size="13" font-weight="800">−</text>`).join('')}
+        ${[90, 130, 170, 210, 240].map(x => `<text class="art-hand-accent" x="${x}" y="154" font-size="13" font-weight="800">+</text>`).join('')}
+        <text class="art-hand" x="272" y="88" font-size="10.5" font-weight="800">막대 (−)</text>
+        <text class="art-hand" x="272" y="154" font-size="10.5" font-weight="800">털가죽 (+)</text>
+        <text class="art-hand-accent" x="214" y="118" font-size="10">전자</text>
+        <text class="art-hand" x="60" y="190" font-size="10.5">(−5) + (+5) = 0 : 전하량 보존</text>`);
+    },
+    'se-p-force'() {
+      const ball = (x, y, s, cls) => `<circle class="${cls}" cx="${x}" cy="${y}" r="16" stroke-width="2" fill="${cls === 'art-bad-line' ? FILL.bad : FILL.ac}" fill-opacity="0.4"/>`;
+      const arr = (x1, x2, y) => `<path class="art-pen" d="M${x1} ${y} H${x2} m${x2 > x1 ? -7 : 7} -5 l${x2 > x1 ? 7 : -7} 5 l${x2 > x1 ? -7 : 7} 5" stroke-width="2" fill="none"/>`;
+      return SK(206, '같은 전하는 밀고 다른 전하는 당긴다 — 거리가 2배면 힘은 1/4', `
+        ${ball(110, 70, '+', 'art-accent-line')}${ball(190, 70, '+', 'art-accent-line')}${arr(92, 58, 70)}${arr(208, 242, 70)}
+        ${ball(110, 140, '+', 'art-accent-line')}${ball(190, 140, '−', 'art-bad-line')}${arr(128, 146, 140)}${arr(172, 154, 140)}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">밀고 당기는 힘</text>
+        <text class="art-hand" x="110" y="75" font-size="14" font-weight="800" text-anchor="middle">+</text>
+        <text class="art-hand" x="190" y="75" font-size="14" font-weight="800" text-anchor="middle">+</text>
+        <text class="art-hand" x="110" y="145" font-size="14" font-weight="800" text-anchor="middle">+</text>
+        <text class="art-hand" x="190" y="145" font-size="14" font-weight="800" text-anchor="middle">−</text>
+        <text class="art-hand" x="256" y="74" font-size="10.5" font-weight="800">밀어낸다</text>
+        <text class="art-hand" x="256" y="144" font-size="10.5" font-weight="800">당긴다</text>
+        <text class="art-hand-accent" x="60" y="190" font-size="10.5" font-weight="800">거리 2배 → 힘 1/4, 3배 → 1/9</text>`);
+    },
+    'se-p-induction'() {
+      return SK(206, '가까운 쪽에 반대 전하가 모여 끌려온다', `
+        <rect class="art-pen" x="232" y="40" width="20" height="150" stroke-width="2" fill="${FILL.hl}" fill-opacity="0.35"/>
+        <ellipse class="art-bad-line" cx="150" cy="104" rx="46" ry="54" stroke-width="2.2" fill="${FILL.bad}" fill-opacity="0.3"/>
+        <path class="art-pen" d="M150 158 q-6 12 0 24" stroke-width="1.6" fill="none"/>
+        <path class="art-accent-line" d="M200 104 H226 m-7 -5 l7 5 l-7 5" stroke-width="2" fill="none"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">풍선이 벽에 붙는 이유</text>
+        ${[80, 104, 128].map(y => `<text class="art-hand-bad" x="180" y="${y}" font-size="13" font-weight="800">−</text>`).join('')}
+        ${[80, 104, 128].map(y => `<text class="art-hand-accent" x="236" y="${y}" font-size="12" font-weight="800">+</text>`).join('')}
+        ${[80, 104, 128].map(y => `<text class="art-hand" x="246" y="${y + 10}" font-size="10">−</text>`).join('')}
+        <text class="art-hand" x="262" y="70" font-size="10">벽 (대전 안 됨)</text>
+        <text class="art-hand-accent" x="262" y="104" font-size="10" font-weight="800">가까운 쪽 (+)</text>
+        <text class="art-hand" x="262" y="138" font-size="10">먼 쪽 (−)</text>
+        <text class="art-hand-bad" x="70" y="196" font-size="10.5" font-weight="800">대전된 풍선 (−)</text>`);
+    },
+    'se-p-spark'() {
+      return SK(206, '습하면 전하가 새어 나가고, 건조하면 쌓였다가 한꺼번에 튄다', `
+        <path class="art-pen" d="M60 170 H170 M200 170 H310" stroke-width="1.6"/>
+        <rect class="art-hl" x="80" y="${170 - 30}" width="30" height="30" stroke-width="1.6" fill="${FILL.hl}" fill-opacity="0.4"/>
+        <rect class="art-bad-line" x="230" y="${170 - 110}" width="30" height="110" stroke-width="1.6" fill="${FILL.bad}" fill-opacity="0.4"/>
+        ${[[120, 120], [134, 104], [126, 88]].map(([x, y]) => `<circle class="art-hl" cx="${x}" cy="${y}" r="5" stroke-width="1.4" fill="none"/>`).join('')}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">여름과 겨울</text>
+        <text class="art-hand" x="95" y="190" font-size="10.5" font-weight="800" text-anchor="middle">습한 날</text>
+        <text class="art-hand" x="140" y="80" font-size="9.5">수증기가</text>
+        <text class="art-hand" x="140" y="92" font-size="9.5">전하를 빼냄</text>
+        <text class="art-hand" x="95" y="132" font-size="10" text-anchor="middle">수천 V</text>
+        <text class="art-hand-bad" x="245" y="190" font-size="10.5" font-weight="800" text-anchor="middle">건조한 날</text>
+        <text class="art-hand-bad" x="245" y="52" font-size="10" font-weight="800" text-anchor="middle">수만 V</text>`);
+    },
+    'se-f-lightning'() {
+      return SK(206, '구름 아래 (−)전하가 쌓여 수억 V가 되면 땅으로 방전된다', `
+        <path class="art-pen" d="M70 80 q-16 -30 20 -34 q14 -24 46 -10 q30 -18 52 8 q36 -4 34 26 q22 8 6 22 H78 q-22 -4 -8 -12 z" stroke-width="2" fill="${FILL.hl}" fill-opacity="0.35"/>
+        <path class="art-accent-line" d="M150 94 L136 124 L154 124 L132 168 L162 132 L144 132 L160 94" stroke-width="2" fill="${FILL.ac}" fill-opacity="0.7"/>
+        <path class="art-pen" d="M40 176 H330" stroke-width="2"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">번개 = 거대한 정전기</text>
+        ${[90, 120, 180, 210].map(x => `<text class="art-hand-bad" x="${x}" y="90" font-size="12" font-weight="800">−</text>`).join('')}
+        ${[90, 130, 200, 240].map(x => `<text class="art-hand-accent" x="${x}" y="194" font-size="12" font-weight="800">+</text>`).join('')}
+        <text class="art-hand" x="250" y="120" font-size="10">얼음 알갱이 충돌로</text>
+        <text class="art-hand" x="250" y="136" font-size="10">전자가 아래로</text>
+        <text class="art-hand-bad" x="250" y="156" font-size="10.5" font-weight="800">수억 V</text>`);
+    },
+    'se-f-gas'() {
+      return SK(206, '주유 전에 패드를 만져 몸의 정전기를 땅으로 빼낸다', `
+        <rect class="art-pen" x="70" y="50" width="70" height="130" rx="6" stroke-width="2" fill="#fffdf6"/>
+        <rect class="art-pen" x="82" y="64" width="46" height="26" stroke-width="1.6" fill="${FILL.hl}" fill-opacity="0.4"/>
+        <circle class="art-pen" cx="105" cy="130" r="13" stroke-width="2" fill="#333"/>
+        <path class="art-pen" d="M140 100 q30 0 40 30 v20" stroke-width="3" fill="none"/>
+        <path class="art-accent-line" d="M120 130 q30 -4 56 6" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>
+        <path class="art-pen" d="M105 143 V192 M90 192 h30 M95 198 h20" stroke-width="1.8"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">주유소 정전기 방지 패드</text>
+        <text class="art-hand-accent" x="190" y="104" font-size="10.5" font-weight="800">패드를 손으로 → 전하가 땅으로</text>
+        <text class="art-hand" x="190" y="130" font-size="10">휘발유 증기 근처</text>
+        <text class="art-hand" x="190" y="146" font-size="10">스파크를 막는다</text>
+        <text class="art-hand" x="126" y="196" font-size="9.5">땅</text>`);
+    },
+    'se-f-wrap'() {
+      return SK(206, '뜯을 때 대전된 랩이 그릇에 정전기 유도로 달라붙는다', `
+        <rect class="art-pen" x="50" y="56" width="120" height="30" rx="15" stroke-width="2" fill="${FILL.hl}" fill-opacity="0.35"/>
+        <path class="art-accent-line" d="M170 76 Q220 80 236 112" stroke-width="2" fill="none"/>
+        <path class="art-pen" d="M200 120 h110 l-14 60 h-82 z" stroke-width="2" fill="#fffdf6"/>
+        <path class="art-accent-line" d="M196 118 Q255 108 314 118" stroke-width="2.4" fill="none"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">랩이 착 붙는 이유</text>
+        ${[208, 236, 264, 292].map(x => `<text class="art-hand-bad" x="${x}" y="110" font-size="11" font-weight="800">−</text>`).join('')}
+        ${[212, 240, 268, 296].map(x => `<text class="art-hand-accent" x="${x}" y="134" font-size="11" font-weight="800">+</text>`).join('')}
+        <text class="art-hand" x="56" y="112" font-size="10">뜯을 때 대전</text>
+        <text class="art-hand" x="208" y="160" font-size="10">그릇 표면에 유도</text>`);
+    },
     'tl-intro'() {
       const Z = [[40, 115], [76, 99], [126, 131], [176, 99], [226, 131], [262, 115]];
       return SK(206, '코어와 클래딩의 경계에서 계속 전반사되며 빛이 갇혀 달린다', `

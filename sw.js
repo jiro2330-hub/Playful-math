@@ -1,6 +1,6 @@
 // 수학놀이 서비스 워커 — 오프라인 실행과 홈 화면 앱 지원
 // 배포할 때마다 VERSION 이 바뀌어 새 파일을 받는다.
-const VERSION = 'suhaknori-3adb2dd7';
+const VERSION = 'suhaknori-6b97df8f';
 const RUNTIME = 'suhaknori-runtime';
 const PRECACHE = [
   "./",
@@ -90,6 +90,7 @@ const PRECACHE = [
   "content/middle/physics/ohm.js",
   "content/middle/physics/reflection-refraction.js",
   "content/middle/physics/speed.js",
+  "content/middle/physics/static-electricity.js",
   "content/middle/physics/weight-mass.js",
   "content/middle/physics/work-energy.js",
   "content/middle/stats/counting-basic.js",
