@@ -1,6 +1,6 @@
 // 수학놀이 서비스 워커 — 오프라인 실행과 홈 화면 앱 지원
 // 배포할 때마다 VERSION 이 바뀌어 새 파일을 받는다.
-const VERSION = 'suhaknori-12369906';
+const VERSION = 'suhaknori-0bcae0a0';
 const RUNTIME = 'suhaknori-runtime';
 const PRECACHE = [
   "./",
@@ -43,9 +43,13 @@ const PRECACHE = [
   "content/high/math/bayes.js",
   "content/high/math/derivative.js",
   "content/high/math/exponential.js",
+  "content/high/math/function-composition.js",
   "content/high/math/function-limit.js",
   "content/high/math/integral.js",
+  "content/high/math/limit.js",
   "content/high/math/quadratic-formula.js",
+  "content/high/math/rational-function.js",
+  "content/high/math/sequence.js",
   "content/high/physics/circular-motion.js",
   "content/high/physics/energy-conservation.js",
   "content/high/physics/gravitation.js",
@@ -54,6 +58,7 @@ const PRECACHE = [
   "content/high/physics/projectile.js",
   "content/high/physics/uniform-acceleration.js",
   "content/middle/math/algebraic-expr.js",
+  "content/middle/math/constructions.js",
   "content/middle/math/coordinate.js",
   "content/middle/math/direct-inverse.js",
   "content/middle/math/exponent-laws.js",
@@ -65,9 +70,11 @@ const PRECACHE = [
   "content/middle/math/prime-factorization.js",
   "content/middle/math/pythagoras.js",
   "content/middle/math/quadratic-equation.js",
+  "content/middle/math/quadrilaterals.js",
   "content/middle/math/repeating-decimal.js",
   "content/middle/math/similarity.js",
   "content/middle/math/square-root.js",
+  "content/middle/math/triangle-properties.js",
   "content/middle/math/trig-ratio.js",
   "content/middle/physics/force-balance.js",
   "content/middle/physics/free-fall.js",

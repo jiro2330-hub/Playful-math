@@ -438,6 +438,897 @@
     // ---- 함수의 극한과 연속 (공책 손그림) ----
     // ---- 힘의 합성과 평형 (공책 손그림) ----
     // ---- 일과 에너지 (공책 손그림) ----
+    'cp-intro'() {
+      const box = (x, y, w, t, cls, fill) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="34" rx="8" stroke-width="1.8" fill="${fill}" fill-opacity="0.4"/>`;
+      return SK(200, '달러 → 수수료 → 환율 → 원화(합성함수). 거꾸로는 환율부터 되돌린다(역함수)', `
+        ${box(92, 62, 78, '', 'art-hl', FILL.hl)}${box(212, 62, 78, '', 'art-accent-line', FILL.ac)}
+        ${box(92, 134, 78, '', 'art-hl', FILL.hl)}${box(212, 134, 78, '', 'art-accent-line', FILL.ac)}
+        <path class="art-pen" d="M66 79 H88 M170 79 H208 M290 79 H316 M82 74 l6 5 l-6 5 M202 74 l6 5 l-6 5 M310 74 l6 5 l-6 5" stroke-width="1.8"/>
+        <path class="art-bad-line" d="M316 151 H294 M208 151 H174 M88 151 H64 M300 146 l-6 5 l6 5 M180 146 l-6 5 l6 5 M70 146 l-6 5 l6 5" stroke-width="1.8" stroke-dasharray="5 3"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">이어 붙이고, 거꾸로 돌리고</text>
+        <text class="art-hand" x="40" y="84" font-size="12" font-weight="800">$x</text>
+        <text class="art-hand" x="131" y="84" font-size="11" text-anchor="middle">× 1.01</text>
+        <text class="art-hand" x="251" y="84" font-size="11" text-anchor="middle">× 1400</text>
+        <text class="art-hand" x="320" y="84" font-size="12" font-weight="800">원</text>
+        <text class="art-hand" x="131" y="56" font-size="9.5" text-anchor="middle">g 수수료</text>
+        <text class="art-hand" x="251" y="56" font-size="9.5" text-anchor="middle">f 환율</text>
+        <text class="art-hand-bad" x="131" y="156" font-size="11" text-anchor="middle">÷ 1.01</text>
+        <text class="art-hand-bad" x="251" y="156" font-size="11" text-anchor="middle">÷ 1400</text>
+        <text class="art-hand" x="40" y="114" font-size="10">합성: f(g(x))</text>
+        <text class="art-hand-bad" x="40" y="190" font-size="10.5" font-weight="800">역함수: 마지막 기계(환율)부터 거꾸로</text>`);
+    },
+    'cp-p-machine'() {
+      const hop = (x, cls, fill) => `<path class="${cls}" d="M${x} 70 H${x + 80} L${x + 64} 118 H${x + 16} Z" stroke-width="1.8" fill="${fill}" fill-opacity="0.4"/>`;
+      return SK(196, 'x = 3 → g(x) = x² → 9 → f(x) = 2x + 1 → 19', `
+        ${hop(70, 'art-hl', FILL.hl)}${hop(206, 'art-accent-line', FILL.ac)}
+        <path class="art-pen" d="M110 40 V64 M104 58 l6 6 l6 -6 M110 124 V142 H186 V48 H246 V64 M240 58 l6 6 l6 -6 M246 124 V170 M240 164 l6 6 l6 -6" stroke-width="1.6"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">안쪽 기계부터</text>
+        <text class="art-hand" x="118" y="46" font-size="12" font-weight="800">3</text>
+        <text class="art-hand" x="110" y="98" font-size="12" text-anchor="middle">g: x²</text>
+        <text class="art-hand-accent" x="146" y="136" font-size="12" font-weight="800">9</text>
+        <text class="art-hand" x="246" y="98" font-size="12" text-anchor="middle">f: 2x + 1</text>
+        <text class="art-hand-accent" x="256" y="182" font-size="13" font-weight="800">19</text>
+        <text class="art-hand" x="40" y="186" font-size="10.5">(f ∘ g)(3) = f(g(3))</text>`);
+    },
+    'cp-p-order'() {
+      const B = (x, y, t, cls, fill) => `<rect class="${cls}" x="${x}" y="${y}" width="58" height="30" rx="7" stroke-width="1.6" fill="${fill}" fill-opacity="0.4"/>`;
+      return SK(196, '"두 배 → 1 더하기"는 2x + 1, "1 더하기 → 두 배"는 2x + 2', `
+        ${B(96, 52, '', 'art-hl', FILL.hl)}${B(190, 52, '', 'art-accent-line', FILL.ac)}
+        ${B(96, 122, '', 'art-accent-line', FILL.ac)}${B(190, 122, '', 'art-hl', FILL.hl)}
+        <path class="art-pen" d="M70 67 H92 M154 67 H186 M248 67 H272 M70 137 H92 M154 137 H186 M248 137 H272" stroke-width="1.6"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">순서를 바꾸면</text>
+        <text class="art-hand" x="50" y="72" font-size="12" font-weight="800">x</text>
+        <text class="art-hand" x="125" y="72" font-size="11.5" text-anchor="middle">g: ×2</text>
+        <text class="art-hand" x="219" y="72" font-size="11.5" text-anchor="middle">f: +1</text>
+        <text class="art-hand-accent" x="278" y="72" font-size="12" font-weight="800">2x + 1</text>
+        <text class="art-hand" x="50" y="142" font-size="12" font-weight="800">x</text>
+        <text class="art-hand" x="125" y="142" font-size="11.5" text-anchor="middle">f: +1</text>
+        <text class="art-hand" x="219" y="142" font-size="11.5" text-anchor="middle">g: ×2</text>
+        <text class="art-hand-bad" x="278" y="142" font-size="12" font-weight="800">2x + 2</text>
+        <text class="art-hand" x="96" y="100" font-size="10">f ∘ g</text>
+        <text class="art-hand" x="96" y="172" font-size="10">g ∘ f</text>
+        <text class="art-hand-bad" x="200" y="186" font-size="10.5" font-weight="800">f ∘ g ≠ g ∘ f</text>`);
+    },
+    'cp-p-inverse'() {
+      const L = [[90, 70], [90, 104], [90, 138]], Rr = [[250, 70], [250, 104], [250, 138]], lx = ['1', '2', '3'], ry = ['5', '7', '9'];
+      return SK(196, 'f: 1 → 5, 2 → 7, 3 → 9를 거꾸로 하면 f⁻¹: 5 → 1, 7 → 2, 9 → 3', `
+        <ellipse class="art-hl" cx="90" cy="104" rx="34" ry="58" stroke-width="1.8" fill="${FILL.hl}" fill-opacity="0.25"/>
+        <ellipse class="art-accent-line" cx="250" cy="104" rx="34" ry="58" stroke-width="1.8" fill="${FILL.ac}" fill-opacity="0.25"/>
+        ${L.map((p, i) => `<path class="art-pen" d="M${p[0] + 12} ${p[1] - 4} C150 ${p[1] - 18} 190 ${p[1] - 18} ${Rr[i][0] - 12} ${p[1] - 4} M${Rr[i][0] - 18} ${p[1] - 9} l6 5 l-7 3" stroke-width="1.5"/>
+        <path class="art-bad-line" d="M${Rr[i][0] - 12} ${p[1] + 5} C190 ${p[1] + 18} 150 ${p[1] + 18} ${p[0] + 12} ${p[1] + 5} M${p[0] + 18} ${p[1] + 1} l-6 4 l7 4" stroke-width="1.3" stroke-dasharray="4 3"/>`).join('')}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">되돌리는 함수</text>
+        ${L.map((p, i) => `<text class="art-hand" x="${p[0]}" y="${p[1] + 4}" font-size="12" font-weight="800" text-anchor="middle">${lx[i]}</text><text class="art-hand" x="${Rr[i][0]}" y="${Rr[i][1] + 4}" font-size="12" font-weight="800" text-anchor="middle">${ry[i]}</text>`).join('')}
+        <text class="art-hand" x="170" y="44" font-size="10.5" text-anchor="middle">f(x) = 2x + 3</text>
+        <text class="art-hand-bad" x="170" y="176" font-size="10.5" font-weight="800" text-anchor="middle">f⁻¹(x) = (x − 3)/2</text>
+        <text class="art-hand" x="292" y="190" font-size="9" text-anchor="end">일대일대응이라 되돌릴 수 있다</text>`);
+    },
+    'cp-p-mirror'() {
+      const O = [60, 190], u = 26, P = (x, y) => [O[0] + x * u, O[1] - y * u];
+      let a = '', b = '';
+      for (let t = 0; t <= 4.2; t += 0.1) { const p = P(t, t * t / 3); a += (a ? ' L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+      for (let t = 0; t <= 5.9; t += 0.1) { const p = P(t, Math.sqrt(3 * t)); b += (b ? ' L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+      const A = P(3.5, 3.5 * 3.5 / 3), B = P(3.5 * 3.5 / 3, 3.5);
+      return SK(210, '점 (a, b)와 (b, a)는 직선 y = x에 대해 대칭 → 역함수 그래프는 거울상', `
+        <path class="art-pen" d="M${O[0] - 10} ${O[1]} H${O[0] + 6.6 * u} M${O[0]} ${O[1] + 10} V${O[1] - 6.2 * u}" stroke-width="1.6"/>
+        <path class="art-pen" d="M${O[0]} ${O[1]} L${P(6.2, 6.2).join(' ')}" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <path class="art-hl" d="${a}" stroke-width="2.4"/>
+        <path class="art-accent-line" d="${b}" stroke-width="2.4"/>
+        <path class="art-pen" d="M${A.map(n => n.toFixed(1)).join(' ')} L${B.map(n => n.toFixed(1)).join(' ')}" stroke-width="1.1" stroke-dasharray="3 3"/>
+        <circle class="art-dot" cx="${A[0].toFixed(1)}" cy="${A[1].toFixed(1)}" r="3.6"/>
+        <circle class="art-dot" cx="${B[0].toFixed(1)}" cy="${B[1].toFixed(1)}" r="3.6"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">y = x에 비친 거울상</text>
+        <text class="art-hand" x="${(A[0] - 52).toFixed(0)}" y="${(A[1] - 6).toFixed(0)}" font-size="10">(a, b)</text>
+        <text class="art-hand" x="${(B[0] + 8).toFixed(0)}" y="${(B[1] + 14).toFixed(0)}" font-size="10">(b, a)</text>
+        <text class="art-hand" x="${P(6.2, 6.2)[0] - 34}" y="${P(6.2, 6.2)[1] + 4}" font-size="9.5">y = x</text>
+        <text class="art-hand" x="${P(3, 3)[0] - 34}" y="40" font-size="10.5" font-weight="800">f</text>
+        <text class="art-hand-accent" x="${P(5.9, 4.2)[0] - 6}" y="${P(5.9, 4.2)[1] + 20}" font-size="10.5" font-weight="800">f⁻¹</text>`);
+    },
+    'cp-f-socks'() {
+      return SK(196, '신을 때 양말 → 신발, 벗을 때 신발 → 양말: (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹', `
+        <path class="art-hl" d="M70 60 V96 Q70 110 84 110 H112 Q120 110 120 102 Q120 94 110 92 H90 V60 Z" stroke-width="1.8" fill="${FILL.hl}" fill-opacity="0.45"/>
+        <path class="art-accent-line" d="M180 76 V100 Q180 112 194 112 H236 Q246 112 246 104 Q246 94 232 92 L212 88 V76 Z" stroke-width="1.8" fill="${FILL.ac}" fill-opacity="0.4"/>
+        <path class="art-pen" d="M130 90 H170 M164 85 l6 5 l-6 5" stroke-width="1.6"/>
+        <path class="art-bad-line" d="M170 150 H130 M136 145 l-6 5 l6 5" stroke-width="1.6" stroke-dasharray="5 3"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">양말-신발 법칙</text>
+        <text class="art-hand" x="80" y="132" font-size="10.5">g 양말</text>
+        <text class="art-hand" x="190" y="132" font-size="10.5">f 신발</text>
+        <text class="art-hand" x="262" y="94" font-size="11">신기: f ∘ g</text>
+        <text class="art-hand-bad" x="40" y="156" font-size="10.5" font-weight="800">벗기: 신발 먼저</text>
+        <text class="art-hand-bad" x="180" y="156" font-size="10.5" font-weight="800">→ 양말 나중</text>
+        <text class="art-hand" x="40" y="184" font-size="11">(f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹</text>`);
+    },
+    'cp-f-coupon'() {
+      return SK(196, '같은 할인·쿠폰이라도 순서에 따라 40000원과 40500원', `
+        <rect class="art-hl" x="108" y="50" width="62" height="28" rx="7" stroke-width="1.6" fill="${FILL.hl}" fill-opacity="0.4"/>
+        <rect class="art-accent-line" x="216" y="50" width="62" height="28" rx="7" stroke-width="1.6" fill="${FILL.ac}" fill-opacity="0.4"/>
+        <rect class="art-accent-line" x="108" y="114" width="62" height="28" rx="7" stroke-width="1.6" fill="${FILL.ac}" fill-opacity="0.4"/>
+        <rect class="art-hl" x="216" y="114" width="62" height="28" rx="7" stroke-width="1.6" fill="${FILL.hl}" fill-opacity="0.4"/>
+        <path class="art-pen" d="M96 64 H104 M170 64 H212 M278 64 H286 M96 128 H104 M170 128 H212 M278 128 H286" stroke-width="1.6"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">할인 먼저? 쿠폰 먼저?</text>
+        <text class="art-hand" x="40" y="69" font-size="10.5">50000</text>
+        <text class="art-hand" x="139" y="69" font-size="11" text-anchor="middle">× 0.9</text>
+        <text class="art-hand" x="192" y="58" font-size="9" text-anchor="middle">45000</text>
+        <text class="art-hand" x="247" y="69" font-size="11" text-anchor="middle">− 5000</text>
+        <text class="art-hand-accent" x="290" y="69" font-size="11" font-weight="800">40000</text>
+        <text class="art-hand" x="40" y="133" font-size="10.5">50000</text>
+        <text class="art-hand" x="139" y="133" font-size="11" text-anchor="middle">− 5000</text>
+        <text class="art-hand" x="192" y="122" font-size="9" text-anchor="middle">45000</text>
+        <text class="art-hand" x="247" y="133" font-size="11" text-anchor="middle">× 0.9</text>
+        <text class="art-hand-bad" x="290" y="133" font-size="11" font-weight="800">40500</text>
+        <text class="art-hand-bad" x="180" y="176" font-size="11" font-weight="800" text-anchor="middle">순서만 바꿨는데 500원 차이</text>`);
+    },
+    'cp-f-rot13'() {
+      const c = [110, 112], r = 62, AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const pt = (k, rr) => { const th = -Math.PI / 2 + k * 2 * Math.PI / 26; return [c[0] + rr * Math.cos(th), c[1] + rr * Math.sin(th)]; };
+      return SK(196, '13칸 밀기를 두 번 하면 26칸 = 한 바퀴 → 제자리. 자기 자신이 역함수', `
+        <circle class="art-pen" cx="${c[0]}" cy="${c[1]}" r="${r}" stroke-width="1.6"/>
+        ${Array.from({ length: 26 }, (_, k) => { const a = pt(k, r - 4), b = pt(k, r + 4); return `<path class="art-pen" d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke-width="1"/>`; }).join('')}
+        <path class="art-accent-line" d="M${c[0] + 6} ${c[1] - r + 14} Q${c[0] + 44} ${c[1]} ${c[0] + 6} ${c[1] + r - 14} M${c[0] + 2} ${c[1] + r - 22} l4 8 l6 -6" stroke-width="1.8"/>
+        <path class="art-bad-line" d="M${c[0] - 6} ${c[1] + r - 14} Q${c[0] - 44} ${c[1]} ${c[0] - 6} ${c[1] - r + 14} M${c[0] - 2} ${c[1] - r + 22} l-4 -8 l-6 6" stroke-width="1.8" stroke-dasharray="5 3"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">ROT13</text>
+        ${[0, 13].map(k => { const p = pt(k, r + 14); return `<text class="art-hand" x="${p[0].toFixed(1)}" y="${(p[1] + 4).toFixed(1)}" font-size="11" font-weight="800" text-anchor="middle">${AB[k]}</text>`; }).join('')}
+        <text class="art-hand-accent" x="${c[0] + 34}" y="${c[1] + 4}" font-size="9.5">+13</text>
+        <text class="art-hand-bad" x="${c[0] - 58}" y="${c[1] + 4}" font-size="9.5">+13</text>
+        <text class="art-hand" x="200" y="86" font-size="11">HELLO</text>
+        <text class="art-hand-accent" x="200" y="108" font-size="11" font-weight="800">→ URYYB</text>
+        <text class="art-hand" x="200" y="130" font-size="11">→ HELLO</text>
+        <text class="art-hand" x="200" y="160" font-size="10">f(f(x)) = x</text>`);
+    },
+    'rf-intro'() {
+      const X = v => 50 + v * 0.9, Y = m => 176 - m * 1.1;
+      let d = ''; for (let v = 2; v <= 300; v += 4) d += (d ? ' L' : 'M') + X(v).toFixed(1) + ' ' + Y(120 * v / (60 + v)).toFixed(1);
+      const P = [[40, 48], [60, 60]];
+      return SK(200, '올 때 속력 v에 따른 왕복 평균 속력. 120에 다가가지만 닿지 않는다', `
+        <path class="art-pen" d="M44 176 H330 M50 182 V36" stroke-width="1.6"/>
+        <path class="art-bad-line" d="M50 ${Y(120)} H330" stroke-width="1.4" stroke-dasharray="6 4"/>
+        <path class="art-pen" d="M50 ${Y(50)} H${X(40)}" stroke-width="1" stroke-dasharray="2 3"/>
+        <path class="art-accent-line" d="${d}" stroke-width="2.4"/>
+        ${P.map(p => `<circle class="art-dot" cx="${X(p[0])}" cy="${Y(p[1]).toFixed(1)}" r="3.8"/>`).join('')}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">왕복 평균 속력</text>
+        <text class="art-hand-bad" x="326" y="${Y(120) - 6}" font-size="10" font-weight="800" text-anchor="end">120 — 닿지 않는 선</text>
+        <text class="art-hand" x="150" y="150" font-size="10.5">v = 40 → 평균 48</text>
+        <text class="art-hand" x="150" y="166" font-size="10.5">v = 60 → 평균 60</text>
+        <text class="art-hand" x="54" y="${Y(50) - 4}" font-size="9">50?</text>
+        <text class="art-hand" x="326" y="192" font-size="10" text-anchor="end">올 때 v</text>`);
+    },
+    'rf-p-shift'() {
+      const u = 20, k = 2;
+      const br = (cx, cy, s) => { let d = ''; for (let t = 0.4; t <= 5; t += 0.1) d += (d ? ' L' : 'M') + (cx + s * t * u).toFixed(1) + ' ' + (cy - s * (k / t) * u).toFixed(1); return d; };
+      const O = [84, 142], C = [84 + 4 * u, 142 - 2 * u];
+      return SK(210, 'y = k/x를 오른쪽 p, 위로 q 옮기면 점근선도 x = p, y = q로 옮겨진다', `
+        <path class="art-pen" d="M${O[0] - 50} ${O[1]} H${O[0] + 110} M${O[0]} ${O[1] + 60} V${O[1] - 100}" stroke-width="1.1" stroke-dasharray="3 4"/>
+        <path class="art-pen" d="${br(O[0], O[1], 1)} ${br(O[0], O[1], -1)}" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <path class="art-bad-line" d="M${C[0] - 110} ${C[1]} H${C[0] + 110} M${C[0]} ${C[1] + 100} V${C[1] - 100}" stroke-width="1.3" stroke-dasharray="6 4"/>
+        <path class="art-accent-line" d="${br(C[0], C[1], 1)} ${br(C[0], C[1], -1)}" stroke-width="2.4"/>
+        <path class="art-hl" d="M${O[0] + 4} ${O[1] - 3} L${C[0] - 6} ${C[1] + 4} M${C[0] - 16} ${C[1] + 2} l10 2 l-4 9" stroke-width="1.8"/>
+        <circle class="art-dot" cx="${C[0]}" cy="${C[1]}" r="3.6"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">통째로 옮기기</text>
+        <text class="art-hand" x="${O[0] - 30}" y="${O[1] + 16}" font-size="10">O</text>
+        <text class="art-hand-bad" x="${C[0] + 6}" y="${C[1] - 6}" font-size="10.5" font-weight="800">(p, q)</text>
+        <text class="art-hand" x="236" y="186" font-size="9.5">점선: y = k/x</text>
+        <text class="art-hand-accent" x="236" y="200" font-size="10" font-weight="800">y = k/(x − p) + q</text>`);
+    },
+    'rf-p-asym'() {
+      const x0 = 50, yq = 150, s = 46;
+      let d = ''; for (let t = 0.32; t <= 6; t += 0.04) d += (d ? ' L' : 'M') + (x0 + t * s).toFixed(1) + ' ' + (yq - 40 / t).toFixed(1);
+      return SK(196, 'x가 커질수록 k/(x − p)는 0에 다가가 곡선이 점근선 y = q에 붙지만 닿지는 않는다', `
+        <path class="art-bad-line" d="M40 ${yq} H330" stroke-width="1.4" stroke-dasharray="6 4"/>
+        <path class="art-accent-line" d="${d}" stroke-width="2.4"/>
+        ${[1, 2, 4].map(t => `<path class="art-hl" d="M${x0 + t * s} ${yq} V${(yq - 40 / t).toFixed(1)}" stroke-width="2"/>`).join('')}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">틈은 줄지만 0은 아니다</text>
+        <text class="art-hand-bad" x="326" y="${yq + 16}" font-size="10" font-weight="800" text-anchor="end">y = q</text>
+        ${[1, 2, 4].map(t => `<text class="art-hand" x="${x0 + t * s + 5}" y="${(yq - 20 / t + 4).toFixed(1)}" font-size="9.5">${['k', 'k/2', 'k/4'][[1, 2, 4].indexOf(t)]}</text>`).join('')}
+        <text class="art-hand" x="40" y="182" font-size="10.5">k/(x − p) ≠ 0 → y ≠ q</text>`);
+    },
+    'rf-p-divide'() {
+      const C = [276, 112], u = 14, k = 3;
+      const br = sg => { let d = ''; for (let t = 0.6; t <= 4.4; t += 0.1) d += (d ? ' L' : 'M') + (C[0] + sg * t * u).toFixed(1) + ' ' + (C[1] - sg * (k / t) * u).toFixed(1); return d; };
+      return SK(196, '분자를 분모 × 몫 + 나머지로 쪼개면 점근선이 보인다', `
+        <rect class="art-hl" x="96" y="58" width="64" height="24" rx="6" stroke-width="1.4" fill="${FILL.hl}" fill-opacity="0.35"/>
+        <rect class="art-accent-line" x="164" y="58" width="26" height="24" rx="6" stroke-width="1.4" fill="${FILL.ac}" fill-opacity="0.35"/>
+        <path class="art-bad-line" d="M${C[0] - 66} ${C[1]} H${C[0] + 66} M${C[0]} ${C[1] - 66} V${C[1] + 66}" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <path class="art-accent-line" d="${br(1)} ${br(-1)}" stroke-width="2"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">몫과 나머지로 쪼개기</text>
+        <text class="art-hand" x="40" y="76" font-size="12">2x + 1 = </text>
+        <text class="art-hand" x="102" y="76" font-size="12">2(x − 1)</text>
+        <text class="art-hand-accent" x="170" y="76" font-size="12" font-weight="800">+ 3</text>
+        <text class="art-hand" x="40" y="118" font-size="12">y = 2 + 3/(x − 1)</text>
+        <text class="art-hand-bad" x="40" y="146" font-size="10.5" font-weight="800">점근선 x = 1, y = 2</text>
+        <text class="art-hand" x="40" y="168" font-size="9.5">몫 2 → 가로 점근선</text>
+        <text class="art-hand" x="40" y="182" font-size="9.5">분모 0 → 세로 점근선</text>`);
+    },
+    'rf-p-sqrt'() {
+      const O = [70, 184], u = 30;
+      let a = '', b = '';
+      for (let t = 0; t <= 2.25; t += 0.05) a += (a ? ' L' : 'M') + (O[0] + t * u).toFixed(1) + ' ' + (O[1] - t * t * u).toFixed(1);
+      for (let t = 0; t <= 8.4; t += 0.1) b += (b ? ' L' : 'M') + (O[0] + t * u).toFixed(1) + ' ' + (O[1] - Math.sqrt(t) * u).toFixed(1);
+      return SK(210, 'y = x²(x ≥ 0)을 직선 y = x에 대해 접으면 y = √x', `
+        <path class="art-pen" d="M${O[0] - 10} ${O[1]} H336 M${O[0]} ${O[1] + 10} V34" stroke-width="1.6"/>
+        <path class="art-pen" d="M${O[0]} ${O[1]} L${O[0] + 150} ${O[1] - 150}" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <path class="art-hl" d="${a}" stroke-width="2" stroke-dasharray="6 4"/>
+        <path class="art-accent-line" d="${b}" stroke-width="2.6"/>
+        <circle class="art-dot" cx="${O[0] + 4 * u}" cy="${O[1] - 2 * u}" r="3.4"/>
+        <circle class="art-dot" cx="${O[0] + 2 * u}" cy="${O[1] - 4 * u}" r="3.4"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">접으면 √x</text>
+        <text class="art-hand" x="${O[0] + 70}" y="48" font-size="10">y = x²</text>
+        <text class="art-hand" x="${O[0] + 152}" y="${O[1] - 150}" font-size="9.5">y = x</text>
+        <text class="art-hand-accent" x="300" y="${O[1] - 2.9 * u - 6}" font-size="11" font-weight="800">y = √x</text>
+        <text class="art-hand" x="${O[0] + 4 * u + 4}" y="${O[1] - 2 * u + 16}" font-size="9.5">(4, 2)</text>
+        <text class="art-hand" x="${O[0] + 2 * u + 8}" y="${O[1] - 4 * u + 4}" font-size="9.5">(2, 4)</text>`);
+    },
+    'rf-f-pendulum'() {
+      const sw = (x, L, deg) => { const r = deg * Math.PI / 180; return [x + L * Math.sin(r), 44 + L * Math.cos(r)]; };
+      const p1 = sw(100, 36, 18), p2 = sw(240, 144, 18);
+      return SK(210, '진자 길이를 4배로 하면 주기는 √4 = 2배', `
+        <path class="art-pen" d="M60 44 H300" stroke-width="3"/>
+        <path class="art-pen" d="M100 44 L${p1[0].toFixed(1)} ${p1[1].toFixed(1)} M240 44 L${p2[0].toFixed(1)} ${p2[1].toFixed(1)}" stroke-width="1.6"/>
+        <path class="art-pen" d="M100 44 L${sw(100, 36, -18).map(n => n.toFixed(1)).join(' ')} M240 44 L${sw(240, 144, -18).map(n => n.toFixed(1)).join(' ')}" stroke-width="1" stroke-dasharray="4 3"/>
+        <circle class="art-hl" cx="${p1[0].toFixed(1)}" cy="${p1[1].toFixed(1)}" r="8" stroke-width="1.6" fill="${FILL.hl}"/>
+        <circle class="art-accent-line" cx="${p2[0].toFixed(1)}" cy="${p2[1].toFixed(1)}" r="10" stroke-width="1.6" fill="${FILL.ac}"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">T = 2π√(L/g)</text>
+        <text class="art-hand" x="56" y="120" font-size="11">길이 L</text>
+        <text class="art-hand" x="56" y="136" font-size="11" font-weight="800">→ 주기 T</text>
+        <text class="art-hand-accent" x="268" y="120" font-size="11">길이 4L</text>
+        <text class="art-hand-accent" x="268" y="136" font-size="11" font-weight="800">→ 주기 2T</text>`);
+    },
+    'rf-f-horizon'() {
+      const c = [180, 430], r = 300;
+      const tp = h => { const th = Math.acos(r / (r + h)); return th; };
+      const t1 = tp(20), t2 = tp(45);
+      const A = [c[0] - r * Math.sin(t1), c[1] - r * Math.cos(t1)], B = [c[0] + r * Math.sin(t2), c[1] - r * Math.cos(t2)];
+      return SK(200, '눈높이가 높을수록 수평선이 멀어지지만, 높이에 비례하지 않고 √에 비례', `
+        <path class="art-pen" d="M30 ${(c[1] - Math.sqrt(r * r - 150 * 150)).toFixed(1)} A${r} ${r} 0 0 1 330 ${(c[1] - Math.sqrt(r * r - 150 * 150)).toFixed(1)}" stroke-width="2.2" fill="${FILL.hl}" fill-opacity="0.2"/>
+        <path class="art-pen" d="M180 130 V82" stroke-width="3"/>
+        <path class="art-hl" d="M180 110 L${A[0].toFixed(1)} ${A[1].toFixed(1)}" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <path class="art-accent-line" d="M180 85 L${B[0].toFixed(1)} ${B[1].toFixed(1)}" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <circle class="art-dot" cx="${A[0].toFixed(1)}" cy="${A[1].toFixed(1)}" r="3.2"/>
+        <circle class="art-dot" cx="${B[0].toFixed(1)}" cy="${B[1].toFixed(1)}" r="3.2"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">어디까지 보일까</text>
+        <text class="art-hand" x="186" y="114" font-size="9.5">h</text>
+        <text class="art-hand" x="186" y="88" font-size="9.5">더 높이</text>
+        <text class="art-hand" x="40" y="${(A[1] - 8).toFixed(0)}" font-size="9.5">수평선</text>
+        <text class="art-hand-accent" x="200" y="60" font-size="11" font-weight="800">d ≈ 3.57√h km</text>
+        <text class="art-hand" x="180" y="186" font-size="10" text-anchor="middle">높이 100배 → 거리 10배</text>`);
+    },
+    'rf-f-lens'() {
+      const X = a => 50 + a * 56, Y = b => 178 - b * 24;
+      let d = ''; for (let a = 1.18; a <= 5; a += 0.04) d += (d ? ' L' : 'M') + X(a).toFixed(1) + ' ' + Y(a / (a - 1)).toFixed(1);
+      return SK(200, '상의 거리 b = af/(a − f): 물체가 초점(a = f)에 다가가면 상이 한없이 멀어진다', `
+        <path class="art-pen" d="M44 178 H334 M50 184 V34" stroke-width="1.6"/>
+        <path class="art-bad-line" d="M${X(1)} 182 V34 M50 ${Y(1)} H334" stroke-width="1.3" stroke-dasharray="6 4"/>
+        <path class="art-accent-line" d="${d}" stroke-width="2.4"/>
+        <circle class="art-dot" cx="${X(2)}" cy="${Y(2)}" r="3.4"/>`, `
+        <text class="art-hand" x="60" y="26" font-size="13.5">렌즈 공식 b = af/(a − f)</text>
+        <text class="art-hand-bad" x="${X(1) + 6}" y="50" font-size="10" font-weight="800">a = f (초점)</text>
+        <text class="art-hand-bad" x="330" y="${Y(1) - 6}" font-size="10" text-anchor="end">b = f</text>
+        <text class="art-hand" x="${X(2) + 8}" y="${Y(2) - 6}" font-size="9.5">a = 2f → b = 2f</text>
+        <text class="art-hand" x="330" y="194" font-size="10" text-anchor="end">물체 거리 a</text>
+        <text class="art-hand" x="56" y="44" font-size="9.5">상 거리 b</text>`);
+    },
+    'sg-intro'() {
+      const X = [62, 104, 146, 188, 230, 272, 314], top = ['1', '2', '3', '…', '98', '99', '100'], bot = ['100', '99', '98', '…', '3', '2', '1'];
+      return SK(200, '1부터 100까지를 거꾸로 한 줄 더 쓰면 위아래 짝의 합이 모두 101', `
+        ${X.map((x, i) => i === 3 ? '' : `<rect class="art-hl" x="${x - 18}" y="52" width="36" height="66" rx="8" stroke-width="1.6" fill="${FILL.hl}" fill-opacity="0.3"/>`).join('')}
+        <path class="art-pen" d="M44 128 H332" stroke-width="1.6"/>`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">거꾸로 한 줄 더</text>
+        ${X.map((x, i) => `<text class="art-hand" x="${x}" y="76" font-size="12" text-anchor="middle">${top[i]}</text>
+        <text class="art-hand" x="${x}" y="106" font-size="12" text-anchor="middle">${bot[i]}</text>
+        <text class="art-hand-accent" x="${x}" y="150" font-size="12" font-weight="800" text-anchor="middle">${i === 3 ? '…' : '101'}</text>`).join('')}
+        <text class="art-hand" x="180" y="186" font-size="12" text-anchor="middle">101 × 100 ÷ 2 = </text>
+        <text class="art-hand-accent" x="252" y="186" font-size="13" font-weight="800">5050</text>`);
+    },
+    'sg-p-term'() {
+      const X = n => 50 + (n - 1) * 46, Y = v => 182 - v * 6, a = n => 4 * n - 1;
+      let d = `M${X(1)} ${Y(a(1))}`;
+      for (let n = 2; n <= 6; n++) d += ` H${X(n)} V${Y(a(n))}`;
+      return SK(200, '첫째항 3에서 공차 4씩 오르는 계단. 6번째 항까지는 5칸 → 3 + 5 × 4 = 23', `
+        <path class="art-pen" d="M40 182 H330" stroke-width="1.6"/>
+        <path class="art-accent-line" d="${d}" stroke-width="2"/>
+        ${[1, 2, 3, 4, 5, 6].map(n => `<circle class="art-dot" cx="${X(n)}" cy="${Y(a(n))}" r="3.6"/>`).join('')}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">한 칸에 d씩</text>
+        ${[2, 3, 4, 5, 6].map(n => `<text class="art-hand-accent" x="${X(n) + 4}" y="${Y(a(n)) + 16}" font-size="9.5" font-weight="800">+4</text>`).join('')}
+        ${[1, 2, 3, 4, 5, 6].map(n => `<text class="art-hand" x="${X(n) - 8}" y="${Y(a(n)) - 8}" font-size="10">${a(n)}</text>`).join('')}
+        <text class="art-hand" x="200" y="196" font-size="10">5칸 → 3 + 5 × 4 = 23</text>`);
+    },
+    'sg-p-stair'() {
+      const A = [3, 7, 11, 15, 19], s = 6, w = 30, x0 = 60, y0 = 180;
+      return SK(200, '계단(3, 7, 11, 15, 19)과 뒤집은 계단을 맞붙이면 높이 22인 직사각형 → 합은 그 절반', `
+        ${A.map((v, i) => { const x = x0 + i * w, h1 = v * s, h2 = A[A.length - 1 - i] * s; return `<rect class="art-hl" x="${x}" y="${y0 - h1}" width="${w}" height="${h1}" stroke-width="1.4" fill="${FILL.hl}" fill-opacity="0.6"/>
+        <rect class="art-accent-line" x="${x}" y="${y0 - h1 - h2}" width="${w}" height="${h2}" stroke-width="1.4" fill="${FILL.ac}" fill-opacity="0.3" stroke-dasharray="4 3"/>`; }).join('')}
+        <path class="art-pen" d="M50 ${y0} H230" stroke-width="2"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">뒤집어 붙이면 직사각형</text>
+        <text class="art-hand" x="214" y="${y0 - 128}" font-size="10.5">← 3 + 19 = 22</text>
+        <text class="art-hand" x="130" y="196" font-size="10" text-anchor="middle">n = 5칸</text>
+        <text class="art-hand-accent" x="244" y="96" font-size="11" font-weight="800">5 × 22 ÷ 2</text>
+        <text class="art-hand-accent" x="244" y="114" font-size="11" font-weight="800">= 55</text>`);
+    },
+    'sg-p-geo'() {
+      const C = [86, 134, 182, 228, 276, 326], r1 = ['a', 'ar', 'ar²', '…', 'arⁿ⁻¹'], r2 = ['ar', 'ar²', '…', 'arⁿ⁻¹', 'arⁿ'];
+      return SK(196, 'S와 rS를 한 칸 어긋나게 쓰면 가운데가 모두 겹쳐 지워진다', `
+        ${[1, 2, 3, 4].map(i => `<rect class="art-bad-line" x="${C[i] - 22}" y="54" width="44" height="66" rx="8" stroke-width="1.4" stroke-dasharray="4 3"/>`).join('')}
+        <path class="art-pen" d="M30 132 H340" stroke-width="1.6"/>`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">한 칸 밀어서 빼기</text>
+        <text class="art-hand" x="34" y="78" font-size="12">S =</text>
+        <text class="art-hand" x="30" y="108" font-size="12">rS =</text>
+        ${r1.map((t, i) => `<text class="${i === 0 ? 'art-hand-accent' : 'art-hand'}" x="${C[i]}" y="78" font-size="12" text-anchor="middle" ${i === 0 ? 'font-weight="800"' : ''}>${t}</text>`).join('')}
+        ${r2.map((t, i) => `<text class="${i === 4 ? 'art-hand-accent' : 'art-hand'}" x="${C[i + 1]}" y="108" font-size="12" text-anchor="middle" ${i === 4 ? 'font-weight="800"' : ''}>${t}</text>`).join('')}
+        <text class="art-hand-bad" x="206" y="48" font-size="10" text-anchor="middle">같은 항 → 빼면 0</text>
+        <text class="art-hand" x="40" y="160" font-size="12">rS − S =</text>
+        <text class="art-hand-accent" x="118" y="160" font-size="12.5" font-weight="800">arⁿ − a</text>
+        <text class="art-hand" x="40" y="184" font-size="11.5">→ S = a(rⁿ − 1)/(r − 1)</text>`);
+    },
+    'sg-p-squares'() {
+      const c = 14, xs = [50, 80, 124, 182], y0 = 172;
+      const grid = (x, k) => { let s = ''; for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) s += `<rect class="art-hl" x="${x + i * c}" y="${y0 - (j + 1) * c}" width="${c}" height="${c}" stroke-width="1.1" fill="${FILL.hl}" fill-opacity="${(0.25 + 0.12 * k).toFixed(2)}"/>`; return s; };
+      return SK(196, '1², 2², 3², 4²개의 블록: 1 + 4 + 9 + 16 = 30 = 4 × 5 × 9 ÷ 6', `
+        ${xs.map((x, k) => grid(x, k + 1)).join('')}
+        <path class="art-pen" d="M40 ${y0} H250" stroke-width="1.6"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">제곱수 블록의 합</text>
+        ${xs.map((x, k) => `<text class="art-hand" x="${x + (k + 1) * c / 2}" y="190" font-size="10" text-anchor="middle">${(k + 1) * (k + 1)}</text>`).join('')}
+        <text class="art-hand" x="250" y="90" font-size="11">1 + 4 + 9 + 16</text>
+        <text class="art-hand" x="250" y="108" font-size="11">= 30</text>
+        <text class="art-hand-accent" x="250" y="138" font-size="10.5" font-weight="800">4·5·9 ÷ 6</text>
+        <text class="art-hand-accent" x="250" y="154" font-size="10.5" font-weight="800">= 30 ✓</text>`);
+    },
+    'sg-f-hanoi'() {
+      const P = [80, 158, 236], base = 170, W = [76, 58, 42, 26];
+      return SK(196, '원판 n개를 옮기는 최소 횟수 1 + 2 + 4 + … = 2ⁿ − 1', `
+        <path class="art-pen" d="M40 ${base} H320" stroke-width="2.4"/>
+        ${P.map(x => `<path class="art-pen" d="M${x} ${base} V70" stroke-width="2.2"/>`).join('')}
+        ${W.map((w, i) => `<rect class="${i % 2 ? 'art-accent-line' : 'art-hl'}" x="${P[0] - w / 2}" y="${base - 16 * (i + 1)}" width="${w}" height="14" rx="5" stroke-width="1.6" fill="${i % 2 ? FILL.ac : FILL.hl}" fill-opacity="0.55"/>`).join('')}
+        <path class="art-pen" d="M100 60 C140 36 196 36 228 60 M220 52 l9 8 l-11 4" stroke-width="1.4" stroke-dasharray="4 3"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">하노이의 탑</text>
+        <text class="art-hand" x="250" y="104" font-size="10.5">1, 3, 7, 15 …</text>
+        <text class="art-hand-accent" x="250" y="122" font-size="11" font-weight="800">2ⁿ − 1번</text>
+        <text class="art-hand" x="180" y="190" font-size="10" text-anchor="middle">64개면 약 5850억 년</text>`);
+    },
+    'sg-f-piano'() {
+      const base = 172;
+      return SK(196, '반음마다 약 1.0595배씩 커지는 진동수: 12번 곱하면 정확히 2배', `
+        ${Array.from({ length: 13 }, (_, k) => { const h = 60 * Math.pow(2, k / 12); return `<rect class="${k === 0 || k === 12 ? 'art-accent-line' : 'art-hl'}" x="${48 + k * 22}" y="${(base - h).toFixed(1)}" width="17" height="${h.toFixed(1)}" stroke-width="1.4" fill="${k === 0 || k === 12 ? FILL.ac : FILL.hl}" fill-opacity="0.5"/>`; }).join('')}
+        <path class="art-pen" d="M40 ${base} H336" stroke-width="1.8"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">한 옥타브 = 반음 12개</text>
+        <text class="art-hand-accent" x="44" y="190" font-size="10" font-weight="800">440 Hz</text>
+        <text class="art-hand-accent" x="336" y="${base - 126}" font-size="10" font-weight="800" text-anchor="end">880 Hz</text>
+        <text class="art-hand" x="56" y="58" font-size="11">× 1.0595 × 1.0595 × …</text>`);
+    },
+    'sg-f-odd'() {
+      const c = 26, x0 = 60, y0 = 176, cls = ['art-hl', 'art-accent-line'], fl = [FILL.hl, FILL.ac];
+      let s = '';
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const k = Math.max(i, j); s += `<rect class="${cls[k % 2]}" x="${x0 + i * c}" y="${y0 - (j + 1) * c}" width="${c}" height="${c}" stroke-width="1.2" fill="${fl[k % 2]}" fill-opacity="${(0.65 - k * 0.1).toFixed(2)}"/>`; }
+      return SK(196, '정사각형에 ㄱ자(홀수 칸)를 한 겹씩 덧대면 다음 정사각형', `${s}
+        <rect class="art-pen" x="${x0}" y="${y0 - 4 * c}" width="${4 * c}" height="${4 * c}" stroke-width="2.2"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">홀수의 합 = 제곱수</text>
+        ${[1, 3, 5, 7].map((n, k) => `<text class="art-hand" x="${x0 + k * c + c / 2}" y="${y0 - k * c - c / 2 + 4}" font-size="11" font-weight="800" text-anchor="middle">${n}</text>`).join('')}
+        <text class="art-hand" x="200" y="100" font-size="11.5">1 + 3 + 5 + 7</text>
+        <text class="art-hand-accent" x="200" y="120" font-size="12" font-weight="800">= 4² = 16</text>
+        <text class="art-hand" x="200" y="150" font-size="10">n개 → n²</text>`);
+    },
+    'lm-intro'() {
+      const ys = [64, 118, 172], L = ['0', '0.9', '0.99'], T = ['0.9', '0.99', '0.999'], G = ['0.1', '0.01', '0.001'];
+      return SK(210, '0~1을 10배씩 확대: 0.9, 0.99, 0.999와 1 사이 틈이 0.1, 0.01, 0.001로 준다', `
+        ${ys.map(y => `<path class="art-pen" d="M50 ${y} H320 M50 ${y - 5} v10 M293 ${y - 6} v12" stroke-width="2"/>
+        <path class="art-accent-line" d="M293 ${y} H320" stroke-width="4"/>
+        <circle class="art-dot" cx="320" cy="${y}" r="3.6"/>`).join('')}
+        <path class="art-pen" d="M293 70 L50 112 M320 70 L320 112 M293 124 L50 166 M320 124 L320 166" stroke-width="1" stroke-dasharray="3 4"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">확대할수록 틈은 10분의 1</text>
+        ${ys.map((y, i) => `<text class="art-hand" x="40" y="${y + 18}" font-size="9.5">${L[i]}</text>
+        <text class="art-hand" x="280" y="${y - 10}" font-size="9.5">${T[i]}</text>
+        <text class="art-hand-accent" x="326" y="${y + 4}" font-size="11" font-weight="800">1</text>
+        <text class="art-hand-accent" x="290" y="${y + 18}" font-size="9" font-weight="800">틈 ${G[i]}</text>`).join('')}
+        <text class="art-hand" x="120" y="202" font-size="11">끝없이 확대하면 틈 → 0</text>`);
+    },
+    'lm-p-gap'() {
+      const v = [0.1, 0.01, 0.001, 0.0001], lab = ['0.1', '0.01', '0.001', '0.0001'];
+      return SK(196, '9를 n개 쓴 수와 1의 차이 1/10ⁿ: 막대가 순식간에 0으로', `
+        <path class="art-pen" d="M50 170 H330" stroke-width="2"/>
+        ${v.map((h, i) => { const H = Math.max(h * 1100, 1.2); return `<rect class="art-hl" x="${66 + i * 62}" y="${(170 - H).toFixed(1)}" width="34" height="${H.toFixed(1)}" stroke-width="1.8" fill="${FILL.hl}" fill-opacity="0.55"/>`; }).join('')}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">1 − 0.99…9 = 1/10ⁿ</text>
+        ${v.map((h, i) => { const H = Math.max(h * 1100, 1.2); return `<text class="art-hand-accent" x="${83 + i * 62}" y="${(162 - H).toFixed(1)}" font-size="10" font-weight="800" text-anchor="middle">${lab[i]}</text>
+        <text class="art-hand" x="${83 + i * 62}" y="188" font-size="10" text-anchor="middle">n = ${i + 1}</text>`; }).join('')}
+        <text class="art-hand-accent" x="314" y="160" font-size="11" font-weight="800" text-anchor="middle">→ 0</text>`);
+    },
+    'lm-p-geo'() {
+      const X = n => 50 + n * 26, Y = v => 116 - v * 40;
+      const ser = (r, N) => Array.from({ length: N + 1 }, (_, n) => [X(n), Y(Math.pow(r, n))]);
+      const s1 = ser(0.8, 10), s2 = ser(-0.8, 10), s3 = ser(1.2, 4);
+      const ln = s => 'M' + s.map(p => p.map(n => n.toFixed(1)).join(' ')).join(' L');
+      const dots = (s, cls) => s.map(p => `<circle class="${cls}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" stroke-width="1.4"/>`).join('');
+      return SK(200, 'r = 0.8은 0으로, r = −0.8은 오락가락하며 0으로, r = 1.2는 끝없이 커진다', `
+        <path class="art-pen" d="M46 116 H334 M50 30 V186" stroke-width="1.6"/>
+        <path class="art-accent-line" d="${ln(s1)}" stroke-width="1.6"/>
+        <path class="art-hl" d="${ln(s2)}" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <path class="art-bad-line" d="${ln(s3)} l10 -18" stroke-width="1.8"/>
+        ${dots(s1, 'art-accent-line')}${dots(s2, 'art-hl')}${dots(s3, 'art-bad-line')}`, `
+        <text class="art-hand" x="60" y="26" font-size="13.5">rⁿ은 어디로?</text>
+        <text class="art-hand-bad" x="168" y="44" font-size="10.5" font-weight="800">r = 1.2 → ∞</text>
+        <text class="art-hand-accent" x="214" y="104" font-size="10.5" font-weight="800">r = 0.8 → 0</text>
+        <text class="art-hand" x="176" y="174" font-size="10.5">r = −0.8 → 0 (진동하며)</text>
+        <text class="art-hand" x="336" y="130" font-size="9.5" text-anchor="end">n</text>`);
+    },
+    'lm-p-square'() {
+      let x = 60, y = 30, w = 160, h = 160; const pcs = [];
+      for (let k = 0; k < 8; k++) { if (k % 2 === 0) { pcs.push([x, y, w / 2, h]); x += w / 2; w /= 2; } else { pcs.push([x, y, w, h / 2]); y += h / 2; h /= 2; } }
+      const lab = ['½', '¼', '⅛', '1/16'];
+      return SK(200, '넓이 1인 정사각형을 ½, ¼, ⅛, …로 채우면 남는 칸이 0으로 → 합은 1', `
+        ${pcs.map((p, k) => `<rect class="${k % 2 ? 'art-accent-line' : 'art-hl'}" x="${p[0]}" y="${p[1]}" width="${p[2]}" height="${p[3]}" stroke-width="1.4" fill="${k % 2 ? FILL.ac : FILL.hl}" fill-opacity="${(0.6 - k * 0.05).toFixed(2)}"/>`).join('')}
+        <rect class="art-pen" x="60" y="30" width="160" height="160" stroke-width="2.4"/>`, `
+        ${pcs.slice(0, 4).map((p, k) => `<text class="art-hand" x="${p[0] + p[2] / 2}" y="${p[1] + p[3] / 2 + 5}" font-size="${[15, 13, 11, 8][k]}" font-weight="800" text-anchor="middle">${lab[k]}</text>`).join('')}
+        <text class="art-hand" x="236" y="80" font-size="11.5">½ + ¼ + ⅛ + …</text>
+        <text class="art-hand-accent" x="236" y="100" font-size="13" font-weight="800">= 1</text>
+        <text class="art-hand" x="236" y="140" font-size="10">남은 칸 (½)ⁿ → 0</text>`);
+    },
+    'lm-p-harmonic'() {
+      const bx = n => 46 + (n - 1) * 34, H = n => 108 / n;
+      const fillOf = n => n >= 5 ? FILL.ac : n >= 3 ? FILL.hl : 'none';
+      return SK(200, '1 + ½ + (⅓ + ¼) + (⅕ + … + ⅛) + …: 묶음마다 ½보다 크다 → ∞', `
+        <path class="art-pen" d="M40 160 H330" stroke-width="2"/>
+        ${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<rect class="${n >= 5 ? 'art-accent-line' : n >= 3 ? 'art-hl' : 'art-pen'}" x="${bx(n)}" y="${(160 - H(n)).toFixed(1)}" width="28" height="${H(n).toFixed(1)}" stroke-width="1.6" fill="${fillOf(n)}" fill-opacity="0.5"/>`).join('')}
+        <path class="art-hl" d="M${bx(3)} 168 v6 H${bx(4) + 28} v-6" stroke-width="1.6"/>
+        <path class="art-accent-line" d="M${bx(5)} 168 v6 H${bx(8) + 28} v-6" stroke-width="1.6"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">항은 0으로, 합은 ∞로</text>
+        ${['1', '½', '⅓', '¼', '⅕', '⅙', '⅐', '⅛'].map((t, i) => `<text class="art-hand" x="${bx(i + 1) + 14}" y="${(154 - H(i + 1)).toFixed(1)}" font-size="9.5" text-anchor="middle">${t}</text>`).join('')}
+        <text class="art-hand" x="${bx(3) + 31}" y="190" font-size="10" font-weight="800" text-anchor="middle">&gt; ½</text>
+        <text class="art-hand-accent" x="${bx(5) + 65}" y="190" font-size="10" font-weight="800" text-anchor="middle">&gt; ½</text>
+        <text class="art-hand" x="320" y="190" font-size="10" text-anchor="end">… → ∞</text>`);
+    },
+    'lm-f-ball'() {
+      let x = 50; const arcs = [];
+      for (let k = 1; k <= 9; k++) { const h = 140 * Math.pow(0.6, k), w = 7.2 * Math.sqrt(h); arcs.push(`M${x.toFixed(1)} 180 Q${(x + w / 2).toFixed(1)} ${(180 - 2 * h).toFixed(1)} ${(x + w).toFixed(1)} 180`); x += w; }
+      return SK(200, '튀는 높이가 60%씩 줄어 시간·거리의 합이 유한 → 공은 멈춘다', `
+        <path class="art-pen" d="M36 180 H340" stroke-width="2"/>
+        <path class="art-accent-line" d="M50 40 V180 ${arcs.join(' ')}" stroke-width="2"/>
+        <circle class="art-hl" cx="50" cy="34" r="6" stroke-width="1.8" fill="${FILL.hl}"/>
+        <circle class="art-dot" cx="${x.toFixed(1)}" cy="176" r="4"/>`, `
+        <text class="art-hand" x="64" y="30" font-size="13.5">끝없이 튀는데 멈춘다</text>
+        <text class="art-hand" x="200" y="74" font-size="10.5">높이 10 → 6 → 3.6 → …</text>
+        <text class="art-hand-accent" x="200" y="92" font-size="10.5" font-weight="800">거리 합 = 40 m</text>
+        <text class="art-hand" x="60" y="196" font-size="9.5">10 m</text>`);
+    },
+    'lm-f-koch'() {
+      const rot = (v, d) => { const c = Math.cos(d * Math.PI / 180), s = Math.sin(d * Math.PI / 180); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c]; };
+      const step = pts => { const out = []; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; const d = [(q[0] - p[0]) / 3, (q[1] - p[1]) / 3]; const a = [p[0] + d[0], p[1] + d[1]], b = [p[0] + 2 * d[0], p[1] + 2 * d[1]], r = rot(d, -60); out.push(p, a, [a[0] + r[0], a[1] + r[1]], b); } return out; };
+      const s = 130, cx = 150, cy = 112, h = s * Math.sqrt(3) / 2;
+      const T = [[cx, cy - 2 * h / 3], [cx + s / 2, cy + h / 3], [cx - s / 2, cy + h / 3]];
+      const K = step(step(T));
+      const P = a => 'M' + a.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + ' Z';
+      return SK(210, '정삼각형의 변마다 작은 삼각형을 붙이기를 되풀이: 둘레는 ∞, 넓이는 유한', `
+        <path class="art-hl" d="${P(K)}" stroke-width="1.8" fill="${FILL.hl}" fill-opacity="0.45"/>
+        <path class="art-pen" d="${P(T)}" stroke-width="1.2" stroke-dasharray="4 3"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">코흐 눈송이</text>
+        <text class="art-hand-bad" x="250" y="96" font-size="10.5" font-weight="800">둘레 × 4/3 …</text>
+        <text class="art-hand-bad" x="250" y="112" font-size="10.5" font-weight="800">→ ∞</text>
+        <text class="art-hand-accent" x="250" y="146" font-size="10.5" font-weight="800">넓이 → 8/5배</text>
+        <text class="art-hand" x="250" y="162" font-size="9.5">(처음 삼각형의)</text>`);
+    },
+    'lm-f-grandi'() {
+      const X = n => 50 + n * 26, Y = v => v ? 66 : 136;
+      const pts = Array.from({ length: 10 }, (_, i) => [X(i + 1), Y((i + 1) % 2)]);
+      return SK(196, '1 − 1 + 1 − 1 + …의 부분합은 1, 0, 1, 0, …으로 진동 → 수렴하지 않는다', `
+        <path class="art-pen" d="M46 136 H334" stroke-width="1.4"/>
+        <path class="art-pen" d="M46 101 H334" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <path class="art-accent-line" d="M${pts.map(p => p.join(' ')).join(' L')}" stroke-width="1.8"/>
+        ${pts.map(p => `<circle class="art-dot" cx="${p[0]}" cy="${p[1]}" r="3.4"/>`).join('')}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">1 − 1 + 1 − 1 + …</text>
+        <text class="art-hand" x="40" y="70" font-size="10">1</text>
+        <text class="art-hand" x="40" y="140" font-size="10">0</text>
+        <text class="art-hand" x="300" y="96" font-size="9.5">½ ?</text>
+        <text class="art-hand" x="40" y="166" font-size="10">(1 − 1) + (1 − 1) + … = 0</text>
+        <text class="art-hand" x="200" y="166" font-size="10">1 + (−1 + 1) + … = 1</text>
+        <text class="art-hand-bad" x="40" y="186" font-size="10.5" font-weight="800">부분합이 1, 0, 1, 0 … 진동 → 합 없음</text>`);
+    },
+    'cn-intro'() {
+      const G = (c, r, d) => [c[0] + r * Math.cos(d * Math.PI / 180), c[1] - r * Math.sin(d * Math.PI / 180)];
+      const f = p => p.map(n => n.toFixed(1)).join(' ');
+      const arc = (c, r, a1, a2) => `M${f(G(c, r, a1))} A${r} ${r} 0 0 0 ${f(G(c, r, a2))}`;
+      const O = [60, 185], P = G(O, 90, 0), Q = G(O, 90, 40);
+      const t = 90 * Math.cos(Math.PI / 9) + Math.sqrt(70 * 70 - Math.pow(90 * Math.sin(Math.PI / 9), 2)), R = G(O, t, 20);
+      const dir = (a, b) => Math.atan2(a[1] - b[1], b[0] - a[0]) * 180 / Math.PI;
+      const dP = dir(P, R), dQ = dir(Q, R);
+      return SK(210, '꼭짓점 O에서 원 → P, Q, 같은 반지름으로 P·Q에서 원 → R, OR이 이등분선', `
+        <path class="art-pen" d="M${f(O)} L${f(G(O, 275, 0))} M${f(O)} L${f(G(O, 220, 40))}" stroke-width="2.4"/>
+        <path class="art-pen" d="${arc(O, 90, -8, 50)}" stroke-width="1.4"/>
+        <path class="art-pen" d="${arc(P, 70, dP - 13, dP + 13)} ${arc(Q, 70, dQ - 13, dQ + 13)}" stroke-width="1.4"/>
+        <path class="art-accent-line" d="M${f(O)} L${f(G(O, 262, 20))}" stroke-width="2.4"/>
+        <path class="art-hl" d="${arc(O, 34, 0, 20)}" stroke-width="2"/>
+        <path class="art-accent-line" d="${arc(O, 40, 20, 40)}" stroke-width="2"/>
+        ${[P, Q, R].map(p => `<circle class="art-dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4"/>`).join('')}
+        <circle class="art-dot" cx="${O[0]}" cy="${O[1]}" r="3.4"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">각도기 없이 정확히 반</text>
+        <text class="art-hand" x="44" y="202" font-size="11" font-weight="800">O</text>
+        <text class="art-hand" x="${(P[0] - 4).toFixed(0)}" y="202" font-size="11" font-weight="800">P</text>
+        <text class="art-hand" x="${(Q[0] - 18).toFixed(0)}" y="${(Q[1] - 4).toFixed(0)}" font-size="11" font-weight="800">Q</text>
+        <text class="art-hand-accent" x="${(R[0] + 4).toFixed(0)}" y="${(R[1] - 10).toFixed(0)}" font-size="11" font-weight="800">R</text>
+        <text class="art-hand" x="250" y="64" font-size="10.5">① 원 → P, Q</text>
+        <text class="art-hand" x="250" y="80" font-size="10.5">② 같은 원 → R</text>
+        <text class="art-hand-accent" x="250" y="96" font-size="10.5" font-weight="800">③ O와 R 잇기</text>`);
+    },
+    'cn-p-perp'() {
+      const G = (c, r, d) => [c[0] + r * Math.cos(d * Math.PI / 180), c[1] - r * Math.sin(d * Math.PI / 180)];
+      const f = p => p.map(n => n.toFixed(1)).join(' ');
+      const arc = (c, r, a1, a2) => `M${f(G(c, r, a1))} A${r} ${r} 0 0 0 ${f(G(c, r, a2))}`;
+      const A = [90, 130], B = [270, 130], h = Math.sqrt(110 * 110 - 90 * 90), P = [180, 130 - h], Q = [180, 130 + h];
+      return SK(210, '같은 반지름 원 두 개 → APBQ는 마름모 → PQ가 AB를 수직이등분', `
+        <path class="art-pen" d="${arc(A, 110, -45, 45)} ${arc(B, 110, 135, 225)}" stroke-width="1.4"/>
+        <path class="art-accent-line" d="M${f(A)} L${f(P)} L${f(B)} L${f(Q)} Z" stroke-width="1.3" stroke-dasharray="5 4" fill="${FILL.ac}" fill-opacity="0.18"/>
+        <path class="art-pen" d="M${f(A)} L${f(B)}" stroke-width="2.4"/>
+        <path class="art-hl" d="M180 48 V204" stroke-width="2.4"/>
+        <path class="art-pen" d="M180 120 h10 v10 M135 124 v12 M225 124 v12" stroke-width="1.4"/>
+        ${[A, B, P, Q].map(p => `<circle class="art-dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4"/>`).join('')}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">마름모의 대각선</text>
+        <text class="art-hand" x="74" y="134" font-size="11" font-weight="800">A</text>
+        <text class="art-hand" x="276" y="134" font-size="11" font-weight="800">B</text>
+        <text class="art-hand" x="186" y="${(P[1] - 4).toFixed(0)}" font-size="11" font-weight="800">P</text>
+        <text class="art-hand" x="186" y="${(Q[1] + 4).toFixed(0)}" font-size="11" font-weight="800">Q</text>
+        <text class="art-hand" x="184" y="148" font-size="10">M</text>
+        <text class="art-hand-accent" x="236" y="26" font-size="10.5" font-weight="800">PA = PB</text>`);
+    },
+    'cn-p-bisect'() {
+      const G = (c, r, d) => [c[0] + r * Math.cos(d * Math.PI / 180), c[1] - r * Math.sin(d * Math.PI / 180)];
+      const f = p => p.map(n => n.toFixed(1)).join(' ');
+      const O = [50, 180], P = G(O, 120, 0), Q = G(O, 120, 44);
+      const t = 120 * Math.cos(22 * Math.PI / 180) + Math.sqrt(90 * 90 - Math.pow(120 * Math.sin(22 * Math.PI / 180), 2)), R = G(O, t, 22);
+      const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const mOP = mid(O, P), mOQ = mid(O, Q), mPR = mid(P, R), mQR = mid(Q, R);
+      return SK(200, '△OPR ≡ △OQR (SSS): OP = OQ, PR = QR, OR 공통', `
+        <path class="art-hl" d="M${f(O)} L${f(P)} L${f(R)} Z" stroke-width="0" fill="${FILL.hl}" fill-opacity="0.45"/>
+        <path class="art-accent-line" d="M${f(O)} L${f(Q)} L${f(R)} Z" stroke-width="0" fill="${FILL.ac}" fill-opacity="0.35"/>
+        <path class="art-pen" d="M${f(O)} L${f(G(O, 285, 0))} M${f(O)} L${f(G(O, 200, 44))}" stroke-width="2.2"/>
+        <path class="art-accent-line" d="M${f(P)} L${f(R)} L${f(Q)} M${f(O)} L${f(R)}" stroke-width="1.8"/>
+        <path class="art-pen" d="M${mOP[0]} ${mOP[1] - 6} v12 M${f(G(mOQ, 6, 134))} L${f(G(mOQ, 6, -46))}" stroke-width="1.6"/>
+        <path class="art-pen" d="M${mPR[0] - 7} ${mPR[1] - 3} h12 M${mPR[0] - 7} ${mPR[1] + 4} h12 M${mQR[0] - 3} ${mQR[1] - 7} v12 M${mQR[0] + 4} ${mQR[1] - 7} v12" stroke-width="1.6"/>
+        ${[O, P, Q, R].map(p => `<circle class="art-dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4"/>`).join('')}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">세 변이 같으면 각도 같다</text>
+        <text class="art-hand" x="36" y="196" font-size="11" font-weight="800">O</text>
+        <text class="art-hand" x="${(P[0] - 4).toFixed(0)}" y="196" font-size="11" font-weight="800">P</text>
+        <text class="art-hand" x="${(Q[0] - 18).toFixed(0)}" y="${(Q[1] - 2).toFixed(0)}" font-size="11" font-weight="800">Q</text>
+        <text class="art-hand-accent" x="${(R[0] + 6).toFixed(0)}" y="${(R[1] - 4).toFixed(0)}" font-size="11" font-weight="800">R</text>
+        <text class="art-hand" x="248" y="190" font-size="10">∠POR = ∠QOR</text>`);
+    },
+    'cn-p-vertical'() {
+      const G = (c, r, d) => [c[0] + r * Math.cos(d * Math.PI / 180), c[1] - r * Math.sin(d * Math.PI / 180)];
+      const f = p => p.map(n => n.toFixed(1)).join(' ');
+      const arc = (c, r, a1, a2) => `M${f(G(c, r, a1))} A${r} ${r} 0 0 0 ${f(G(c, r, a2))}`;
+      const C = [180, 106];
+      const L = (d, k, cls, txt) => { const p = G(C, 44, d); return `<text class="${cls}" x="${p[0].toFixed(1)}" y="${(p[1] + 4).toFixed(1)}" font-size="11" font-weight="800" text-anchor="middle">${txt}</text>`; };
+      return SK(196, '∠1 + ∠2 = 180°, ∠2 + ∠3 = 180° → ∠1 = ∠3', `
+        <path class="art-pen" d="M${f(G(C, 100, 25))} L${f(G(C, 100, 205))} M${f(G(C, 100, 145))} L${f(G(C, 100, 325))}" stroke-width="2.4"/>
+        <path class="art-hl" d="${arc(C, 24, 25, 145)} ${arc(C, 24, 205, 325)}" stroke-width="2"/>
+        <path class="art-accent-line" d="${arc(C, 18, -35, 25)} ${arc(C, 18, 145, 205)}" stroke-width="2"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">마주 보는 각</text>
+        ${L(85, 0, 'art-hand', '∠1')}${L(-5, 0, 'art-hand-accent', '∠2')}${L(265, 0, 'art-hand', '∠3')}${L(175, 0, 'art-hand-accent', '∠4')}
+        <text class="art-hand" x="40" y="186" font-size="10">∠1 + ∠2 = 180° = ∠2 + ∠3</text>
+        <text class="art-hand-accent" x="250" y="186" font-size="11" font-weight="800">→ ∠1 = ∠3</text>`);
+    },
+    'cn-p-triangle'() {
+      const G = (c, r, d) => [c[0] + r * Math.cos(d * Math.PI / 180), c[1] - r * Math.sin(d * Math.PI / 180)];
+      const f = p => p.map(n => n.toFixed(1)).join(' ');
+      const arc = (c, r, a1, a2) => `M${f(G(c, r, a1))} A${r} ${r} 0 ${a2 - a1 > 180 ? 1 : 0} 0 ${f(G(c, r, a2))}`;
+      const A = [44, 170], B = [194, 170], rA = 100, rB = 125;
+      const cx = (rA * rA - rB * rB + 150 * 150) / 300, C = [A[0] + cx, 170 - Math.sqrt(rA * rA - cx * cx)];
+      const aA = Math.atan2(170 - C[1], C[0] - A[0]) * 180 / Math.PI, aB = Math.atan2(170 - C[1], C[0] - B[0]) * 180 / Math.PI;
+      const L1 = [236, 170], L2 = [316, 170];
+      return SK(200, '6을 긋고 양 끝에서 반지름 4, 5인 원 → 만나는 점 C. 3, 4, 8은 원이 만나지 않는다', `
+        <path class="art-pen" d="${arc(A, rA, aA - 16, aA + 16)} ${arc(B, rB, aB - 14, aB + 14)}" stroke-width="1.4"/>
+        <path class="art-hl" d="M${f(A)} L${f(B)} L${f(C)} Z" stroke-width="2.2" fill="${FILL.hl}" fill-opacity="0.4"/>
+        <circle class="art-dot" cx="${C[0].toFixed(1)}" cy="${C[1].toFixed(1)}" r="3.4"/>
+        <path class="art-pen" d="M${f(L1)} L${f(L2)}" stroke-width="2"/>
+        <path class="art-bad-line" d="${arc(L1, 28, 0, 180)} ${arc(L2, 38, 0, 180)}" stroke-width="1.6"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">세 변 6, 4, 5</text>
+        <text class="art-hand" x="36" y="188" font-size="11" font-weight="800">A</text>
+        <text class="art-hand" x="190" y="188" font-size="11" font-weight="800">B</text>
+        <text class="art-hand-accent" x="${(C[0] - 4).toFixed(0)}" y="${(C[1] - 8).toFixed(0)}" font-size="11" font-weight="800">C</text>
+        <text class="art-hand" x="114" y="186" font-size="10">6</text>
+        <text class="art-hand" x="${((A[0] + C[0]) / 2 - 14).toFixed(0)}" y="${((A[1] + C[1]) / 2).toFixed(0)}" font-size="10">4</text>
+        <text class="art-hand" x="${((B[0] + C[0]) / 2 + 6).toFixed(0)}" y="${((B[1] + C[1]) / 2).toFixed(0)}" font-size="10">5</text>
+        <text class="art-hand-bad" x="240" y="112" font-size="10.5" font-weight="800">3, 4, 8은?</text>
+        <text class="art-hand-bad" x="236" y="188" font-size="10">원이 안 만난다</text>`);
+    },
+    'cn-f-hexagon'() {
+      const G = (c, r, d) => [c[0] + r * Math.cos(d * Math.PI / 180), c[1] - r * Math.sin(d * Math.PI / 180)];
+      const f = p => p.map(n => n.toFixed(1)).join(' ');
+      const arc = (c, r, a1, a2) => `M${f(G(c, r, a1))} A${r} ${r} 0 0 0 ${f(G(c, r, a2))}`;
+      const O = [180, 110], r = 70, V = [0, 1, 2, 3, 4, 5].map(k => G(O, r, k * 60));
+      const ticks = V.map((v, k) => { const pv = V[(k + 5) % 6]; const d = Math.atan2(pv[1] - v[1], v[0] - pv[0]) * 180 / Math.PI; return arc(pv, r, d - 9, d + 9); }).join(' ');
+      return SK(200, '반지름을 그대로 둔 컴퍼스로 원 둘레를 6번 찍으면 정육각형', `
+        <circle class="art-pen" cx="${O[0]}" cy="${O[1]}" r="${r}" stroke-width="1.5"/>
+        <path class="art-hl" d="M${V.map(f).join(' L')} Z" stroke-width="2.2" fill="${FILL.hl}" fill-opacity="0.4"/>
+        <path class="art-accent-line" d="M${f(O)} L${f(V[0])} L${f(V[1])} Z" stroke-width="1.8" fill="${FILL.ac}" fill-opacity="0.35"/>
+        <path class="art-pen" d="${ticks}" stroke-width="1.3"/>
+        ${V.map(p => `<circle class="art-dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3"/>`).join('')}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">반지름으로 6번 콕콕</text>
+        <text class="art-hand-accent" x="256" y="70" font-size="10" font-weight="800">정삼각형</text>
+        <text class="art-hand" x="264" y="178" font-size="10.5">한 변 = 반지름</text>`);
+    },
+    'cn-f-origami'() {
+      const G = (c, r, d) => [c[0] + r * Math.cos(d * Math.PI / 180), c[1] - r * Math.sin(d * Math.PI / 180)];
+      const f = p => p.map(n => n.toFixed(1)).join(' ');
+      const arc = (c, r, a1, a2) => `M${f(G(c, r, a1))} A${r} ${r} 0 0 0 ${f(G(c, r, a2))}`;
+      const A = [60, 186];
+      return SK(200, '60° 각을 종이접기로 20°씩 셋으로. 자와 컴퍼스로는 불가능', `
+        <rect class="art-pen" x="60" y="36" width="150" height="150" stroke-width="1.6" fill="${FILL.hl}" fill-opacity="0.15"/>
+        <path class="art-pen" d="M${f(A)} L${f(G(A, 150, 60))}" stroke-width="2.4"/>
+        <path class="art-accent-line" d="M${f(A)} L${f(G(A, 150, 20))} M${f(A)} L${f(G(A, 150, 40))}" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <path class="art-hl" d="${arc(A, 46, 0, 20)} ${arc(A, 52, 20, 40)} ${arc(A, 58, 40, 60)}" stroke-width="1.8"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">종이를 접어 셋으로</text>
+        <text class="art-hand-accent" x="${G(A, 70, 10)[0].toFixed(0)}" y="${G(A, 70, 10)[1].toFixed(0)}" font-size="9.5" font-weight="800">20°</text>
+        <text class="art-hand-accent" x="${G(A, 74, 30)[0].toFixed(0)}" y="${G(A, 74, 30)[1].toFixed(0)}" font-size="9.5" font-weight="800">20°</text>
+        <text class="art-hand-accent" x="${G(A, 78, 50)[0].toFixed(0)}" y="${G(A, 78, 50)[1].toFixed(0)}" font-size="9.5" font-weight="800">20°</text>
+        <text class="art-hand-bad" x="224" y="90" font-size="10.5" font-weight="800">자·컴퍼스 ✕</text>
+        <text class="art-hand" x="224" y="106" font-size="9.5">(1837 방첼)</text>
+        <text class="art-hand-accent" x="224" y="136" font-size="10.5" font-weight="800">종이접기 ○</text>
+        <text class="art-hand" x="224" y="152" font-size="9.5">(1980 아베)</text>`);
+    },
+    'cn-f-copy'() {
+      const G = (c, r, d) => [c[0] + r * Math.cos(d * Math.PI / 180), c[1] - r * Math.sin(d * Math.PI / 180)];
+      const f = p => p.map(n => n.toFixed(1)).join(' ');
+      const arc = (c, r, a1, a2) => `M${f(G(c, r, a1))} A${r} ${r} 0 0 0 ${f(G(c, r, a2))}`;
+      const A = [60, 96], B = [150, 96], C = [190, 160], Dp = [280, 160];
+      return SK(196, '선분 AB의 길이를 컴퍼스로 옮겨 CD = AB', `
+        <path class="art-pen" d="M${f(A)} L${f(B)}" stroke-width="2.4"/>
+        <path class="art-pen" d="M105 40 L${f(A)} M105 40 L${f(B)} M100 40 h10" stroke-width="2"/>
+        <path class="art-pen" d="M${f(C)} L320 160" stroke-width="1.6"/>
+        <path class="art-hl" d="M${f(C)} L${f(Dp)}" stroke-width="3"/>
+        <path class="art-accent-line" d="${arc(C, 90, -14, 14)}" stroke-width="1.6"/>
+        <path class="art-pen" d="M160 104 C190 112 205 130 212 148 M204 142 l8 6 l2 -10" stroke-width="1.4" stroke-dasharray="4 3"/>
+        ${[A, B, C, Dp].map(p => `<circle class="art-dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2"/>`).join('')}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">재지 않고 옮긴다</text>
+        <text class="art-hand" x="48" y="114" font-size="11" font-weight="800">A</text>
+        <text class="art-hand" x="148" y="116" font-size="11" font-weight="800">B</text>
+        <text class="art-hand" x="182" y="178" font-size="11" font-weight="800">C</text>
+        <text class="art-hand-accent" x="276" y="182" font-size="11" font-weight="800">D</text>
+        <text class="art-hand-accent" x="226" y="140" font-size="10.5" font-weight="800">CD = AB</text>
+        <text class="art-hand" x="200" y="56" font-size="10">유클리드의 컴퍼스:</text>
+        <text class="art-hand" x="200" y="72" font-size="10">떼면 접힌다 → 1권 2번</text>`);
+    },
+    'qd-intro'() {
+      const P = (ax, th, L = 90, b = 70) => { const r = th * Math.PI / 180; const D = [ax + L * Math.cos(r), 180 - L * Math.sin(r)]; return { A: [ax, 180], B: [ax + b, 180], C: [D[0] + b, D[1]], D }; };
+      const s = [P(44, 65), P(190, 35)];
+      const fr = (q, th) => { const r = th * Math.PI / 180; return `
+        <path class="art-pen" d="M${q.A} L${q.D} M${q.B} L${q.C}" stroke-width="2.4"/>
+        <path class="art-accent-line" d="M${q.D[0] - 10} ${q.D[1]} H${q.C[0] + 10}" stroke-width="4"/>
+        <path class="art-pen" d="M${q.C[0]} ${q.C[1] + 4} V180" stroke-width="1.1" stroke-dasharray="4 3"/>
+        <path class="art-hl" d="M${q.A[0] + 18} 180 A18 18 0 0 0 ${(q.A[0] + 18 * Math.cos(r)).toFixed(1)} ${(180 - 18 * Math.sin(r)).toFixed(1)}" stroke-width="1.8"/>
+        ${[q.A, q.B, q.C, q.D].map(p => `<circle class="art-dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2"/>`).join('')}`; };
+      return SK(206, '다리(검은 선) 두 쌍과 윗판·바닥이 평행사변형. 각을 바꿔도 윗판은 바닥과 평행', `
+        <path class="art-pen" d="M36 180 H350" stroke-width="2"/>
+        ${fr(s[0], 65)}${fr(s[1], 35)}`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">각만 바꿔 높이 조절</text>
+        <text class="art-hand" x="68" y="174" font-size="10">65°</text>
+        <text class="art-hand" x="214" y="174" font-size="10">35°</text>
+        <text class="art-hand-accent" x="158" y="144" font-size="10.5" font-weight="800">높게</text>
+        <text class="art-hand-accent" x="276" y="118" font-size="10.5" font-weight="800">낮게</text>
+        <text class="art-hand" x="210" y="56" font-size="11">윗판은 늘 수평</text>
+        <text class="art-hand" x="210" y="72" font-size="11">(대변이 평행)</text>`);
+    },
+    'qd-p-congruent'() {
+      const A = [70, 160], B = [250, 160], C = [300, 60], D = [120, 60];
+      return SK(196, '대각선 AC가 평행사변형을 합동인 두 삼각형으로 나눈다', `
+        <path class="art-hl" d="M${A} L${B} L${C} Z" stroke-width="0" fill="${FILL.hl}" fill-opacity="0.45"/>
+        <path class="art-accent-line" d="M${A} L${C} L${D} Z" stroke-width="0" fill="${FILL.ac}" fill-opacity="0.35"/>
+        <path class="art-pen" d="M${A} L${B} L${C} L${D} Z" stroke-width="2.2"/>
+        <path class="art-accent-line" d="M${A} L${C}" stroke-width="2"/>
+        <path class="art-pen" d="M160 154 v12 M210 54 v12" stroke-width="1.6"/>
+        <path class="art-pen" d="M89 106 h12 M89 114 h12 M269 106 h12 M269 114 h12" stroke-width="1.6"/>
+        <path class="art-hl" d="M236 160 A14 14 0 0 1 256 147" stroke-width="1.8"/>
+        <path class="art-hl" d="M134 60 A14 14 0 0 1 114 73" stroke-width="1.8"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">대각선 하나로 반씩</text>
+        <text class="art-hand" x="58" y="178" font-size="11" font-weight="800">A</text>
+        <text class="art-hand" x="254" y="178" font-size="11" font-weight="800">B</text>
+        <text class="art-hand" x="306" y="58" font-size="11" font-weight="800">C</text>
+        <text class="art-hand" x="106" y="54" font-size="11" font-weight="800">D</text>
+        <text class="art-hand-accent" x="200" y="26" font-size="11" font-weight="800">△ABC ≡ △CDA</text>`);
+    },
+    'qd-p-diagonal'() {
+      const A = [70, 160], B = [250, 160], C = [300, 60], D = [120, 60], O = [185, 110];
+      return SK(196, '두 대각선이 점 O에서 서로를 이등분: OA = OC, OB = OD', `
+        <path class="art-hl" d="M${O} L${A} L${B} Z M${O} L${C} L${D} Z" stroke-width="0" fill="${FILL.hl}" fill-opacity="0.45"/>
+        <path class="art-pen" d="M${A} L${B} L${C} L${D} Z" stroke-width="2.2"/>
+        <path class="art-accent-line" d="M${A} L${C} M${B} L${D}" stroke-width="2"/>
+        <path class="art-pen" d="M122 129 l11 12 M237 79 l11 12" stroke-width="1.6"/>
+        <path class="art-pen" d="M211 132 l12 6 M213 127 l12 6 M147 82 l12 6 M149 77 l12 6" stroke-width="1.6"/>
+        <circle class="art-dot" cx="${O[0]}" cy="${O[1]}" r="4"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">서로를 반으로</text>
+        <text class="art-hand" x="58" y="178" font-size="11" font-weight="800">A</text>
+        <text class="art-hand" x="254" y="178" font-size="11" font-weight="800">B</text>
+        <text class="art-hand" x="306" y="58" font-size="11" font-weight="800">C</text>
+        <text class="art-hand" x="106" y="54" font-size="11" font-weight="800">D</text>
+        <text class="art-hand-accent" x="192" y="104" font-size="11" font-weight="800">O</text>
+        <text class="art-hand" x="190" y="26" font-size="10.5">OA = OC, OB = OD</text>`);
+    },
+    'qd-p-area'() {
+      return SK(196, '왼쪽 삼각형을 오른쪽으로 옮기면 직사각형: 넓이 = 밑변 × 높이', `
+        <path class="art-bad-line" d="M60 160 L110 70 L110 160 Z" stroke-width="1.6" stroke-dasharray="5 4" fill="${FILL.bad}" fill-opacity="0.3"/>
+        <path class="art-hl" d="M200 160 L250 70 L250 160 Z" stroke-width="1.6" fill="${FILL.hl}" fill-opacity="0.5"/>
+        <path class="art-pen" d="M60 160 L200 160 L250 70 L110 70 Z" stroke-width="2.2"/>
+        <path class="art-accent-line" d="M110 70 V160 M110 150 h10 v10" stroke-width="1.8"/>
+        <path class="art-pen" d="M88 140 C130 122 190 122 226 142 M216 136 l10 6 l-11 3" stroke-width="1.6"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">잘라서 옮기면 직사각형</text>
+        <text class="art-hand" x="132" y="180" font-size="11">밑변</text>
+        <text class="art-hand-accent" x="116" y="94" font-size="10.5" font-weight="800">높이</text>
+        <text class="art-hand" x="262" y="120" font-size="11">넓이 =</text>
+        <text class="art-hand" x="262" y="136" font-size="11">밑변 × 높이</text>`);
+    },
+    'qd-p-family'() {
+      return SK(206, '평행사변형 안에 직사각형과 마름모, 둘이 겹친 곳이 정사각형', `
+        <rect class="art-pen" x="40" y="36" width="300" height="160" rx="14" stroke-width="2"/>
+        <ellipse class="art-hl" cx="150" cy="126" rx="92" ry="56" stroke-width="2" fill="${FILL.hl}" fill-opacity="0.35"/>
+        <ellipse class="art-accent-line" cx="230" cy="126" rx="92" ry="56" stroke-width="2" fill="${FILL.ac}" fill-opacity="0.25"/>
+        <rect class="art-pen" x="80" y="140" width="34" height="20" stroke-width="1.5"/>
+        <path class="art-pen" d="M268 150 L286 138 L304 150 L286 162 Z" stroke-width="1.5"/>
+        <rect class="art-pen" x="180" y="138" width="20" height="20" stroke-width="1.5"/>
+        <path class="art-pen" d="M290 52 L320 52 L312 66 L282 66 Z" stroke-width="1.5"/>`, `
+        <text class="art-hand" x="50" y="60" font-size="12" font-weight="800">평행사변형</text>
+        <text class="art-hand" x="72" y="122" font-size="11" font-weight="800">직사각형</text>
+        <text class="art-hand" x="72" y="136" font-size="9">+ 한 각이 직각</text>
+        <text class="art-hand-accent" x="258" y="122" font-size="11" font-weight="800">마름모</text>
+        <text class="art-hand" x="250" y="136" font-size="9">+ 이웃 변이 같다</text>
+        <text class="art-hand" x="190" y="122" font-size="11" font-weight="800" text-anchor="middle">정사각형</text>`);
+    },
+    'qd-f-frame'() {
+      return SK(196, '마주 보는 변이 같은 틀에서 두 대각선까지 같으면 직사각형', `
+        <rect class="art-pen" x="50" y="50" width="160" height="120" stroke-width="3"/>
+        <path class="art-accent-line" d="M50 170 L210 50 M50 50 L210 170" stroke-width="1.8"/>
+        <path class="art-pen" d="M50 160 h10 v10 M200 50 v10 h10" stroke-width="1.2"/>
+        <path class="art-bad-line" d="M250 170 L320 170 L340 110 L270 110 Z" stroke-width="2"/>
+        <path class="art-bad-line" d="M250 170 L340 110 M320 170 L270 110" stroke-width="1.3" stroke-dasharray="4 3"/>`, `
+        <text class="art-hand" x="40" y="30" font-size="13.5">대각선 두 개를 재 본다</text>
+        <text class="art-hand-accent" x="96" y="96" font-size="10.5" font-weight="800">100</text>
+        <text class="art-hand-accent" x="146" y="96" font-size="10.5" font-weight="800">100</text>
+        <text class="art-hand" x="120" y="188" font-size="10">80</text>
+        <text class="art-hand" x="36" y="114" font-size="10">60</text>
+        <text class="art-hand-bad" x="262" y="98" font-size="10.5" font-weight="800">대각선 ≠</text>
+        <text class="art-hand-bad" x="262" y="188" font-size="10">기운 틀</text>`);
+    },
+    'qd-f-wiper'() {
+      const arm = (p, th) => { const r = th * Math.PI / 180; return [p[0] + 90 * Math.cos(r), 175 - 90 * Math.sin(r)]; };
+      const P1 = [110, 175], P2 = [180, 175];
+      const st = th => { const q1 = arm(P1, th), q2 = arm(P2, th); return { q1, q2, m: (q1[0] + q2[0]) / 2 }; };
+      const a = st(60), g = st(120);
+      const f = v => v.map(n => n.toFixed(1)).join(',');
+      return SK(206, '두 팔과 연결대, 받침이 평행사변형 → 날이 기울지 않고 수직으로 선다', `
+        <path class="art-pen" d="M44 190 L64 36 L316 36 L336 190 Z" stroke-width="1.4" stroke-dasharray="2 4"/>
+        <path class="art-pen" d="M${f(P1)} L${f(g.q1)} M${f(P2)} L${f(g.q2)} M${f(g.q1)} L${f(g.q2)} M${g.m.toFixed(1)} 60 V135" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <path class="art-pen" d="M${f(P1)} L${f(a.q1)} M${f(P2)} L${f(a.q2)}" stroke-width="2.4"/>
+        <path class="art-accent-line" d="M${f(a.q1)} L${f(a.q2)}" stroke-width="2.4"/>
+        <path class="art-accent-line" d="M${a.m.toFixed(1)} 60 V135" stroke-width="4"/>
+        <path class="art-pen" d="M${f(P1)} L${f(P2)}" stroke-width="2"/>
+        ${[P1, P2, a.q1, a.q2].map(p => `<circle class="art-dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2"/>`).join('')}`, `
+        <text class="art-hand" x="74" y="28" font-size="13.5">버스 와이퍼</text>
+        <text class="art-hand-accent" x="${(a.m + 8).toFixed(0)}" y="70" font-size="10.5" font-weight="800">날은 늘 수직</text>
+        <text class="art-hand" x="70" y="56" font-size="10">점선: 이전 위치</text>`);
+    },
+    'qd-f-rhombus'() {
+      return SK(200, '마름모는 두 대각선이 만드는 직사각형의 꼭 절반', `
+        <rect class="art-pen" x="80" y="35" width="200" height="150" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <path class="art-hl" d="M80 110 L180 35 L280 110 L180 185 Z" stroke-width="2.2" fill="${FILL.hl}" fill-opacity="0.5"/>
+        <path class="art-accent-line" d="M80 110 H280 M180 35 V185" stroke-width="1.8"/>
+        <path class="art-pen" d="M190 110 v-10 h-10" stroke-width="1.2"/>`, `
+        <text class="art-hand" x="40" y="26" font-size="13.5">직사각형의 절반</text>
+        <text class="art-hand-accent" x="218" y="126" font-size="10.5" font-weight="800">d₁ = 8</text>
+        <text class="art-hand-accent" x="132" y="74" font-size="10.5" font-weight="800">d₂ = 6</text>
+        <text class="art-hand" x="290" y="150" font-size="10">8 × 6 ÷ 2</text>
+        <text class="art-hand" x="290" y="166" font-size="10">= 24</text>`);
+    },
+    'tp-intro'() {
+      const A = [70, 170], B = [290, 170], C = [130, 60];
+      const O = [180, 158.6];
+      return SK(206, '세 변의 수직이등분선(점선)이 한 점 O에서 만난다. O에서 세 마을까지 거리가 같다', `
+        <path class="art-pen" d="M${A} L${B} L${C} Z" stroke-width="2.2"/>
+        <path class="art-pen" d="M180 190 V60" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <path class="art-pen" d="M45 85 L210 175" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <path class="art-pen" d="M245 64 L165 180" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <path class="art-accent-line" d="M${O} L${A} M${O} L${B} M${O} L${C}" stroke-width="1.8"/>
+        ${[A, B, C].map(p => `<rect class="art-hl" x="${p[0] - 7}" y="${p[1] - 12}" width="14" height="12" stroke-width="1.6" fill="${FILL.hl}" fill-opacity="0.5"/>`).join('')}
+        <circle class="art-accent-line" cx="${O[0]}" cy="${O[1]}" r="5" stroke-width="2" fill="${FILL.ac}"/>`, `
+        <text class="art-hand" x="24" y="26" font-size="13.5">세 마을, 같은 거리</text>
+        <text class="art-hand" x="58" y="190" font-size="11" font-weight="800">A</text>
+        <text class="art-hand" x="298" y="190" font-size="11" font-weight="800">B</text>
+        <text class="art-hand" x="110" y="58" font-size="11" font-weight="800">C</text>
+        <text class="art-hand-accent" x="190" y="150" font-size="11" font-weight="800">O 소방서</text>
+        <text class="art-hand" x="230" y="100" font-size="10">OA = OB = OC</text>`);
+    },
+    'tp-p-bisector'() {
+      return SK(196, '수직이등분선 위의 P: △PMA ≡ △PMB (SAS) → PA = PB', `
+        <path class="art-pen" d="M70 160 H290" stroke-width="2.2"/>
+        <path class="art-pen" d="M180 180 V40" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <path class="art-accent-line" d="M70 160 L180 70 L290 160" stroke-width="2"/>
+        <path class="art-pen" d="M180 150 h10 v10" stroke-width="1.2"/>
+        <path class="art-pen" d="M122 155 v10 M238 155 v10" stroke-width="1.6"/>
+        <circle class="art-dot" cx="180" cy="70" r="4"/>`, `
+        <text class="art-hand" x="24" y="24" font-size="13.5">두 끝점에서 같은 거리</text>
+        <text class="art-hand" x="60" y="176" font-size="11" font-weight="800">A</text>
+        <text class="art-hand" x="292" y="176" font-size="11" font-weight="800">B</text>
+        <text class="art-hand" x="184" y="176" font-size="10.5">M</text>
+        <text class="art-hand" x="186" y="64" font-size="11" font-weight="800">P</text>
+        <text class="art-hand-accent" x="104" y="108" font-size="10.5" font-weight="800">PA</text>
+        <text class="art-hand-accent" x="240" y="108" font-size="10.5" font-weight="800">PB</text>
+        <text class="art-hand" x="220" y="56" font-size="10">수직이등분선</text>`);
+    },
+    'tp-p-incircle'() {
+      const A = [60, 170], B = [300, 170], C = [120, 50];
+      const a = Math.hypot(B[0] - C[0], B[1] - C[1]), b = Math.hypot(A[0] - C[0], A[1] - C[1]), c = Math.hypot(A[0] - B[0], A[1] - B[1]);
+      const I = [(a * A[0] + b * B[0] + c * C[0]) / (a + b + c), (a * A[1] + b * B[1] + c * C[1]) / (a + b + c)];
+      const r = 170 - I[1];
+      return SK(196, '세 각의 이등분선이 만나는 점 I는 세 변에서 같은 거리 r → 내접원의 중심', `
+        <path class="art-pen" d="M${A} L${B} L${C} Z" stroke-width="2.2"/>
+        <path class="art-pen" d="M${A} L${I} M${B} L${I} M${C} L${I}" stroke-width="1.1" stroke-dasharray="4 3"/>
+        <circle class="art-hl" cx="${I[0].toFixed(1)}" cy="${I[1].toFixed(1)}" r="${r.toFixed(1)}" stroke-width="2" fill="${FILL.hl}" fill-opacity="0.2"/>
+        <path class="art-accent-line" d="M${I[0].toFixed(1)} ${I[1].toFixed(1)} V170" stroke-width="2"/>
+        <circle class="art-accent-line" cx="${I[0].toFixed(1)}" cy="${I[1].toFixed(1)}" r="4" stroke-width="2" fill="${FILL.ac}"/>`, `
+        <text class="art-hand" x="24" y="24" font-size="13.5">세 변에 닿는 원</text>
+        <text class="art-hand-accent" x="${(I[0] + 6).toFixed(1)}" y="${(I[1] - 6).toFixed(1)}" font-size="11" font-weight="800">I</text>
+        <text class="art-hand-accent" x="${(I[0] + 5).toFixed(1)}" y="${(I[1] + r / 2 + 8).toFixed(1)}" font-size="10" font-weight="800">r</text>
+        <text class="art-hand" x="48" y="186" font-size="11" font-weight="800">A</text>
+        <text class="art-hand" x="302" y="186" font-size="11" font-weight="800">B</text>
+        <text class="art-hand" x="112" y="44" font-size="11" font-weight="800">C</text>`);
+    },
+    'tp-p-position'() {
+      const tri = (ox, P, cls) => { const [A, B, C] = P.map(p => [p[0] + ox, p[1]]); const D = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1])); const sq = p => p[0] * p[0] + p[1] * p[1]; const ux = (sq(A) * (B[1] - C[1]) + sq(B) * (C[1] - A[1]) + sq(C) * (A[1] - B[1])) / D, uy = (sq(A) * (C[0] - B[0]) + sq(B) * (A[0] - C[0]) + sq(C) * (B[0] - A[0])) / D; return `<path class="art-pen" d="M${A} L${B} L${C} Z" stroke-width="2"/><circle class="${cls}" cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="4.5" stroke-width="2" fill="${cls === 'art-bad-line' ? FILL.bad : FILL.ac}"/>`; };
+      return SK(210, '예각 → 외심이 안, 직각 → 빗변 중점, 둔각 → 밖', `
+        ${tri(0, [[20, 150], [100, 150], [55, 80]], 'art-accent-line')}
+        ${tri(0, [[130, 150], [210, 150], [130, 90]], 'art-accent-line')}
+        ${tri(0, [[240, 150], [340, 150], [262, 125]], 'art-bad-line')}`, `
+        <text class="art-hand" x="24" y="24" font-size="13.5">외심은 어디에?</text>
+        <text class="art-hand" x="60" y="198" font-size="10.5" font-weight="800" text-anchor="middle">예각: 안</text>
+        <text class="art-hand" x="170" y="198" font-size="10.5" font-weight="800" text-anchor="middle">직각: 빗변 중점</text>
+        <text class="art-hand-bad" x="290" y="198" font-size="10.5" font-weight="800" text-anchor="middle">둔각: 밖</text>`);
+    },
+    'tp-p-isosceles'() {
+      return SK(196, 'AB = AC면 ∠B = ∠C. 꼭지각의 이등분선은 밑변을 수직이등분한다', `
+        <path class="art-hl" d="M180 40 L90 170 H270 Z" stroke-width="2.2" fill="${FILL.hl}" fill-opacity="0.15"/>
+        <path class="art-accent-line" d="M180 40 V170" stroke-width="2" stroke-dasharray="5 4"/>
+        <path class="art-pen" d="M180 160 h10 v10" stroke-width="1.2"/>
+        <path class="art-pen" d="M128 100 l10 6 M222 106 l10 -6" stroke-width="1.6"/>
+        <path class="art-pen" d="M106 170 a16 16 0 0 0 -7 -12 M254 170 a16 16 0 0 1 7 -12" stroke-width="1.4" fill="none"/>`, `
+        <text class="art-hand" x="24" y="24" font-size="13.5">이등변삼각형</text>
+        <text class="art-hand" x="180" y="34" font-size="11" font-weight="800" text-anchor="middle">A</text>
+        <text class="art-hand" x="80" y="186" font-size="11" font-weight="800">B</text>
+        <text class="art-hand" x="272" y="186" font-size="11" font-weight="800">C</text>
+        <text class="art-hand-accent" x="240" y="80" font-size="10">외심·내심·무게중심이</text>
+        <text class="art-hand-accent" x="240" y="96" font-size="10">모두 이 점선 위</text>
+        <text class="art-hand" x="112" y="162" font-size="9.5">∠B</text>
+        <text class="art-hand" x="236" y="162" font-size="9.5">= ∠C</text>`);
+    },
+    'tp-f-right'() {
+      return SK(196, '직각삼각형의 외심은 빗변의 중점. 세 꼭짓점까지 거리 = 빗변 ÷ 2', `
+        <circle class="art-hl" cx="185" cy="115" r="75" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>
+        <path class="art-pen" d="M125 160 L245 70 M125 160 V70 H245" stroke-width="2.2"/>
+        <path class="art-pen" d="M125 80 h10 v-10" stroke-width="1.2"/>
+        <path class="art-accent-line" d="M185 115 L125 70" stroke-width="1.8"/>
+        <circle class="art-accent-line" cx="185" cy="115" r="5" stroke-width="2" fill="${FILL.ac}"/>`, `
+        <text class="art-hand" x="24" y="24" font-size="13.5">직각삼각형의 외심</text>
+        <text class="art-hand-accent" x="192" y="132" font-size="10.5" font-weight="800">빗변의 중점</text>
+        <text class="art-hand" x="270" y="110" font-size="10">세 꼭짓점까지</text>
+        <text class="art-hand" x="270" y="126" font-size="10">거리 = 빗변 ÷ 2</text>`);
+    },
+    'tp-f-fountain'() {
+      return SK(196, '6-8-10 삼각형 공원: 넓이 24 = r × 24 ÷ 2 → 가장 큰 원형 분수의 반지름 r = 2 m', `
+        <path class="art-pen" d="M60 170 H300 L60 50 Z" stroke-width="2.2" fill="${FILL.hl}" fill-opacity="0.1"/>
+        <circle class="art-hl" cx="100" cy="130" r="40" stroke-width="2.2" fill="${FILL.hl}" fill-opacity="0.3"/>
+        <path class="art-accent-line" d="M100 130 V170" stroke-width="2"/>`, `
+        <text class="art-hand" x="24" y="24" font-size="13.5">가장 큰 원형 분수</text>
+        <text class="art-hand" x="180" y="186" font-size="10.5" text-anchor="middle">8 m</text>
+        <text class="art-hand" x="46" y="114" font-size="10.5" text-anchor="end">6 m</text>
+        <text class="art-hand" x="190" y="100" font-size="10.5">10 m</text>
+        <text class="art-hand-accent" x="106" y="156" font-size="10" font-weight="800">r = 2</text>`);
+    },
+    'tp-f-morley'() {
+      const A = [50, 170], B = [310, 170], C = [130, 50];
+      const ang = (P, Q) => Math.atan2(Q[1] - P[1], Q[0] - P[0]);
+      const tris = (P, Q, R) => { const a1 = ang(P, Q), a2 = ang(P, R); let d = a2 - a1; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return [a1 + d / 3, a1 + 2 * d / 3]; };
+      const inter = (P, t1, Q, t2) => { const d1 = [Math.cos(t1), Math.sin(t1)], d2 = [Math.cos(t2), Math.sin(t2)]; const den = d1[0] * d2[1] - d1[1] * d2[0]; const s = ((Q[0] - P[0]) * d2[1] - (Q[1] - P[1]) * d2[0]) / den; return [P[0] + s * d1[0], P[1] + s * d1[1]]; };
+      const tA = tris(A, B, C), tB = tris(B, C, A), tC = tris(C, A, B);
+      const X = inter(B, tB[1], C, tC[0]), Y = inter(C, tC[1], A, tA[0]), Z = inter(A, tA[1], B, tB[0]);
+      const ln = (P, Q) => `M${P[0].toFixed(1)} ${P[1].toFixed(1)} L${Q[0].toFixed(1)} ${Q[1].toFixed(1)}`;
+      return SK(196, '세 각을 삼등분한 선들이 만드는 가운데 삼각형은 언제나 정삼각형', `
+        <path class="art-pen" d="M${A} L${B} L${C} Z" stroke-width="2"/>
+        <path class="art-pen" d="${ln(A, Y)} ${ln(A, Z)} ${ln(B, Z)} ${ln(B, X)} ${ln(C, X)} ${ln(C, Y)}" stroke-width="1" stroke-dasharray="3 3"/>
+        <path class="art-accent-line" d="${ln(X, Y)} ${ln(Y, Z)} ${ln(Z, X)}" stroke-width="2.4" fill="${FILL.ac}" fill-opacity="0.3"/>`, `
+        <text class="art-hand" x="24" y="24" font-size="13.5">모를리의 정리 (1899)</text>
+        <text class="art-hand-accent" x="240" y="80" font-size="10.5" font-weight="800">가운데는</text>
+        <text class="art-hand-accent" x="240" y="96" font-size="10.5" font-weight="800">정삼각형!</text>`);
+    },
     'pf-intro'() {
       const node = (x, y, t, leaf) => `<circle class="${leaf ? 'art-accent-line' : 'art-hl'}" cx="${x}" cy="${y}" r="13" stroke-width="2" fill="${leaf ? FILL.ac : FILL.hl}" fill-opacity="0.3"/>`;
       const N = [[110, 50, '360'], [70, 90, '2', 1], [150, 90, '180'], [110, 130, '2', 1], [190, 130, '90'], [150, 170, '2', 1], [230, 170, '45'], [200, 205, '3', 1], [260, 205, '15']];
