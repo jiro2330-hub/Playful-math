@@ -84,7 +84,13 @@
     live.addEventListener('pointermove', onMove);
     live.addEventListener('pointerup', onUp);
     live.addEventListener('pointercancel', onUp);
+    live.addEventListener('lostpointercapture', onUp);
     live.addEventListener('contextmenu', e => e.preventDefault());
+    // 아이패드 Safari: touch-action 만으로는 펜·손바닥이 닿을 때 화면 스크롤·확대·돋보기·글자 선택이
+    // 일어나는 경우가 있어, 노트 위의 터치 기본 동작을 직접 막는다(패시브가 아니어야 막힌다).
+    ['touchstart', 'touchmove', 'touchend'].forEach(t => live.addEventListener(t, e => { if (e.cancelable) e.preventDefault(); }, { passive: false }));
+    ['gesturestart', 'gesturechange'].forEach(t => live.addEventListener(t, e => e.preventDefault()));
+    document.addEventListener('visibilitychange', () => { if (document.hidden && drawing) finish(); });
 
     if (window.ResizeObserver) new ResizeObserver(resize).observe(paper);
     window.addEventListener('resize', resize);
@@ -138,8 +144,11 @@
   }
 
   // ---------- 캔버스 ----------
+  let resizeLater = false;
   function resize() {
     if (!paper) return;
+    // 그리는 도중 크기가 바뀌면(주소창이 숨거나 나타날 때 등) 쓰던 획이 사라지고 좌표가 어긋난다 → 다 쓴 뒤에 처리
+    if (drawing) { resizeLater = true; return; }
     const rect = paper.getBoundingClientRect();
     if (rect.width < 2 || rect.height < 2) return;
     dpr = window.devicePixelRatio || 1;
@@ -208,18 +217,23 @@
     }
     if (prefs.penOnly && e.pointerType === 'touch') return;
     if (e.button > 0 && e.pointerType === 'mouse') return;
+    if (drawing && drawing.id !== e.pointerId) {
+      // 이미 쓰는 중에 다른 손가락·손바닥이 닿으면 무시한다. 단, 손가락으로 쓰던 중 펜이 닿으면 펜이 이어받는다.
+      if (!(e.pointerType === 'pen' && drawing.type !== 'pen')) return;
+      drawing = null; lctx.clearRect(0, 0, W, H);
+    }
     e.preventDefault();
     try { live.setPointerCapture(e.pointerId); } catch (err) { /* 일부 환경에서 실패해도 그리기는 계속 */ }
     clearTimeout(clearArmed); clearArmed = 0;
     const erasing = prefs.tool === 'eraser' || (e.buttons & 32);   // 펜 뒤쪽 지우개 버튼
     if (erasing) {
       eraseSnap = JSON.stringify(strokes()); erased = false;
-      drawing = { erase: true, id: e.pointerId };
+      drawing = { erase: true, id: e.pointerId, type: e.pointerType };
       eraseAt(pos(e));
       return;
     }
     const t = prefs.tool === 'hl' ? 'hl' : 'pen';
-    drawing = { id: e.pointerId, s: { t, c: prefs.color, s: r4(SIZES[t][prefs.size] / W), p: [pos(e)] } };
+    drawing = { id: e.pointerId, type: e.pointerType, s: { t, c: prefs.color, s: r4(SIZES[t][prefs.size] / W), p: [pos(e)] } };
     lctx.clearRect(0, 0, W, H);
     drawStroke(lctx, drawing.s);
   }
@@ -242,17 +256,19 @@
 
   function onUp(e) {
     if (!drawing || e.pointerId !== drawing.id) return;
-    if (drawing.erase) {
+    finish();
+  }
+  function finish() {
+    const d = drawing; drawing = null;
+    if (d.erase) {
       if (erased) { hist().undo.push(eraseSnap); hist().redo = []; persist(); }
-      drawing = null; eraseSnap = null;
-      syncUI();
-      return;
+      eraseSnap = null;
+    } else {
+      pushUndo();
+      strokes().push(d.s);
+      persist();
     }
-    pushUndo();
-    strokes().push(drawing.s);
-    drawing = null;
-    persist();
-    redraw();
+    if (resizeLater) { resizeLater = false; resize(); } else if (d.erase) syncUI(); else redraw();
   }
 
   function eraseAt(p) {
@@ -295,7 +311,7 @@
     init: build,
     setPage(key, label) {
       if (!root) return;
-      if (drawing) drawing = null;
+      if (drawing) finish();
       pageKey = key;
       root.querySelector('.nb-page').textContent = '— ' + label;
       resize();

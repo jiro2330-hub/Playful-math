@@ -500,6 +500,9 @@ body.mode-pad .nb-collapse { display: none; }
 .nb-paper { position: relative; flex: 1; min-height: 0; overflow: hidden; background-color: var(--paper); }
 .nb-paper canvas { position: absolute; left: 0; top: 0; }
 .nb-live { touch-action: none; cursor: crosshair; }
+/* 펜·손바닥이 노트에 닿을 때 글자 선택, 길게 누르기 메뉴, 화면 끌림이 생기지 않게 */
+.notebook, .nb-paper, .nb-paper canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.nb-paper { touch-action: none; overscroll-behavior: contain; }
 .nb-paper.erasing .nb-live { cursor: cell; }
 .nb-paper.bg-grid {
   background-image:
