@@ -511,6 +511,44 @@ body.mode-pad .nb-collapse { display: none; }
   background-size: 24px 24px;
 }
 .nb-paper.bg-lines { background-image: linear-gradient(to bottom, var(--paper-line) 1px, transparent 1px); background-size: 100% 32px; }
+.nb-paper.bg-dots { background-image: radial-gradient(circle, #cfd5df 1.1px, transparent 1.4px); background-size: 24px 24px; background-position: 12px 12px; }
+/* v2 도구 막대 */
+.nb-pens { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.nb-pens::-webkit-scrollbar { display: none; }
+.nb-pens button { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.nb-ico { display: inline-block; width: 6px; height: 16px; border-radius: 2px 2px 3px 3px; background: currentColor; opacity: 0.7; }
+.nb-ico-fountain { clip-path: polygon(50% 100%, 0 45%, 0 0, 100% 0, 100% 45%); }
+.nb-ico-ball { border-radius: 3px; }
+.nb-ico-gel { width: 7px; border-radius: 3px 3px 4px 4px; }
+.nb-ico-pencil { clip-path: polygon(50% 100%, 0 70%, 0 0, 100% 0, 100% 70%); background: repeating-linear-gradient(0deg, currentColor 0 2px, transparent 2px 3px); }
+.nb-ico-brush { width: 8px; clip-path: polygon(50% 100%, 0 55%, 15% 0, 85% 0, 100% 55%); }
+.nb-ico-hl { width: 10px; height: 14px; border-radius: 2px; background: #ffd43b; opacity: 1; }
+.nb-ico-eraser { width: 14px; height: 9px; border-radius: 2px; background: none; border: 2px solid currentColor; }
+.nb-tools button.on .nb-ico { opacity: 1; }
+.nb-colors { flex-wrap: wrap; }
+.nb-tools .nb-swatch { width: 30px; }
+.nb-tools .nb-swatch::after { width: 18px; height: 18px; }
+.nb-tools .nb-swatch.on::after { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--sw); }
+.nb-tools .nb-swatch.nb-custom::after { border-radius: 6px; }
+.nb-add { position: relative; width: 30px; height: 34px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 9px; }
+.nb-add span { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.875rem; color: var(--ink);
+  background: conic-gradient(#ff6b6b, #ffd43b, #69db7c, #4dabf7, #b197fc, #ff6b6b); box-shadow: inset 0 0 0 5px var(--bg-2); }
+.nb-add input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; border: 0; padding: 0; }
+.nb-note { font-size: 0.75rem; color: var(--sub); padding: 0 8px; font-weight: 600; }
+.nb-sizebox { gap: 8px; padding: 3px 10px; }
+.nb-dot { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
+.nb-dot i { display: block; border-radius: 50%; }
+.nb-dot i.er { border: 1.5px dashed var(--sub); }
+.nb-range { width: 120px; accent-color: var(--brand, #5b5bd6); }
+.nb-sizev { min-width: 2.2em; font-size: 0.75rem; font-weight: 700; color: var(--sub); text-align: right; }
+.nb-panel { display: none; padding: 8px 16px 12px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+.nb-panel.open { display: block; }
+.nb-row { display: flex; align-items: center; gap: 10px; margin: 4px 0; flex-wrap: wrap; }
+.nb-row > span { width: 6.5em; font-size: 0.8125rem; font-weight: 700; color: var(--ink); }
+.nb-seg { display: inline-flex; background: var(--card); border-radius: 10px; padding: 2px; gap: 2px; }
+.nb-seg button { border: 0; background: transparent; color: var(--sub); font: inherit; font-size: 0.75rem; font-weight: 700; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+.nb-seg button.on { background: var(--brand-soft, #ecebff); color: var(--brand-ink, #3f3fbf); }
+.nb-help { margin: 6px 0 0; font-size: 0.75rem; color: var(--sub); line-height: 1.5; }
 
 /* =========================================================
    먼저 알아야 할 것 (선수 지식)
