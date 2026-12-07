@@ -1,6 +1,6 @@
 // 수학놀이 서비스 워커 — 오프라인 실행과 홈 화면 앱 지원
 // 배포할 때마다 VERSION 이 바뀌어 새 파일을 받는다.
-const VERSION = 'suhaknori-b5e734cd';
+const VERSION = 'suhaknori-12841a92';
 const RUNTIME = 'suhaknori-runtime';
 const PRECACHE = [
   "./",
@@ -40,15 +40,21 @@ const PRECACHE = [
   "content/elementary/stats/band-pie-graph.js",
   "content/elementary/stats/chance-elem.js",
   "content/elementary/stats/graphs-elem.js",
+  "content/graduate/math/fourier.js",
   "content/high/math/bayes.js",
+  "content/high/math/complex-number.js",
   "content/high/math/derivative.js",
   "content/high/math/exponential.js",
   "content/high/math/function-composition.js",
   "content/high/math/function-limit.js",
   "content/high/math/integral.js",
   "content/high/math/limit.js",
+  "content/high/math/log-function.js",
+  "content/high/math/matrix.js",
+  "content/high/math/natural-e.js",
   "content/high/math/quadratic-formula.js",
   "content/high/math/rational-function.js",
+  "content/high/math/remainder-theorem.js",
   "content/high/math/sequence.js",
   "content/high/math/sets-logic.js",
   "content/high/math/space-coordinates.js",
@@ -113,6 +119,10 @@ const PRECACHE = [
   "content/plus/people.js",
   "content/plus/quadratic-formula.js",
   "content/plus/uniform-acceleration.js",
+  "content/university/math/eigen.js",
+  "content/university/math/euler-formula.js",
+  "content/university/math/ode.js",
+  "content/university/math/taylor.js",
   "css/style.css",
   "icons/apple-touch-icon.png",
   "icons/favicon-64.png",
