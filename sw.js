@@ -1,6 +1,6 @@
 // 수학놀이 서비스 워커 — 오프라인 실행과 홈 화면 앱 지원
 // 배포할 때마다 VERSION 이 바뀌어 새 파일을 받는다.
-const VERSION = 'suhaknori-11af07e6';
+const VERSION = 'suhaknori-c2ea5a51';
 const RUNTIME = 'suhaknori-runtime';
 const PRECACHE = [
   "./",
@@ -47,6 +47,8 @@ const PRECACHE = [
   "content/graduate/math/measure.js",
   "content/graduate/math/sde.js",
   "content/graduate/math/variational.js",
+  "content/graduate/physics/dirac.js",
+  "content/graduate/physics/general-relativity.js",
   "content/graduate/physics/navier-stokes.js",
   "content/graduate/physics/partition.js",
   "content/graduate/stats/bayesian-inference.js",
@@ -78,6 +80,8 @@ const PRECACHE = [
   "content/high/physics/doppler.js",
   "content/high/physics/energy-conservation.js",
   "content/high/physics/gravitation.js",
+  "content/high/physics/induction.js",
+  "content/high/physics/magnetic-field-current.js",
   "content/high/physics/matter-wave.js",
   "content/high/physics/momentum.js",
   "content/high/physics/newton-second.js",
@@ -157,7 +161,9 @@ const PRECACHE = [
   "content/university/math/taylor.js",
   "content/university/physics/entropy.js",
   "content/university/physics/harmonic.js",
+  "content/university/physics/maxwell.js",
   "content/university/physics/schrodinger.js",
+  "content/university/physics/special-relativity.js",
   "content/university/physics/uncertainty.js",
   "content/university/physics/wave-equation.js",
   "content/university/stats/clt.js",
