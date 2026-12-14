@@ -1,6 +1,6 @@
 // 수학놀이 서비스 워커 — 오프라인 실행과 홈 화면 앱 지원
 // 배포할 때마다 VERSION 이 바뀌어 새 파일을 받는다.
-const VERSION = 'suhaknori-df412698';
+const VERSION = 'suhaknori-e1813d10';
 const RUNTIME = 'suhaknori-runtime';
 const PRECACHE = [
   "./",
@@ -10,6 +10,7 @@ const PRECACHE = [
   "content/elementary/math/area-polygon.js",
   "content/elementary/math/circle-area.js",
   "content/elementary/math/congruence-symmetry.js",
+  "content/elementary/math/cube-stacking.js",
   "content/elementary/math/decimal.js",
   "content/elementary/math/division.js",
   "content/elementary/math/divisor-multiple.js",
@@ -21,9 +22,11 @@ const PRECACHE = [
   "content/elementary/math/order-of-operations.js",
   "content/elementary/math/pattern-correspondence.js",
   "content/elementary/math/place-value.js",
+  "content/elementary/math/plane-moves.js",
   "content/elementary/math/proportion-elem.js",
   "content/elementary/math/ratio-percent.js",
   "content/elementary/math/rounding.js",
+  "content/elementary/math/shapes-classify.js",
   "content/elementary/math/solids.js",
   "content/elementary/math/volume-cuboid.js",
   "content/elementary/physics/circuit.js",
@@ -39,6 +42,8 @@ const PRECACHE = [
   "content/elementary/stats/average.js",
   "content/elementary/stats/band-pie-graph.js",
   "content/elementary/stats/chance-elem.js",
+  "content/elementary/stats/counting-elem.js",
+  "content/elementary/stats/data-sort.js",
   "content/elementary/stats/graphs-elem.js",
   "content/graduate/math/differential-geometry.js",
   "content/graduate/math/fourier.js",
