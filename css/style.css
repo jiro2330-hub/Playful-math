@@ -153,6 +153,9 @@ main > *:nth-child(3) { animation-delay: 0.08s; }
 main > *:nth-child(4) { animation-delay: 0.12s; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { main > * { animation: none; } }
+main.no-rise > * { animation: none; }
+/* 스크롤로 옮겨 갈 때 상단바에 가리지 않게 */
+[id^="step-"], .card, .example { scroll-margin-top: calc(var(--topbar-h, 110px) + 10px); }
 
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
@@ -428,9 +431,9 @@ details.principle p { margin: 10px 0 2px; color: var(--sub); }
 .stat.accent { background: var(--grad); color: #fff; border: 0; }
 .stat.accent span { color: rgba(255, 255, 255, 0.8); }
 .toast {
-  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 50;
-  background: var(--ink); color: var(--card); padding: 12px 18px; border-radius: 14px; font-weight: 700; font-size: 0.9375rem;
-  box-shadow: var(--shadow-lg);
+  position: fixed; left: 50%; top: calc(var(--topbar-h, 110px) + 8px); transform: translateX(-50%); z-index: 50;
+  background: var(--ink); color: var(--card); padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 0.8125rem;
+  box-shadow: var(--shadow-lg); cursor: pointer; max-width: calc(100vw - 32px);
 }
 
 /* =========================================================
@@ -825,8 +828,16 @@ body.mode-pad.view-home .home-duo { grid-template-columns: 1fr 1fr; }
 .dots.dots-line { max-width: 100%; justify-content: flex-start; gap: 3px; margin: 8px 0 4px; }
 .dots.dots-line span, .dots.dots-line button { width: 8px; }
 .dots.dots-line :not(.adv) + .adv { margin-left: 6px; }
-.dots .adv { box-shadow: inset 0 0 0 1.5px var(--violet-ink); }
-.dots button.adv { box-shadow: none; outline: 1.5px solid var(--violet-ink); outline-offset: -3px; border-radius: 4px; }
+.dots .adv:not(.now):not(.ok):not(.late) { background-color: var(--violet-soft, #ece6fd); }
+.dots.dots-line .adv-tag + .adv { margin-left: 0; }
+.dots .adv-tag, .dots.dots-line .adv-tag { width: auto; height: auto; background: none; border-radius: 0; padding: 0;
+  font-size: 0.6875rem; font-weight: 800; color: var(--violet-ink); align-self: center; margin: 0 2px 0 4px; line-height: 1; }
+/* 누르는 영역만 44px 가까이 넓힌다 (보이는 모양은 그대로) */
+.dots button, .need-chip, .tts-btn, .mode-switch button, .progress button.done { position: relative; }
+.dots button::after { content: ''; position: absolute; inset: -15px -2px; }
+.need-chip::after, .tts-btn::after { content: ''; position: absolute; inset: -8px -2px; }
+.mode-switch button::after { content: ''; position: absolute; inset: -7px -2px; }
+.progress button.done::after { content: ''; position: absolute; inset: -5px -3px; }
 
 /* ---------- 소문항 · 선택형 ---------- */
 .part-tag { display: inline-block; font-size: 0.75rem; font-weight: 800; color: var(--violet-ink); background: var(--violet-soft); border-radius: 8px; padding: 2px 8px; margin-right: 6px; vertical-align: 2px; }
@@ -896,3 +907,7 @@ body.theme-sketch #app svg[role="img"]:not(.map-svg):not(.art-sketch) .g-grid { 
 body.theme-sketch #app svg[role="img"]:not(.map-svg):not(.art-sketch) text { font-style: italic; font-weight: 700; fill: #2f3442; }
 body.theme-sketch #app svg[role="img"]:not(.map-svg):not(.art-sketch) text[fill^="var(--warn"], body.theme-sketch #app svg[role="img"]:not(.map-svg):not(.art-sketch) .art-accent { fill: #e8810c; }
 
+/* 폰: 그림 카드 안쪽 여백을 줄여 그림을 크게 (팀 토론 2026-12-20) */
+@media (max-width: 899px) {
+  .tl-fig, .graph-fig { padding-left: 4px; padding-right: 4px; }
+}

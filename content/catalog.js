@@ -55,7 +55,7 @@ window.CATALOG = {
     // 중등
     { level: 'middle', subject: 'math', id: 'linear-function', pre: ['coordinate', 'direct-inverse'], title: '일차함수', tex: 'y = ax + b', hook: '택시 요금은 왜 기본요금에서 시작해 일정하게 오를까?' },
     { level: 'middle', subject: 'math', id: 'simultaneous', pre: ['linear-function'], title: '연립방정식', tex: '\\begin{cases} x + y = 10 \\\\ x - y = 2 \\end{cases}', hook: '모르는 것이 두 개일 때, 단서도 두 개면 충분할까?' },
-    { level: 'middle', subject: 'math', id: 'pythagoras', pre: ['area-polygon', 'square-root'], title: '피타고라스 정리', tex: 'a^2 + b^2 = c^2', hook: '목수는 줄자 하나로 어떻게 정확한 직각을 만들까?' },
+    { level: 'middle', subject: 'math', id: 'pythagoras', pre: ['area-polygon', 'angles', 'exponent-laws'], title: '피타고라스 정리', tex: 'a^2 + b^2 = c^2', hook: '목수는 줄자 하나로 어떻게 정확한 직각을 만들까?' },
     { level: 'middle', subject: 'stats', id: 'probability-basic', pre: ['chance-elem', 'counting-basic'], title: '확률의 기초', tex: 'P(A) = \\frac{n(A)}{n(S)}', hook: '주사위 두 개를 던지면 왜 7이 가장 자주 나올까?' },
     { level: 'middle', subject: 'math', id: 'prime-factorization', pre: ['divisor-multiple'], title: '소인수분해', tex: '360 = 2^3 \\times 3^2 \\times 5', hook: '인터넷 뱅킹 암호는 왜 "큰 수를 소수로 쪼개기 어렵다"는 사실에 기댈까?' },
     { level: 'middle', subject: 'math', id: 'linear-equation', pre: ['algebraic-expr'], title: '일차방정식', tex: 'ax + b = 0', hook: '저울의 양쪽에 같은 것을 빼도 왜 기울지 않을까?' },
@@ -193,7 +193,7 @@ window.CATALOG = {
     { level: 'elementary', subject: 'math', id: 'cube-stacking', pre: ['solids'], title: '쌓기나무와 공간 감각', tex: '\\text{위} + \\text{앞} + \\text{옆} \\to \\text{개수}', hook: '위·앞·옆에서 본 모양만으로 쌓기나무 개수를 알 수 있을까?' },
     { level: 'elementary', subject: 'stats', id: 'data-sort', title: '자료의 분류와 정리', tex: '\\text{기준} \\to \\text{묶기} \\to \\text{세기}', hook: '신발장을 어떤 기준으로 나누면 가장 찾기 쉬울까?' },
     { level: 'elementary', subject: 'stats', id: 'counting-elem', pre: ['multiplication'], title: '가짓수 세기 (나뭇가지 그림)', tex: '3 \\times 2 = 6\\text{가지}', hook: '티셔츠 3벌과 바지 2벌로 옷차림을 몇 가지 만들 수 있을까?' },
-    { level: 'elementary', subject: 'physics', id: 'float-sink', pre: ['weight-lever'], title: '물에 뜨는 것과 가라앉는 것', tex: '\\text{밀어 올리는 힘} \\ge \\text{무게}', hook: '무거운 쇠로 만든 배는 어떻게 물에 뜰까?' },
+    { level: 'elementary', subject: 'physics', id: 'float-sink', pre: ['weight-lever'], title: '물에 뜨는 것과 가라앉는 것', tex: '\\text{밀어 올리는 힘} \\ge \\text{무게}', hook: '찰흙 공은 가라앉는데, 같은 찰흙으로 만든 그릇은 왜 뜰까?' },
     { level: 'elementary', subject: 'physics', id: 'air-elem', title: '공기의 성질과 누르는 힘', tex: '\\text{공기도 무게가 있다}', hook: '빨대로 음료를 빨아올리는 힘은 어디서 올까?' },
     { level: 'elementary', subject: 'physics', id: 'pendulum-elem', pre: ['motion-elem'], title: '흔들이의 규칙', tex: '\\text{길이 4배} \\to \\text{왕복 시간 2배}', hook: '그네에 무거운 사람이 타면 더 빨리 왔다 갔다 할까?' },
     { level: 'middle', subject: 'math', id: 'multiplication-formula', pre: ['exponent-laws'], title: '곱셈공식', tex: '(a + b)^2 = a^2 + 2ab + b^2', hook: '99 × 101을 암산으로 빨리 하는 방법은?' },
