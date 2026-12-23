@@ -27,6 +27,7 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion: reduce){.tw{transition:none}.hop1,.hop2{animation:none}}
 </style>
 <style>
+body{position:fixed;inset:0;width:100%}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #app{height:100vh;height:100dvh;display:grid;place-content:center;background:#fff}
 #app>.st{height:100vh!important;height:100dvh!important}
@@ -37,14 +38,13 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size
 <div id="app"></div>
 <template id="screen">
 <div class="st" data-t="{{ theme }}" style="width: 390px; height: 844px; box-sizing: border-box; background: var(--page); color: var(--ink); font-family: 'IBM Plex Sans KR', system-ui, sans-serif; word-break: keep-all; display: flex; flex-direction: column; overflow: hidden">
-  <div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden">
-
-    <div style="height: 60px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between">
+  <div style="flex: none; height: 60px; background: var(--page); border-bottom: 1px solid var(--line); padding: 0 24px; display: flex; align-items: center; justify-content: space-between">
       <div style="font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em">수학놀이</div>
       <a href="Settings.html" aria-label="설정" style="width: 44px; height: 44px; margin-right: -10px; display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="1.6"></circle><path d="M12 2.6v3.4" transform="rotate(0 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(45 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(90 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(135 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(180 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(225 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(270 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(315 12 12)"></path></svg></a>
     </div>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden">
 
-    <a href="{{ rs.href }}" onClick="{{ rs.go }}" style="margin: 0 24px 16px; min-height: 64px; box-sizing: border-box; border-radius: 16px; background: var(--card1); color: var(--cardink); display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px">
+    <a href="{{ rs.href }}" onClick="{{ rs.go }}" style="margin: 16px 24px; min-height: 64px; box-sizing: border-box; border-radius: 16px; background: var(--card1); color: var(--cardink); display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px">
       <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" style="flex: none"><rect width="48" height="48" rx="12" fill="#2b7f8c"></rect><path d="{{ rs.d }}" transform="translate(4.8 4.8) scale(.8)" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"></path></svg>
       <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 0.875rem">{{ rs.s }}</span><span style="display: block; font-size: 1.0625rem; font-weight: 700">{{ rs.t }}</span></span>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
@@ -97,11 +97,14 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size
         </a></sc-if><sc-if value="{{ wD }}" hint-placeholder-val="{{ false }}"><a href="Float.html" style="flex: none; width: 264px; scroll-snap-align: start; border-radius: 16px; overflow: hidden; background: #bfe3ea; color: #1c2438; display: block">
           <svg width="264" height="184" viewBox="0 0 160 116" preserveAspectRatio="xMidYMax slice" style="display: block" aria-hidden="true"><path d="M76 66V14l36 52z" fill="#f0533a" stroke="#1c2438" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M68 66V28L44 66z" fill="#fff" stroke="#1c2438" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M28 72h110l-16 28H42z" fill="#b06a35" stroke="#1c2438" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M0 88q13-7 27 0t27 0 27 0 27 0 27 0 27 0V116H0z" fill="#2b7f8c"></path></svg>
           <div style="padding: 16px 16px 20px"><div style="font-size: 0.875rem; font-weight: 700">산책, 도시 1곳</div><div style="font-size: 1.375rem; font-weight: 700; line-height: 1.35; margin-top: 4px">물에 뜨는 까닭을<br>찾던 사람들</div></div>
+        </a></sc-if><sc-if value="{{ wE }}" hint-placeholder-val="{{ false }}"><a href="Light.html" style="flex: none; width: 264px; scroll-snap-align: start; border-radius: 16px; overflow: hidden; background: #ffdc8f; color: #1c2438; display: block">
+          <svg width="264" height="184" viewBox="0 0 160 116" preserveAspectRatio="xMidYMax slice" style="display: block" aria-hidden="true"><circle cx="26" cy="24" r="11" fill="#f0533a"></circle><path d="M0 90H160V116H0z" fill="#dfa85c"></path><path d="M84 90H156L104 84z" fill="#1c2438" fill-opacity=".45"></path><path d="M44 90L86 30L128 90z" fill="#d98a3a" stroke="#1c2438" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M86 30L128 90H98z" fill="#a8622e"></path><path d="M20 90V62" stroke="#1c2438" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+          <div style="padding: 16px 16px 20px"><div style="font-size: 0.875rem; font-weight: 700">산책, 도시 1곳</div><div style="font-size: 1.375rem; font-weight: 700; line-height: 1.35; margin-top: 4px">피라미드 높이를<br>잰 탈레스</div></div>
         </a></sc-if>
-        <button onClick="{{ soon }}" style="flex: none; width: 264px; scroll-snap-align: start; border: 0; padding: 0; text-align: left; border-radius: 16px; overflow: hidden; background: var(--card2); color: var(--cardink); display: block; cursor: pointer">
-          <svg width="264" height="184" viewBox="0 0 264 184" style="display: block" aria-hidden="true"><path d="M0 142c60-40 120-32 160-14s70 10 104-10v66H0z" fill="#d98a72"></path><path d="M0 166c70-22 180-10 264-6v24H0z" fill="#7a3f4e"></path><path d="M44 150C70 10 176 4 214 132" fill="none" stroke="#1c2438" stroke-width="2.600" stroke-dasharray="1 9" stroke-linecap="round"></path><g fill="#ffcf5c" stroke="#1c2438" stroke-width="2.600"><ellipse cx="58" cy="98" rx="17" ry="20"></ellipse><ellipse cx="98" cy="48" rx="8" ry="20"></ellipse><ellipse cx="146" cy="38" rx="20" ry="20"></ellipse><ellipse cx="190" cy="76" rx="12" ry="20"></ellipse></g><path d="M146 28v20M139 33h14" stroke="#1c2438" stroke-width="2.600" stroke-linecap="round"></path></svg>
-          <div style="padding: 16px 16px 20px"><div style="font-size: 0.875rem; font-weight: 700">여행, 도시 3곳</div><div style="font-size: 1.375rem; font-weight: 700; line-height: 1.35; margin-top: 4px">우연을<br>길들이다</div></div>
-        </button>
+        <a href="Luck.html" style="flex: none; width: 264px; scroll-snap-align: start; border: 0; padding: 0; text-align: left; border-radius: 16px; overflow: hidden; background: var(--card2); color: var(--cardink); display: block; cursor: pointer">
+          <svg width="264" height="184" viewBox="0 0 264 184" style="display: block" aria-hidden="true"><path d="M0 142c60-40 120-32 160-14s70 10 104-10v66H0z" fill="#d98a72"></path><path d="M0 166c70-22 180-10 264-6v24H0z" fill="#7a3f4e"></path><path d="M44 150C70 10 176 4 214 132" fill="none" stroke="#1c2438" stroke-width="2.600" stroke-dasharray="1 9" stroke-linecap="round"></path><g fill="#ffcf5c" stroke="#1c2438" stroke-width="2.600"><ellipse cx="58" cy="98" rx="17" ry="20"></ellipse><ellipse cx="98" cy="48" rx="8" ry="20"></ellipse><ellipse cx="146" cy="38" rx="20" ry="20"></ellipse><ellipse cx="190" cy="76" rx="12" ry="20"></ellipse></g><path d="M135 38a11 11 0 1 0 22 0a11 11 0 1 0-22 0" stroke="#1c2438" stroke-width="2.600" stroke-linecap="round"></path></svg>
+          <div style="padding: 16px 16px 20px"><div style="font-size: 0.875rem; font-weight: 700">{{ lkN }}</div><div style="font-size: 1.375rem; font-weight: 700; line-height: 1.35; margin-top: 4px">우연을<br>길들이다</div></div>
+        </a>
         <button onClick="{{ soon }}" style="flex: none; width: 264px; scroll-snap-align: start; border: 0; padding: 0; text-align: left; border-radius: 16px; overflow: hidden; background: var(--card3); color: var(--cardink); display: block; cursor: pointer">
           <svg width="264" height="184" viewBox="0 0 264 184" style="display: block" aria-hidden="true"><path d="M0 150c50-26 110-22 150-8s80 6 114-8v50H0z" fill="#8a8fd0"></path><path d="M84 46v106c0 10 22 18 50 18s50-8 50-18V46" fill="#ffffff" fill-opacity=".55"></path><circle cx="134" cy="99" r="50" fill="#f0533a"></circle><path d="M84 99c0 9 22 16 50 16s50-7 50-16" fill="none" stroke="#fff" stroke-width="2.600"></path><g fill="none" stroke="#1c2438" stroke-width="3"><ellipse cx="134" cy="46" rx="50" ry="15"></ellipse><path d="M84 46v106c0 9 22 16 50 16s50-7 50-16V46"></path></g><path d="M0 174c90-14 180 6 264-6v16H0z" fill="#4b4f8f"></path></svg>
           <div style="padding: 16px 16px 20px"><div style="font-size: 0.875rem; font-weight: 700">원정, 도시 4곳</div><div style="font-size: 1.375rem; font-weight: 700; line-height: 1.35; margin-top: 4px">원에서<br>구까지</div></div>
@@ -141,27 +144,27 @@ class Component extends DCLogic {
     const die = (v, i) => ({ at: 'translate(' + i * 56 + ' 0)', tilt: 'rotate(' + (i ? 8 : -7) + ' 26 28)', pips: P[v].map(([x, y]) => ({ x: 26 + x * 13, y: 28 + y * 13 })) });
     const roll = (n) => () => set(this.throwN(c, n));
     let AT = {}, GOT0 = []; try { AT = JSON.parse(localStorage.getItem('sn.at') || '{}') || {}; const g = JSON.parse(localStorage.getItem('sn.got') || '[]'); if (Array.isArray(g)) GOT0 = g; } catch (x) {}
-    const IDS = ['circle-area', 'pythagoras', 'probability-basic', 'buoyancy'], where = u => AT[u].dn > 5 ? '문제 ' + ((AT[u].pi || 0) + 1) + '번' : '정류장 ' + (AT[u].dn + 1);
+    const IDS = ['circle-area', 'pythagoras', 'probability-basic', 'buoyancy', 'light-shadow', 'chance-elem', 'bayes'], WK = IDS.slice(0, 5), where = u => AT[u].dn > 5 ? '문제 ' + ((AT[u].pi || 0) + 1) + '번' : '정류장 ' + (AT[u].dn + 1);
     const cur = IDS.filter(u => AT[u] && AT[u].dn < 7).sort((a, b) => AT[b].t - AT[a].t)[0];
     const goTo = u => () => { try { localStorage.setItem('sn.go', u + '|' + Date.now()); } catch (x) {} };
-    const CT = { 'circle-area': ['원주율', '원주율', '', '원의 둘레를 재던 사람들', 'M24 8a16 16 0 1 0 0 32 16 16 0 0 0 0-32zM8 24h32', 'City.html'], 'pythagoras': ['피타고라스 정리', '피타', '고라스', '직각을 만든 사람들', 'M10 38V10l28 28zM10 31h7v7', 'Pyth.html'], 'probability-basic': ['확률의 기초', '확률', '', '우연을 세던 사람들', 'M10 10h28v28H10zM17 17h.01M24 24h.01M31 31h.01', 'Chance.html'], 'buoyancy': ['밀도와 부력', '부력', '', '물에 뜨는 까닭을 찾던 사람들', 'M8 28h32l-6 11H14zM22 28V8l14 20', 'Float.html'] };
+    const CT = { 'circle-area': ['원주율', '원주율', '', '원의 둘레를 재던 사람들', 'M24 8a16 16 0 1 0 0 32 16 16 0 0 0 0-32zM8 24h32', 'City.html'], 'pythagoras': ['피타고라스 정리', '피타', '고라스', '직각을 만든 사람들', 'M10 38V10l28 28zM10 31h7v7', 'Pyth.html'], 'probability-basic': ['확률의 기초', '확률', '', '우연을 세던 사람들', 'M10 10h28v28H10zM17 17h.01M24 24h.01M31 31h.01', 'Chance.html'], 'buoyancy': ['밀도와 부력', '부력', '', '물에 뜨는 까닭을 찾던 사람들', 'M8 28h32l-6 11H14zM22 28V8l14 20', 'Float.html'], 'light-shadow': ['빛과 그림자', '그림자', '', '피라미드 높이를 잰 탈레스', 'M6 38L22 12l16 26zM38 38h6', 'Light.html'], 'chance-elem': ['일이 일어날 가능성', '가능성', '', '운을 숫자로 적은 사람들', 'M24 8a16 16 0 1 0 0 32 16 16 0 0 0 0-32zM24 24V8M24 24h16', 'Maybe.html'], 'bayes': ['조건부확률', '조건부', '', '거꾸로 묻는 사람들', 'M7 38V12h9v26zM20 38V12h9v26zM33 38V12h9v26z', 'Cond.html'] };
     const left = IDS.filter(u => !GOT0.includes(u)), first = cur || left[0], fresh = !cur && !GOT0.length;
     const rs = cur ? { s: '이어서 가기', t: CT[cur][0] + ', ' + where(cur), d: CT[cur][4], href: CT[cur][5], go: goTo(cur) }
       : first ? { s: fresh ? '첫 여행 떠나기' : '다음 도시로 떠나기', t: CT[first][3], d: CT[first][4], href: CT[first][5], go: () => {} }
-      : { s: '네 도시를 모두 다녀왔어요', t: '지도에서 둘러보기', d: 'M10 12l9-3 10 3 9-3v27l-9 3-10-3-9 3zM19 9v27M29 12v27', href: 'Map.html', go: () => {} };
-    const walk = left.find(u => u !== first) || IDS.find(u => u !== first) || IDS[0];
+      : { s: '일곱 도시를 모두 다녀왔어요', t: '지도에서 둘러보기', d: 'M10 12l9-3 10 3 9-3v27l-9 3-10-3-9 3zM19 9v27M29 12v27', href: 'Map.html', go: () => {} };
+    const walk = left.find(u => u !== first && WK.includes(u)) || WK.find(u => u !== first), nL = ['chance-elem', 'probability-basic', 'bayes'].filter(u => GOT0.includes(u)).length;
     const ST = [['둘레와', '넓이'], ['소수', '']].concat(GOT0.filter(u => CT[u]).map(u => [CT[u][1], CT[u][2]])).map(([x, y], k) => ({ x, y, b: '3px solid var(--hot)', c: 'var(--hot)', r: [-9, 7, -5, 8][k % 4] })), nG = ST.length;
     if (first) ST.push({ x: CT[first][1], y: CT[first][2], b: '2px dashed var(--sub)', c: 'var(--sub)', r: 0 });
     while (ST.length < 4) ST.push({ x: '', y: '', b: '2px dashed var(--sub)', c: 'var(--sub)', r: 0 });
     return {
-      rs, wA: walk === IDS[0], wB: walk === IDS[1], wC: walk === IDS[2], wD: walk === IDS[3], cnt: '도장 ' + nG + '개', stamps: ST.slice(-4),
+      rs, lkN: nL ? '여행, 3곳 중 ' + nL + '곳 다녀왔어요' : '여행, 도시 3곳', wA: walk === IDS[0], wB: walk === IDS[1], wC: walk === IDS[2], wD: walk === IDS[3], wE: walk === IDS[4], cnt: '도장 ' + nG + '개', stamps: ST.slice(-4),
       theme: st.night ? 'night' : 'day', themeLabel: st.night ? '밝은 화면으로' : '어두운 화면으로', flip: () => { try { localStorage.setItem('sn.night', st.night ? '0' : '1'); } catch (x) {} set({ night: !st.night }); },
       towers: c.map((v, i) => ({ s: i + 2, lb: st.a + st.b === i + 2 ? '#ffffff' : 'transparent', li: st.a + st.b === i + 2 ? '#1c2438' : '#ffffff', h: Math.max(8, Math.round(v / max * 176)), bg: i === 5 ? 'var(--hot)' : 'var(--tower)', o: v / max * 176 > 24 ? 0.9 : 0 })),
       chartAlt: '주사위 두 개를 ' + total + '번 굴린 결과. ' + c.map((v, i) => '합 ' + (i + 2) + '은 ' + v + '번').join(', '),
       dice: [die(st.a, 0), die(st.b, 1)], diceAlt: '방금 나온 눈 ' + st.a + '와 ' + st.b,
       roll1: roll(1), roll100: roll(100), total, seven: c[5], shape: c[5] === max ? '7의 탑이 가장 높아요' : '아직 들쭉날쭉해요. 더 굴려 보세요',
       why: () => set({ why: !st.why }), whyOn: st.why,
-      soon: () => set({ soon: true }), tripNote: st.soon ? '이 여행은 아직 준비 중이에요. 지금은 산책만 떠날 수 있어요.' : '언제든 멈춰도 받은 도장은 남아요.',
+      soon: () => set({ soon: true }), tripNote: st.soon ? '이 여행은 아직 준비 중이에요. 지금은 산책과 "우연을 길들이다"만 떠날 수 있어요.' : '언제든 멈춰도 받은 도장은 남아요.',
     };
   }
 }

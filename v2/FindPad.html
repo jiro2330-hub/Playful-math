@@ -31,6 +31,7 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion: reduce){.up,.thud{animation:none}}
 </style>
 <style>
+body{position:fixed;inset:0;width:100%}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #app{height:100vh;height:100dvh;display:grid;place-content:center;background:#eaf4f5}
 </style>
@@ -105,7 +106,7 @@ class Component extends DCLogic {
       ['파스칼', '1623 ~ 1662', 7, ['일이 일어날 가능성', '확률의 기초', '순열과 조합', '조건부확률', '밀도와 부력']]
     ];
     const PC = ["c1", "c4", "c5", "c3", "c2", "c4", "c1", "c5"];
-    const GO = { 'circle-area': 'CityPad.html', pythagoras: 'PythPad.html', 'probability-basic': 'ChancePad.html', 'buoyancy': 'FloatPad.html' };
+    const GO = { 'circle-area': 'CityPad.html', pythagoras: 'PythPad.html', 'probability-basic': 'ChancePad.html', 'buoyancy': 'FloatPad.html', 'light-shadow': 'LightPad.html', 'chance-elem': 'MaybePad.html', 'bayes': 'CondPad.html' };
     const U = {}; Q.forEach(q => { U[q[0]] = q; });
     const byT = {}; Q.forEach(q => { byT[q[2]] = q[0]; });
     const CH = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ', '기타'];
@@ -129,7 +130,7 @@ class Component extends DCLogic {
     const per = i => ({ on: isOn('p', i), bg: isOn('p', i) ? 'var(--tint)' : 'transparent', pick: pick('p', i) });
     return {
       theme: st.night ? 'night' : 'day', toast: st.toast, ...d,
-      goCity: () => set({ toast: d.ct1 + ' 도시는 아직 준비 중이에요. 지금은 원주율, 피타고라스 정리, 확률의 기초, 밀도와 부력만 갈 수 있어요.' }),
+      goCity: () => set({ toast: d.ct1 + ' 도시는 아직 준비 중이에요. 지금은 여행 화면에 있는 일곱 도시만 갈 수 있어요.' }),
       hasBack: !!last, backT: last ? nameOf(last) : '', goBack: () => { if (last) set({ k: last[0], id: last[1], hist: st.hist.slice(0, -1) }); this.to(1); },
       q: st.q, noq: !k, typing, clear: () => set({ q: '' }),
       fq: F.fq.slice(0, 20).map(x => qrow(x)), nq: F.fq.length, hasQ: F.fq.length > 0, ft: F.ft.slice(0, 20).map(x => trow(x)), nt: F.ft.length, hasT: F.ft.length > 0, fp: F.fp.map(([p, i]) => row('p', i, p[0], p[1])), hasP: F.fp.length > 0, nothing: !!k && !F.fq.length && !F.ft.length && !F.fp.length,
