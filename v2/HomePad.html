@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1180">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="수학놀이 v2">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>수학놀이 v2 · 패드 홈</title>
+<script>
+/* 패드: 1180×820 화면이 잘리지 않게 크기를 맞춘다 */
+(function(){var m=document.querySelector('meta[name=viewport]');function fit(){var r=innerHeight/innerWidth;m.content='width='+Math.round(Math.max(1180,r<.695?820/r:1180));}
+fit();addEventListener('orientationchange',function(){m.content='width=device-width';setTimeout(fit,350);});})();
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.st{--page:#ffffff;--ink:#1c2438;--sub:#596075;--line:#dfe3ea;--sky:#ffdc8f;--sky2:#ffe9b8;--hill:#8fc7b5;--ground:#2b7f8c;--tower:#33507d;--win:#ffdc8f;--hot:#d23f27;--onhot:#ffffff;--card1:#bfe3ea;--card2:#f6c9b8;--card3:#c9cdf0;--cardink:#1c2438;--tint:#eaf4f5}
+.st[data-t="night"]{--page:#12172a;--ink:#eef1f8;--sub:#a9b1c6;--line:#303853;--sky:#2a2450;--sky2:#3a3268;--hill:#2c5a5c;--ground:#17505c;--tower:#6f83b8;--win:#ffdc8f;--hot:#ff7a5f;--onhot:#1c1210;--tint:#1c2540}
+.st button:focus-visible,.st a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tw{transition:height .35s ease-out}
+@keyframes hop{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-16px) rotate(-14deg)}100%{transform:none}}
+.hop1{animation:hop .35s ease-out}.hop2{animation:hop .36s ease-out}
+.row::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){.tw{transition:none}.hop1,.hop2{animation:none}}
+</style>
+<style>
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#app{height:100vh;height:100dvh;display:grid;place-content:center;background:#eaf4f5}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="screen">
+<div class="st" data-t="{{ theme }}" style="width: 1180px; height: 820px; box-sizing: border-box; background: var(--page); color: var(--ink); font-family: 'IBM Plex Sans KR', system-ui, sans-serif; word-break: keep-all; display: flex; overflow: hidden">
+  <nav style="flex: none; width: 92px; box-sizing: border-box; border-right: 1px solid var(--line); padding: 24px 0 16px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+    <a href="TripPad.html" style="width: 76px; min-height: 68px; border: 0; border-radius: 16px; background: transparent; color: var(--sub); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 0.875rem; font-weight: 500"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c4-9 12-2 16-12M4 20h.01M20 8h.01M20 4a3 3 0 0 1 3 3c0 2-3 5-3 5s-3-3-3-5a3 3 0 0 1 3-3z"></path></svg>여행</a>
+    <a href="FindPad.html" style="width: 76px; min-height: 68px; border: 0; border-radius: 16px; background: transparent; color: var(--sub); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 0.875rem; font-weight: 500"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"></path></svg>찾기</a>
+    <a href="HomePad.html" aria-current="page" style="width: 76px; min-height: 68px; border: 0; border-radius: 16px; background: var(--tint); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 0.875rem; font-weight: 700"><svg width="26" height="26" viewBox="0 0 24 24" fill="var(--hot)" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"></path></svg>홈</a>
+    <a href="Pad.html" style="width: 76px; min-height: 68px; border: 0; border-radius: 16px; background: transparent; color: var(--sub); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 0.875rem; font-weight: 500"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"></path></svg>지도</a>
+    <a href="PassPad.html" style="width: 76px; min-height: 68px; border: 0; border-radius: 16px; background: transparent; color: var(--sub); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 0.875rem; font-weight: 500"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6zM12 7a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM10 18h4"></path></svg>여권</a>
+    <span style="flex: 1"></span><a href="SetPad.html" style="width: 76px; min-height: 68px; border-radius: 16px; background: transparent; color: var(--sub); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 0.875rem; font-weight: 500"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="1.6"></circle><path d="M12 2.6v3.4" transform="rotate(0 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(45 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(90 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(135 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(180 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(225 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(270 12 12)"></path><path d="M12 2.6v3.4" transform="rotate(315 12 12)"></path></svg>설정</a>
+  </nav>
+  <div style="flex: none; width: 484px; display: flex; flex-direction: column">
+    <div style="flex: 1; padding: 24px 32px 0">
+      <div style="font-size: 1.375rem; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px">수학놀이</div>
+      <a href="{{ rs.href }}" onClick="{{ rs.go }}" style="min-height: 72px; box-sizing: border-box; border-radius: 16px; background: var(--card1); color: var(--cardink); display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px">
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" style="flex: none"><rect width="48" height="48" rx="12" fill="#2b7f8c"></rect><path d="{{ rs.d }}" transform="translate(4.8 4.8) scale(.8)" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+      <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 0.875rem">{{ rs.s }}</span><span style="display: block; font-size: 1.0625rem; font-weight: 700">{{ rs.t }}</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+      <h2 style="margin: 24px 0 12px; font-size: 1.375rem; line-height: 1.35; font-weight: 700">오늘은 얼마나 걸어 볼까요?</h2>
+      <div style="display: flex; flex-direction: column; gap: 10px"><sc-if value="{{ wA }}" hint-placeholder-val="{{ true }}"><a href="CityPad.html" style="height: 116px; border-radius: 16px; overflow: hidden; background: var(--card1); color: var(--cardink); display: flex; align-items: center"><svg width="168" height="116" viewBox="18 6 246 170" preserveAspectRatio="xMidYMid slice" style="flex: none; display: block" aria-hidden="true"><circle cx="150" cy="96" r="58" fill="#f0533a"></circle><path d="M150 29l58 33.500v67L150 163l-58-33.500v-67z" fill="none" stroke="#1c2438" stroke-width="3" stroke-linejoin="round"></path><path d="M150 38l50.200 29v58L150 154l-50.200-29V67z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"></path><path d="M0 140q22-8 44 0t44 0 44 0 44 0 44 0 44 0v44H0z" fill="#2b7f8c"></path><path d="M0 166c80-20 170 8 264-12v30H0z" fill="#f3d9a4"></path></svg><span style="flex: 1; padding: 0 20px"><span style="display: block; font-size: 0.875rem; font-weight: 700">산책, 도시 1곳</span><span style="display: block; font-size: 1.375rem; font-weight: 700; line-height: 1.35; margin-top: 4px">원의 둘레를<br>재던 사람들</span></span></a></sc-if><sc-if value="{{ wB }}" hint-placeholder-val="{{ false }}"><a href="PythPad.html" style="height: 116px; border-radius: 16px; overflow: hidden; background: #c5e3cf; color: #1c2438; display: flex; align-items: center"><svg width="168" height="116" viewBox="0 0 160 116" preserveAspectRatio="xMidYMid slice" style="flex: none; display: block" aria-hidden="true"><path d="M0 98h160v18H0z" fill="#4c8f6c"></path><path d="M28 50h40v48H28z" fill="#fff" stroke="#1c2438" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M68 98V34l64 64z" fill="#f0533a" stroke="#1c2438" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M68 84h14v14" fill="none" stroke="#fff" stroke-width="3"></path><path d="M38 60h10v10H38zM38 78h10v10H38z" fill="#33507d"></path></svg><span style="flex: 1; padding: 0 20px"><span style="display: block; font-size: 0.875rem; font-weight: 700">산책, 도시 1곳</span><span style="display: block; font-size: 1.375rem; font-weight: 700; line-height: 1.35; margin-top: 4px">직각을<br>만든 사람들</span></span></a></sc-if><sc-if value="{{ wC }}" hint-placeholder-val="{{ false }}"><a href="ChancePad.html" style="height: 116px; border-radius: 16px; overflow: hidden; background: #c9cdf0; color: #1c2438; display: flex; align-items: center"><svg width="168" height="116" viewBox="0 0 160 116" preserveAspectRatio="xMidYMid slice" style="flex: none; display: block" aria-hidden="true"><path d="M0 94h160v22H0z" fill="#8a8fd0"></path><g transform="rotate(-10 56 62)"><rect x="32" y="38" width="48" height="48" rx="10" fill="#fff" stroke="#1c2438" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></rect><circle cx="44" cy="50" r="4.500" fill="#1c2438"></circle><circle cx="56" cy="62" r="4.500" fill="#1c2438"></circle><circle cx="68" cy="74" r="4.500" fill="#1c2438"></circle></g><g transform="rotate(12 110 50)"><rect x="88" y="28" width="44" height="44" rx="9" fill="#ffcf5c" stroke="#1c2438" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></rect><circle cx="100" cy="40" r="4.500" fill="#1c2438"></circle><circle cx="120" cy="40" r="4.500" fill="#1c2438"></circle><circle cx="100" cy="60" r="4.500" fill="#1c2438"></circle><circle cx="120" cy="60" r="4.500" fill="#1c2438"></circle></g></svg><span style="flex: 1; padding: 0 20px"><span style="display: block; font-size: 0.875rem; font-weight: 700">산책, 도시 1곳</span><span style="display: block; font-size: 1.375rem; font-weight: 700; line-height: 1.35; margin-top: 4px">우연을<br>세던 사람들</span></span></a></sc-if><button onClick="{{ soon }}" style="width: 100%; border: 0; padding: 0; text-align: left; cursor: pointer; height: 116px; border-radius: 16px; overflow: hidden; background: var(--card2); color: var(--cardink); display: flex; align-items: center"><svg width="168" height="116" viewBox="0 6 246 170" preserveAspectRatio="xMidYMid slice" style="flex: none; display: block" aria-hidden="true"><path d="M0 142c60-40 120-32 160-14s70 10 104-10v66H0z" fill="#d98a72"></path><path d="M0 166c70-22 180-10 264-6v24H0z" fill="#7a3f4e"></path><path d="M44 150C70 10 176 4 214 132" fill="none" stroke="#1c2438" stroke-width="2.600" stroke-dasharray="1 9" stroke-linecap="round"></path><g fill="#ffcf5c" stroke="#1c2438" stroke-width="2.600"><ellipse cx="58" cy="98" rx="17" ry="20"></ellipse><ellipse cx="98" cy="48" rx="8" ry="20"></ellipse><ellipse cx="146" cy="38" rx="20" ry="20"></ellipse><ellipse cx="190" cy="76" rx="12" ry="20"></ellipse></g><path d="M146 28v20M139 33h14" stroke="#1c2438" stroke-width="2.600" stroke-linecap="round"></path></svg><span style="flex: 1; padding: 0 20px"><span style="display: block; font-size: 0.875rem; font-weight: 700">여행, 도시 3곳</span><span style="display: block; font-size: 1.375rem; font-weight: 700; line-height: 1.35; margin-top: 4px">우연을<br>길들이다</span></span></button><button onClick="{{ soon }}" style="width: 100%; border: 0; padding: 0; text-align: left; cursor: pointer; height: 116px; border-radius: 16px; overflow: hidden; background: var(--card3); color: var(--cardink); display: flex; align-items: center"><svg width="168" height="116" viewBox="11 14 246 170" preserveAspectRatio="xMidYMid slice" style="flex: none; display: block" aria-hidden="true"><path d="M0 150c50-26 110-22 150-8s80 6 114-8v50H0z" fill="#8a8fd0"></path><path d="M84 46v106c0 10 22 18 50 18s50-8 50-18V46" fill="#ffffff" fill-opacity=".55"></path><circle cx="134" cy="99" r="50" fill="#f0533a"></circle><path d="M84 99c0 9 22 16 50 16s50-7 50-16" fill="none" stroke="#fff" stroke-width="2.600"></path><g fill="none" stroke="#1c2438" stroke-width="3"><ellipse cx="134" cy="46" rx="50" ry="15"></ellipse><path d="M84 46v106c0 9 22 16 50 16s50-7 50-16V46"></path></g><path d="M0 174c90-14 180 6 264-6v16H0z" fill="#4b4f8f"></path></svg><span style="flex: 1; padding: 0 20px"><span style="display: block; font-size: 0.875rem; font-weight: 700">원정, 도시 4곳</span><span style="display: block; font-size: 1.375rem; font-weight: 700; line-height: 1.35; margin-top: 4px">원에서<br>구까지</span></span></button></div>
+      <p role="status" style="margin: 10px 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--sub)">{{ tripNote }}</p>
+    </div>
+    <a href="PassPad.html" style="flex: none; display: block; background: var(--tint); padding: 18px 32px 22px; font-size: 1rem"><span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 1.375rem; font-weight: 700">나의 여권</span><span style="font-size: 1.0625rem">{{ cnt }}</span></span>
+      <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; justify-items: center; font-size: 0.875rem; font-weight: 700; line-height: 1.25; text-align: center">
+        <sc-for list="{{ stamps }}" as="t" hint-placeholder-count="4"><div style="width: 72px; height: 72px; border-radius: 50%; border: {{ t.b }}; color: {{ t.c }}; box-sizing: border-box; display: grid; place-content: center; transform: rotate({{ t.r }}deg)"><span style="display: block">{{ t.x }}</span><span style="display: block">{{ t.y }}</span></div></sc-for>
+      </div>
+    </a>
+  </div>
+  <section style="flex: 1; min-width: 0; position: relative; background: var(--sky); overflow: hidden">
+    <svg width="604" height="820" viewBox="0 0 604 820" style="position: absolute; left: 0; top: 0" aria-hidden="true"><circle cx="500" cy="262" r="70" fill="var(--sky2)"></circle><path d="M0 520C90 420 200 424 294 470S496 396 604 466V820H0z" fill="var(--hill)"></path><rect y="566" width="604" height="254" fill="var(--ground)"></rect></svg>
+    <div style="position: absolute; left: 32px; right: 32px; top: 40px"><div style="font-size: 1.0625rem; font-weight: 700">오늘의 질문</div><h1 style="margin: 4px 0 0; font-size: 2.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">두 주사위의 합은<br>왜 7이 많을까?</h1></div>
+    <div role="img" aria-label="{{ chartAlt }}" style="position: absolute; left: 32px; right: 32px; top: 246px; height: 320px; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; align-items: end"><sc-for list="{{ towers }}" as="t" hint-placeholder-count="11"><div class="tw" style="height: {{ t.h }}px; background: {{ t.bg }}; border-radius: 8px 8px 0 0; box-sizing: border-box; padding: 12px 6px; overflow: hidden"><div style="height: 100%; background-image: radial-gradient(circle, var(--win) 3px, transparent 3.6px); background-size: 11px 18px; opacity: {{ t.o }}"></div></div></sc-for></div>
+    <div aria-hidden="true" style="position: absolute; left: 32px; right: 32px; top: 574px; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 1.0625rem; font-weight: 700"><sc-for list="{{ towers }}" as="t" hint-placeholder-count="11"><span style="border-radius: 10px; padding: 2px 0; background: {{ t.lb }}; color: {{ t.li }}">{{ t.s }}</span></sc-for></div>
+    <div style="position: absolute; left: 32px; right: 32px; top: 624px; display: flex; align-items: center; gap: 12px"><svg width="128" height="64" viewBox="0 0 112 56" role="img" aria-label="{{ diceAlt }}" style="flex: none; overflow: visible">
+          <sc-for list="{{ dice }}" as="d" hint-placeholder-count="2"><g transform="{{ d.at }}"><rect x="2" y="4" width="48" height="48" rx="12" fill="#ffffff" transform="{{ d.tilt }}"></rect><sc-for list="{{ d.pips }}" as="p" hint-placeholder-count="3"><circle cx="{{ p.x }}" cy="{{ p.y }}" r="4.6" fill="#1c2438" transform="{{ d.tilt }}"></circle></sc-for></g></sc-for>
+        </svg><button onClick="{{ roll1 }}" style="flex: 1; border: 0; background: var(--hot); color: var(--onhot); height: 60px; border-radius: 16px; font-size: 1.0625rem; font-weight: 700; cursor: pointer">굴리기</button><button onClick="{{ roll100 }}" style="flex: 1; border: 2px solid #ffffff; background: transparent; color: #ffffff; height: 60px; border-radius: 16px; font-size: 1.0625rem; font-weight: 700; cursor: pointer">100번</button></div>
+    <div style="position: absolute; left: 32px; right: 32px; top: 706px; color: #ffffff; display: flex; gap: 24px; align-items: flex-start"><div role="status" style="flex: 1; font-size: 1.0625rem; line-height: 1.55; font-variant-numeric: tabular-nums"><sc-if value="{{ whyOff }}" hint-placeholder-val="{{ true }}"><span style="display: block">{{ total }}번 가운데 <b>7이 {{ seven }}번</b><br>{{ shape }}</span></sc-if><sc-if value="{{ whyOn }}" hint-placeholder-val="{{ false }}"><span style="display: block">7이 되는 눈의 짝은 6가지로 가장 많아요. 2는 1과 1, 단 한 가지예요. 이 이야기는 <a href="ChancePad.html" style="color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px">확률의 기초 도시</a>에서 이어져요.</span></sc-if></div><button onClick="{{ why }}" aria-expanded="{{ whyOn }}" style="flex: none; min-height: 48px; border: 0; border-radius: 16px; padding: 0 20px; background: #ffffff; color: #1c2438; font-size: 1.0625rem; font-weight: 700; cursor: pointer">{{ whyL }}</button></div>
+  </section>
+</div>
+</template>
+<script src="run.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); const r = this.throwN(Array(11).fill(0), 360); this.state = { c: r.c, a: r.a, b: r.b, night: (() => { try { return localStorage.getItem('sn.night') === '1'; } catch (x) { return false; } })(), why: false, note: '' }; }
+  throwN(c0, n) { const c = c0.slice(); let a = 1, b = 1; for (let i = 0; i < n; i++) { a = 1 + Math.floor(Math.random() * 6); b = 1 + Math.floor(Math.random() * 6); c[a + b - 2]++; } return { c, a, b }; }
+  renderVals() {
+    const st = this.state, set = (o) => this.setState(o), c = st.c, max = Math.max(...c, 1), total = c.reduce((x, y) => x + y, 0);
+    const P = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 0], [1, 1]] };
+    const die = (v, i) => ({ at: 'translate(' + i * 56 + ' 0)', tilt: 'rotate(' + (i ? 8 : -7) + ' 26 28)', pips: P[v].map(([x, y]) => ({ x: 26 + x * 13, y: 28 + y * 13 })) });
+    const wait = t => () => set({ note: '패드용 ' + t + ' 화면은 아직 준비 중이에요.' });
+    const roll = (n) => () => set(this.throwN(c, n));
+    let AT = {}, GOT0 = []; try { AT = JSON.parse(localStorage.getItem('sn.at') || '{}') || {}; const g = JSON.parse(localStorage.getItem('sn.got') || '[]'); if (Array.isArray(g)) GOT0 = g; } catch (x) {}
+    const IDS = ['circle-area', 'pythagoras', 'probability-basic'], where = u => AT[u].dn > 5 ? '문제 ' + ((AT[u].pi || 0) + 1) + '번' : '정류장 ' + (AT[u].dn + 1);
+    const cur = IDS.filter(u => AT[u] && AT[u].dn < 7).sort((a, b) => AT[b].t - AT[a].t)[0];
+    const goTo = u => () => { try { localStorage.setItem('sn.go', u + '|' + Date.now()); } catch (x) {} };
+    const CT = { 'circle-area': ['원주율', '원주율', '', '원의 둘레를 재던 사람들', 'M24 8a16 16 0 1 0 0 32 16 16 0 0 0 0-32zM8 24h32', 'CityPad.html'], 'pythagoras': ['피타고라스 정리', '피타', '고라스', '직각을 만든 사람들', 'M10 38V10l28 28zM10 31h7v7', 'PythPad.html'], 'probability-basic': ['확률의 기초', '확률', '', '우연을 세던 사람들', 'M10 10h28v28H10zM17 17h.01M24 24h.01M31 31h.01', 'ChancePad.html'] };
+    const left = IDS.filter(u => !GOT0.includes(u)), first = cur || left[0], fresh = !cur && !GOT0.length;
+    const rs = cur ? { s: '이어서 가기', t: CT[cur][0] + ', ' + where(cur), d: CT[cur][4], href: CT[cur][5], go: goTo(cur) }
+      : first ? { s: fresh ? '첫 여행 떠나기' : '다음 도시로 떠나기', t: CT[first][3], d: CT[first][4], href: CT[first][5], go: () => {} }
+      : { s: '세 도시를 모두 다녀왔어요', t: '지도에서 둘러보기', d: 'M10 12l9-3 10 3 9-3v27l-9 3-10-3-9 3zM19 9v27M29 12v27', href: 'Pad.html', go: () => {} };
+    const walk = left.find(u => u !== first) || IDS.find(u => u !== first) || IDS[0];
+    const ST = [['둘레와', '넓이'], ['소수', '']].concat(GOT0.filter(u => CT[u]).map(u => [CT[u][1], CT[u][2]])).map(([x, y], k) => ({ x, y, b: '3px solid var(--hot)', c: 'var(--hot)', r: [-9, 7, -5, 8][k % 4] })), nG = ST.length;
+    if (first) ST.push({ x: CT[first][1], y: CT[first][2], b: '2px dashed var(--sub)', c: 'var(--sub)', r: 0 });
+    while (ST.length < 4) ST.push({ x: '', y: '', b: '2px dashed var(--sub)', c: 'var(--sub)', r: 0 });
+    return {
+      rs, wA: walk === IDS[0], wB: walk === IDS[1], wC: walk === IDS[2], cnt: '도장 ' + nG + '개', stamps: ST.slice(-4),
+      theme: st.night ? 'night' : 'day', themeLabel: st.night ? '밝은 화면으로' : '어두운 화면으로', flip: () => { try { localStorage.setItem('sn.night', st.night ? '0' : '1'); } catch (x) {} set({ night: !st.night }); },
+      towers: c.map((v, i) => ({ s: i + 2, lb: st.a + st.b === i + 2 ? '#ffffff' : 'transparent', li: st.a + st.b === i + 2 ? '#1c2438' : '#ffffff', h: Math.max(10, Math.round(v / max * 300)), bg: i === 5 ? 'var(--hot)' : 'var(--tower)', o: v / max * 300 > 42 ? 0.9 : 0 })),
+      chartAlt: '주사위 두 개를 ' + total + '번 굴린 결과. ' + c.map((v, i) => '합 ' + (i + 2) + '은 ' + v + '번').join(', '),
+      dice: [die(st.a, 0), die(st.b, 1)], diceAlt: '방금 나온 눈 ' + st.a + '와 ' + st.b,
+      roll1: roll(1), roll100: roll(100), total, seven: c[5], shape: c[5] === max ? '7의 탑이 가장 높아요' : '아직 들쭉날쭉해요. 더 굴려 보세요',
+      why: () => set({ why: !st.why }), whyOn: st.why, whyOff: !st.why, whyL: st.why ? '닫기' : '왜 그럴까?', goFind: wait('찾기'),
+      soon: () => set({ note: '이 여행은 아직 준비 중이에요. 지금은 산책만 떠날 수 있어요.' }), tripNote: st.note ? st.note : '언제든 멈춰도 받은 도장은 남아요.',
+    };
+  }
+}
+showScreen(Component);
+</script>
+</body>
+</html>
