@@ -67,7 +67,7 @@ class Component extends DCLogic {
   to(sel) { setTimeout(() => { try { const b = document.querySelector('[data-scroll]'), e = sel && document.querySelector(sel); b.scrollTop = e ? b.scrollTop + e.getBoundingClientRect().top - b.getBoundingClientRect().top - 24 : 0; } catch (x) {} }, 60); }
   renderVals() {
     const st = this.state, set = (o) => this.setState(Object.assign({ toast: '' }, o));
-    const soon = (t) => () => set({ toast: t + ' 도시는 아직 준비 중이에요. 지금은 원주율, 피타고라스 정리, 확률의 기초만 갈 수 있어요.' });
+    const soon = (t) => () => set({ toast: t + ' 도시는 아직 준비 중이에요. 지금은 원주율, 피타고라스 정리, 확률의 기초, 밀도와 부력만 갈 수 있어요.' });
     const go = v => () => { set({ v, msg: '', er: false, sent: false }); this.to(); };
     return {
       theme: st.night ? 'night' : 'day', themeLabel: st.night ? '밝은 화면으로' : '어두운 화면으로', flip: () => { try { localStorage.setItem('sn.night', st.night ? '0' : '1'); } catch (x) {} set({ night: !st.night }); }, toast: st.toast,
