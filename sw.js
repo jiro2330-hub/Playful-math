@@ -1,6 +1,6 @@
 // 수학놀이 서비스 워커 — 오프라인 실행과 홈 화면 앱 지원
 // 배포할 때마다 VERSION 이 바뀌어 새 파일을 받는다.
-const VERSION = 'suhaknori-4b1b8d45';
+const VERSION = 'suhaknori-f86b4c8d';
 const RUNTIME = 'suhaknori-runtime';
 const PRECACHE = [
   "./",

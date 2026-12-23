@@ -192,7 +192,7 @@ window.UNITS['place-value'] = {
       solution: '34500'
     },
     {
-      level: 2, step: 3, unit: '', answer: 7, tol: 0.01,
+      level: 2, step: 3, unit: '', answer: 9, tol: 0.01,
       gen: R => { const a = R.int(1, 99), b = R.int(1000, 9999), c = R.int(1000, 9999); return { text: `${a}억 ${b}만 ${c} 을 숫자로 쓰면 모두 몇 자리 수일까?`, answer: String(a * 1e8 + b * 1e4 + c).length, hints: ['억 아래로 만 묶음 4자리, 일 묶음 4자리', `억 부분 ${a}은 ${String(a).length}자리`, `${String(a).length} + 4 + 4`], solution: `${a * 1e8 + b * 1e4 + c} → ${String(a * 1e8 + b * 1e4 + c).length}자리` }; },
       text: '3억 4500만 은 숫자로 쓰면 모두 몇 자리 수일까? (빈자리는 0)',
       hints: ['3억 4500만 = 3 | 4500 | 0000', '억 부분 1자리', '1 + 4 + 4'],

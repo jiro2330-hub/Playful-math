@@ -248,7 +248,7 @@ window.UNITS['fraction-add'] = {
     tex: '\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\frac{1}{8} = \\frac{4}{8} + \\frac{2}{8} + \\frac{1}{8} + \\frac{1}{8} = 1',
     assumption: '쉼표와 점음표는 생각하지 않는다. 4/4 박자 한 마디의 길이를 1로 본다.',
     problem: {
-      unit: '', answer: 3, tol: 0.01, step: 3, needs: ['lcm'],
+      unit: '', answer: 4, tol: 0.01, step: 3, needs: ['lcm'],
       gen: R => { const used = R.pick([[2, 4], [4, 8, 8], [2, 8], [4, 4, 8], [2, 16]]), sum = used.reduce((a, d) => a + 16 / d, 0), left = 16 - sum; return { text: `4/4 박자 한 마디에 ${used.map(d => '1/' + d).join(', ')} 길이의 음표를 넣었다. 남은 길이를 분모가 16인 분수로 나타내면 분자는?`, answer: left, hints: ['한 마디 = 1 = 16/16', `넣은 음표 합: ${used.map(d => 16 / d + '/16').join(' + ')} = ${sum}/16`, `16 − ${sum}`], solution: `${left}/16 이 남는다` }; },
       text: '4/4 박자 한 마디에 2분음표(1/2) 하나와 4분음표(1/4) 하나를 넣었다. 남은 길이를 분모가 16인 분수로 나타내면 분자는?',
       hints: ['한 마디 = 1 = 16/16', '넣은 음표 합: 8/16 + 4/16 = 12/16', '16 − 12'],

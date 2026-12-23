@@ -233,7 +233,7 @@ window.UNITS['uniform-acceleration'] = {
       solution: 's = 400 ÷ 8 = 50 m'
     },
     {
-      level: 3, step: 4, unit: 'm/s', answer: 11.83, tol: 0.1,
+      level: 3, step: 4, unit: 'm/s', answer: 11.8, tol: 0.1,
       gen: R => { const a = R.int(5, 8), s = R.pick([10, 15, 20]), v = R.round(Math.sqrt(2 * a * s), 1); return { text: `감속도가 ${a} m/s²일 때, 제동거리를 ${s} m 이하로 하려면 처음 속도는 최대 몇 m/s 여야 할까? (소수 첫째 자리까지)`, answer: v, tol: 0.1, hints: ['s = v₀² / (2a) 를 v₀에 대해 푼다.', 'v₀² = 2as', `v₀ = √(2 × ${a} × ${s}) = √${2 * a * s}`], solution: `v₀ = √${2 * a * s} ≈ ${v} m/s (약 ${R.round(v * 3.6, 0)} km/h)` }; },
       text: '마른 노면에서 감속도가 7 m/s²일 때, 제동거리를 10 m 이하로 하려면 처음 속도는 최대 몇 m/s 여야 할까? (소수 첫째 자리까지)',
       hints: ['제동거리 식 s = v₀² / (2a) 를 v₀에 대해 거꾸로 푼다.', 'v₀² = 2as', 'v₀ = √(2 × 7 × 10) = √140'],

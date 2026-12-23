@@ -19510,7 +19510,7 @@
     D.cur = problemInstance(UNITS[it.unitId], it.pIdx, it.seed);
     D.st = freshPs();
   }
-  const DRILL_NAME = { review: '오늘의 복습', similar: '비슷한 문제', practice: '변형 문제 연습' };
+  const DRILL_NAME = { review: '오늘의 복습', similar: '비슷한 문제', practice: '변형 문제 연습', today: '오늘의 한 문제' };
   function renderDrill() {
     if (D.done) {
       const ok = D.results.filter(r => r).length;
@@ -19546,6 +19546,7 @@
   function drillChecked(firstTryOk) {
     const it = D.items[D.i];
     D.results[D.i] = firstTryOk;
+    if (D.mode === 'today') { G.todaySolved = dayKey(); saveG(); }
     if (D.mode === 'review') { gradeReview(it.key || revKey(it.unitId, it.pIdx), firstTryOk); if (firstTryOk) G.reviewOk = (G.reviewOk || 0) + 1; }
     else { if (firstTryOk) G.practiceOk = (G.practiceOk || 0) + 1; else scheduleReview(it.unitId, it.pIdx); }
     logStudy(); saveG();
@@ -19722,7 +19723,7 @@
   // ---------- 홈 ----------
   const APP_KEY = 'suhaknori.v1.app';
   const CAT = window.CATALOG;
-  const G = Object.assign({ view: 'home', level: 'high', subject: 'physics', lastUnit: null, story: null }, (function () {
+  const G = Object.assign({ view: 'home', level: 'middle', subject: 'math', lastUnit: null, story: null, grade: null }, (function () {
     try { return JSON.parse(localStorage.getItem(APP_KEY)) || {}; } catch (e) { return {}; }
   })());
   window.__G = G;
@@ -19754,11 +19755,49 @@
         stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - pct / 100)).toFixed(1)}" transform="rotate(-90 28 28)"/>
       <text x="28" y="32.5" text-anchor="middle">${pct}%</text></svg>`;
   }
+  // 학년 선택 (첫 실행 때 한 번, 2026-12-22 사용자 결정)
+  const GRADES = [
+    { g: '초1', lv: 'elementary' }, { g: '초2', lv: 'elementary' }, { g: '초3', lv: 'elementary' },
+    { g: '초4', lv: 'elementary' }, { g: '초5', lv: 'elementary' }, { g: '초6', lv: 'elementary' },
+    { g: '중1', lv: 'middle' }, { g: '중2', lv: 'middle' }, { g: '중3', lv: 'middle' },
+    { g: '고1', lv: 'high' }, { g: '고2', lv: 'high' }, { g: '고3', lv: 'high' },
+    { g: '대학생', lv: 'university' }, { g: '대학원', lv: 'graduate' }
+  ];
+  function gradeLevel() { const x = GRADES.find(v => v.g === G.grade); return x ? x.lv : G.level; }
+  function dayKey() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  // 오늘의 한 문제: 고른 학년의 학교급 단원 가운데 날짜로 하나, 쉬운 문제(1·2단계) 하나
+  function todayProblem() {
+    const lv = gradeLevel();
+    const pool = CAT.units.filter(u => u.level === lv && isReady(u.id));
+    if (!pool.length) return null;
+    const k = dayKey();
+    let h = k; h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0;
+    const u = pool[h % pool.length], unit = UNITS[u.id];
+    const easy = unit.problems.map((p, i) => i).filter(i => (unit.problems[i].level || 1) <= 2);
+    const cands = easy.length ? easy : unit.problems.map((p, i) => i);
+    const pIdx = cands[(h >>> 8) % cands.length];
+    const seed = hasGen(unit, pIdx) ? k : null;
+    const inst = problemInstance(unit, pIdx, seed);
+    return inst ? { u, pIdx, seed, text: inst.passage ? inst.passage + ' ' + inst.text : inst.text, done: G.todaySolved === k } : null;
+  }
+  function renderGradePick() {
+    return `
+        <section class="hero grade-pick">
+          <div class="hero-kicker">처음 오셨네요</div>
+          <h1>몇 학년이에요?</h1>
+          <p class="muted">고른 학년에 맞춰 단원 목록과 오늘의 한 문제를 보여 드려요. 나중에 바꿀 수 있어요.</p>
+          <div class="grade-grid">${GRADES.map(x => `<button class="grade-btn" data-act="grade-pick" data-id="${x.g}">${x.g}</button>`).join('')}</div>
+          <button class="btn small ghost" data-act="grade-pick" data-id="skip">학부모·선생님이에요 (그냥 둘러보기)</button>
+        </section>`;
+  }
   function renderHome() {
     const levelName = CAT.levels.find(l => l.id === G.level).name;
     const subjName = CAT.subjects.find(x => x.id === G.subject).name;
     const units = CAT.units.filter(u => u.level === G.level && u.subject === G.subject);
-    const ready = CAT.units.find(u => isReady(u.id) && !(unitProgress(u.id) || {}).done) || CAT.units.find(u => isReady(u.id));
+    const glv = gradeLevel();
+    const ready = CAT.units.find(u => u.level === glv && isReady(u.id) && !(unitProgress(u.id) || {}).done)
+      || CAT.units.find(u => isReady(u.id) && !(unitProgress(u.id) || {}).done) || CAT.units.find(u => isReady(u.id));
+    const tp = todayProblem();
     const last = CAT.units.find(u => u.id === G.lastUnit) || null;
     const lp = last ? unitProgress(last.id) : null;
     const cont = last && lp
@@ -19793,8 +19832,8 @@
 
     return `
       <div class="home-top">
-        <section class="hero">
-          <div class="hero-kicker">오늘의 공부</div>
+        ${!G.grade ? renderGradePick() : `<section class="hero">
+          <div class="hero-kicker">오늘의 공부 <button class="grade-chip" data-act="grade-reset" aria-label="학년 바꾸기">${G.grade === 'skip' ? '둘러보기' : esc(G.grade)} · 바꾸기</button></div>
           <h1>공식 뒤에 숨은<br><em>이야기</em>를 풀어볼까요?</h1>
           <button class="continue" data-act="open-unit" data-id="${cont.u.id}">
             ${ring(cont.pct)}
@@ -19805,13 +19844,17 @@
             </div>
             <span class="continue-go">→</span>
           </button>
-        </section>
-        <section class="story-card">
-          <div class="kicker">오늘의 이야기</div>
-          <h3>${esc(story.title)}</h3>
-          <p>${esc(story.body)}</p>
-          <div class="formula">${K(story.tex, false)}</div>
-          <div class="story-dots">${CAT.stories.map((_, i) => `<button class="${i === si ? 'on' : ''}" data-act="story-dot" data-i="${i}" aria-label="이야기 ${i + 1}"></button>`).join('')}</div>
+        </section>`}
+        <section class="story-card today-card">
+          ${tp ? `<div class="kicker">오늘의 한 문제 <span class="today-from">${esc(tp.u.title)}</span></div>
+          <p class="today-q">${esc(tp.text)}</p>
+          <button class="btn small${tp.done ? ' ghost' : ''}" data-act="today-start">${tp.done ? '오늘 풀었어요 · 다시 풀기' : '풀어 보기'}</button>` : ''}
+          <details class="today-story"${tp ? '' : ' open'}>
+            <summary>오늘의 이야기 · ${esc(story.title)}</summary>
+            <p>${esc(story.body)}</p>
+            <div class="formula">${K(story.tex, false)}</div>
+            <div class="story-dots">${CAT.stories.map((_, i) => `<button class="${i === si ? 'on' : ''}" data-act="story-dot" data-i="${i}" aria-label="이야기 ${i + 1}"></button>`).join('')}</div>
+          </details>
         </section>
       </div>
 
@@ -19842,7 +19885,7 @@
         <section class="mini-card map" data-act="map-open" role="button" tabindex="0">
           <div class="mini-k">공식 계보 지도</div>
           <div class="mini-big">${CAT.units.length}<small>개 공식</small></div>
-          <p>중등부터 대학원까지, 공식이 어떻게 이어지는지 한눈에.</p>
+          <p>초등부터 대학원까지, 공식이 어떻게 이어지는지 한눈에.</p>
           <span class="btn small ghost">지도 열기</span>
         </section>
       </div>`;
@@ -19991,6 +20034,18 @@
       D = null; saveG(); render(); window.scrollTo(0, 0); return;
     }
     if (act === 'level') { G.level = el.dataset.id; saveG(); render(); return; }
+    if (act === 'grade-pick') {
+      const x = GRADES.find(v => v.g === el.dataset.id);
+      G.grade = x ? x.g : 'skip';
+      if (x) { G.level = x.lv; G.subject = 'math'; }
+      saveG(); render(); return;
+    }
+    if (act === 'grade-reset') { G.grade = null; saveG(); render(); window.scrollTo(0, 0); return; }
+    if (act === 'today-start') {
+      const tp = todayProblem(); if (!tp) return;
+      startDrill('today', [{ unitId: tp.u.id, pIdx: tp.pIdx, seed: tp.seed }]);
+      return;
+    }
     if (act === 'subject') { G.subject = el.dataset.id; saveG(); render(); return; }
     if (act === 'story-dot') { G.story = +el.dataset.i; saveG(); render(); return; }
     if (act === 'soon') { toast('이 단원은 곧 공개됩니다'); return; }
