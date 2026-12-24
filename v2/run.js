@@ -90,3 +90,31 @@
     addEventListener('pageshow', e => { if (e.persisted) me = open(); }); // 뒤로 가기로 돌아오면 새 기록으로 다시 그림
   };
 })();
+
+/* 화면 전체가 커지거나 작아지지 않게 한다. 아이폰 사파리는 viewport 설정만으로는 막히지 않는다 */
+(function () {
+  var stop = function (e) { if (e.cancelable) e.preventDefault(); }, opt = { passive: false };
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) { document.addEventListener(n, stop, opt); });
+  document.addEventListener('touchmove', function (e) { if (e.touches.length > 1) stop(e); }, opt);
+  document.addEventListener('dblclick', stop, opt);
+  document.addEventListener('wheel', function (e) { if (e.ctrlKey) stop(e); }, opt);
+})();
+
+/* 휴대폰은 세로로만 본다. 사파리는 웹에서 화면 방향을 잠글 수 없어서, 눕히면 안내로 덮고 세우면 보던 곳이 그대로 나온다 */
+(function () {
+  if (!document.body.hasAttribute('data-phone') || Math.min(screen.width, screen.height) >= 700 || !matchMedia('(pointer: coarse)').matches) return;
+  var so = screen.orientation, box = document.createElement('div'), app = document.getElementById('app');
+  box.setAttribute('role', 'alert');
+  box.style.cssText = 'position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;gap:16px;background:#1c2438;color:#fff;font:700 1.0625rem/1.4 "IBM Plex Sans KR",sans-serif';
+  document.body.appendChild(box);
+  /* 자판이 올라와도 헷갈리지 않게 창 크기가 아니라 기기 방향을 본다 */
+  function side() { return so && so.type ? so.type.indexOf('landscape') === 0 : Math.abs(window.orientation || 0) === 90; }
+  function turn() {
+    var on = side();
+    box.style.display = on ? 'flex' : 'none'; app.inert = on;
+    box.innerHTML = on ? '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#ffcf5c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="8" width="22" height="40" rx="5"/><path d="M27 42h4M10 38a22 22 0 0 1 0-20M10 18l-5 4M10 18l4 5"/></svg><span>휴대폰을 세로로<br>돌려 주세요</span>' : '';
+  }
+  if (so && so.addEventListener) so.addEventListener('change', turn);
+  addEventListener('orientationchange', function () { turn(); setTimeout(turn, 300); });
+  turn();
+})();
