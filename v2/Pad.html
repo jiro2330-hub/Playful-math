@@ -26,6 +26,7 @@ a{color:inherit;text-decoration:none}
 .st[data-t="night"]{--page:#12172a;--ink:#eef1f8;--sub:#a9b1c6;--line:#303853;--tint:#1c2540;--hot:#ff7a5f;--onhot:#1c1210;--deep:#262a5c;--z0:#3a3324;--z1:#1a3a46;--z2:#282d58;--z3:#48302f;--z4:#1e3d33;--math:#ff7a5f;--physics:#7fb2f0;--stats:#6fd0a3}
 .st button:focus-visible,.st a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .row::-webkit-scrollbar{display:none}
+[data-map],[data-line]{scrollbar-width:none}[data-map]::-webkit-scrollbar,[data-line]::-webkit-scrollbar{display:none}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes thud{0%{transform:scale(1.5) rotate(-16deg);opacity:0}70%{transform:scale(.95) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
 .up{animation:up .3s ease-out both}.thud{animation:thud .35s ease-out both}
@@ -101,7 +102,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size
 <script>
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { night: (() => { try { return localStorage.getItem('sn.night') === '1'; } catch (x) { return false; } })(), toast: '', sel: 'circle-area', filt: 'all', only: false, memo: false, notes: {} }; }
-  sync(id) { setTimeout(() => { try { const m = document.querySelector('[data-map]'), q = this._pos[id]; m.scrollTo(q ? { left: Math.max(0, q.x - 212), top: Math.max(0, q.y - m.clientHeight / 2 + 26) } : { left: 0, top: 0 }); const b = document.querySelector('[data-line]'), e = b.querySelector('[data-now]'); b.scrollTop += e.getBoundingClientRect().top - b.getBoundingClientRect().top - 72; } catch (x) {} }, 80); }
+  sync(id) { const go = n => { try { const m = document.querySelector('[data-map]'), b = document.querySelector('[data-line]'), e = b && b.querySelector('[data-now]'); if (!e || !this._now || !e.textContent.includes(this._now[id] || '')) { if (n < 40) requestAnimationFrame(() => go(n + 1)); return; } const q = this._pos[id]; m.scrollTo(q ? { left: Math.max(0, q.x - 212), top: Math.max(0, q.y - m.clientHeight / 2 + 26) } : { left: 0, top: 0 }); b.scrollTop += e.getBoundingClientRect().top - b.getBoundingClientRect().top - 72; } catch (x) {} }; Promise.resolve().then(() => go(0)); setTimeout(() => go(39), 0); }
   renderVals() {
     const st = this.state, set = (o) => this.setState(Object.assign({ toast: '' }, o));
     const GO = { 'circle-area': 'CityPad.html', pythagoras: 'PythPad.html', 'probability-basic': 'ChancePad.html', 'buoyancy': 'FloatPad.html', 'light-shadow': 'LightPad.html', 'chance-elem': 'MaybePad.html', 'bayes': 'CondPad.html', 'speed': 'SpeedPad.html', 'free-fall': 'FallPad.html', 'newton-second': 'ForcePad.html', 'trig-ratio': 'TriPad.html', 'conic-sections': 'ConicPad.html', 'gravitation': 'MoonPad.html', 'decimal': 'DecPad.html', 'band-pie-graph': 'PiePad.html', 'scatter-correlation': 'DotsPad.html', 'reflection-refraction': 'BendPad.html', 'doppler': 'SirenPad.html', 'matter-wave': 'WavePad.html', 'uncertainty': 'BlurPad.html', 'weight-mass': 'ScalePad.html', 'energy-conservation': 'SwingPad.html', 'general-relativity': 'WarpPad.html', 'square-root': 'RootPad.html', 'prime-factorization': 'PrimePad.html', 'discriminant': 'HitPad.html', 'remainder-theorem': 'RestPad.html' };
@@ -139,7 +140,7 @@ class Component extends DCLogic {
       cl.sort((a, b) => a.b - b.b || (a.u.sb < b.u.sb ? -1 : 1));
       cl.forEach((q, i) => { row[q.u.id] = i; pos[q.u.id] = { x: ci * CW + 20, y: TOP + i * RG }; }); cnt.push(cl.length); mr = Math.max(mr, cl.length);
     });
-    this._pos = pos;
+    this._pos = pos; this._now = { [M.id]: M.t };
     if (!this._init) { this._init = true; this.sync(st.sel); }
     const near = id => M.pre.includes(id) || (K[M.id] || []).includes(id);
     let farP = '', nearP = '';
