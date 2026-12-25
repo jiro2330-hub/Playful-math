@@ -1,4 +1,4 @@
-/* 수학놀이 v2 실행 부품. 화면 틀(#screen)의 {{ 이름 }}, sc-if, sc-for 를 채우고, 바뀐 곳만 다시 그린다. */
+/* 셈길 실행 부품. 화면 틀(#screen)의 {{ 이름 }}, sc-if, sc-for 를 채우고, 바뀐 곳만 다시 그린다. */
 (function () {
   'use strict';
   const SVG = 'http://www.w3.org/2000/svg';
