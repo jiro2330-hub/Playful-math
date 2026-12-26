@@ -118,7 +118,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size
 <script src="run.js"></script>
 <script>
 class Component extends DCLogic {
-  init(fresh) { const m = fresh ? null : this.saved(); return { sc: m && m.go ? ['s1', 's2', 's3', 's4', 's5', 's6', 'solve'][m.dn] : 'guide', dn: m ? m.dn : 0, night: (() => { try { return localStorage.getItem('sn.night') === '1'; } catch (x) { return false; } })(), a: m ? m.a : [-1, -1, -1, -1, -1, -1], det: -1, da: -1, term: false, src: false, rep: false, book: false, k1: 0, k2: 0, k3: 0, k4: 3, k5: 3, k6: 0, pi: m ? m.pi : 0, pv: '', hn: 0, ps: 0, ink: '' }; }
+  init(fresh) { const m = fresh ? null : this.saved(); return { sc: m && m.go ? ['s1', 's2', 's3', 's4', 's5', 's6', 'solve'][m.dn] : 'guide', dn: m ? m.dn : 0, night: (() => { try { return localStorage.getItem('sn.night') === '1'; } catch (x) { return false; } })(), a: m ? m.a : [-1, -1, -1, -1, -1, -1], det: -1, da: -1, term: false, src: false, rep: false, book: false, k1: 0, k2: 0, k3: 0, k4: 3, k5: 3, k6: 0, pi: m ? m.pi : 0, pv: '', hn: 0, ps: 0, ink: this.ink(m ? m.pi : 0) }; }
   constructor(p) { super(p); this.state = this.init(); }
   saved() {
     try {
@@ -128,6 +128,25 @@ class Component extends DCLogic {
       if (go) localStorage.removeItem('sn.go');
       return { dn: m.dn, a: m.a.map(v => v >= 0 && v < 3 ? v : -1), pi: m.pi >= 0 && m.pi < 10 ? m.pi : 0, go };
     } catch (x) { return null; }
+  }
+  play(k) {
+    try {
+      if (localStorage.getItem('sn.snd') === '0') return;
+    } catch (x) {}
+    try {
+      const A = window.AudioContext || window.webkitAudioContext, c = window.__sn || (window.__sn = new A());
+      const run = () => { const t = c.currentTime + 0.02; ({ ok: [[659.3, 0, 0.18, 0.12, 'sine'], [987.8, 0.09, 0.34, 0.12, 'sine']], stamp: [[150, 0, 0.16, 0.42, 'triangle'], [523.3, 0.2, 0.4, 0.1, 'sine'], [659.3, 0.3, 0.4, 0.1, 'sine'], [784, 0.4, 0.4, 0.1, 'sine'], [1046.5, 0.5, 0.7, 0.12, 'sine']] })[k].forEach(([f, s, d, v, w]) => { const o = c.createOscillator(), g = c.createGain(); o.type = w; o.frequency.setValueAtTime(f, t + s); if (w === 'triangle') o.frequency.exponentialRampToValueAtTime(55, t + s + d); g.gain.setValueAtTime(0.0001, t + s); g.gain.exponentialRampToValueAtTime(v, t + s + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(g); g.connect(c.destination); o.start(t + s); o.stop(t + s + d + 0.03); }); };
+      if (c.state === 'running') run(); else c.resume().then(run, () => {});
+    } catch (x) {}
+  }
+  ink(pi, v) {
+    try {
+      const all = JSON.parse(localStorage.getItem('sn.ink') || '{}') || {}, k = 'speed.' + pi;
+      if (v === undefined) return typeof all[k] === 'string' && /^[ML\dl. -]*$/.test(all[k]) ? all[k] : '';
+      if (v) all[k] = v.replace(/(\d+)\.\d+/g, (x, a, at, z) => z[at - 1] === 'l' ? x : a); else delete all[k];
+      localStorage.setItem('sn.ink', JSON.stringify(all));
+    } catch (x) {}
+    return '';
   }
   keep(ix) {
     const s = this.state, k = JSON.stringify([s.dn, s.a, s.pi, ix > 0]);
@@ -174,14 +193,14 @@ class Component extends DCLogic {
     return {
       theme: st.night ? 'night' : 'day', themeLabel: st.night ? '밝은 화면으로' : '어두운 화면으로', lk: (() => { let G = []; try { const g = JSON.parse(localStorage.getItem('sn.got') || '[]'); if (Array.isArray(g)) G = g; } catch (x) {} const Q = [['speed', 'SpeedPad.html', '빠르기를 재던 사람들'], ['free-fall', 'FallPad.html', '떨어지는 것을 쫓던 사람들'], ['newton-second', 'ForcePad.html', '힘의 법칙을 찾던 사람들']], k = 0, n = Q.find((q, z) => z > k && !G.includes(q[0])), m = n || Q.find((q, z) => z !== k && !G.includes(q[0])); return m ? { h: m[1], s: '떨어지는 것들의 비밀, ' + (n ? '다음 도시' : '건너뛴 도시'), t: m[2] } : { h: 'DropPad.html', s: '떨어지는 것들의 비밀, 세 도시를 모두 걸었어요', t: '여행 마무리 보기' }; })(), ckey: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } }, mout: st.mx ? 'bout' : '', mn: !!st.mn, mdim: st.mn ? '' : st.mx ? 'bdim bout' : 'bdim', mmid: st.mn ? '' : st.mx ? 'bmid bout' : 'bmid', mclose: () => { const k = st.mo; if (st.mx) return; set({ mx: true, mn: false }); this._mt = setTimeout(() => { this.setState({ mo: '', mx: false }); try { document.querySelector('[data-open="' + k + '"]').focus({ preventScroll: true }); } catch (x) {} }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420); }, mkey: e => { if (e.key === 'Escape') { e.stopPropagation(); document.querySelector('[data-book] [data-close]').click(); } }, moK0: st.mo === 'K0', opK0: () => { clearTimeout(this._mt); set({ mo: 'K0', mx: false, mn: !!st.mo }); setTimeout(() => { try { document.querySelector('[data-book] [data-close]').focus({ preventScroll: true }); } catch (x) {} }, 60); }, moK1: st.mo === 'K1', opK1: () => { clearTimeout(this._mt); set({ mo: 'K1', mx: false, mn: !!st.mo }); setTimeout(() => { try { document.querySelector('[data-book] [data-close]').focus({ preventScroll: true }); } catch (x) {} }, 60); }, moK2: st.mo === 'K2', opK2: () => { clearTimeout(this._mt); set({ mo: 'K2', mx: false, mn: !!st.mo }); setTimeout(() => { try { document.querySelector('[data-book] [data-close]').focus({ preventScroll: true }); } catch (x) {} }, 60); }, flip: () => { try { localStorage.setItem('sn.night', st.night ? '0' : '1'); } catch (x) {} set({ night: !st.night }); },
       guide: vis('guide'), s1: vis('s1'), s2: vis('s2'), s3: vis('s3'), s4: vis('s4'), s5: vis('s5'), s6: vis('s6'), solve: vis('solve'), done: vis('done'), det: st.det >= 0, isStop,
-      back: () => go(O[Math.max(ix - 1, 0)]), next: () => { if (ix === 7) { try { const g = JSON.parse(localStorage.getItem('sn.got') || '[]'); if (!g.includes('speed')) g.push('speed'); localStorage.setItem('sn.got', JSON.stringify(g)); localStorage.setItem('sn.new', 'speed'); } catch (x) {} } set({ dn: Math.max(done, ix) }); go(O[ix + 1]); }, nextL: ix === 6 ? '문제 풀러 가기' : '다음 정류장으로',
+      back: () => go(O[Math.max(ix - 1, 0)]), next: () => { if (ix === 7) { this.play('stamp'); try { const g = JSON.parse(localStorage.getItem('sn.got') || '[]'); if (!g.includes('speed')) g.push('speed'); localStorage.setItem('sn.got', JSON.stringify(g)); localStorage.setItem('sn.new', 'speed'); } catch (x) {} } set({ dn: Math.max(done, ix) }); go(O[ix + 1]); }, nextL: ix === 6 ? '문제 풀러 가기' : '다음 정류장으로',
       dots: [1, 2, 3, 4, 5, 6, 7].map(k => ({ w: k === ix ? 24 : 8, o: k <= ix ? 1 : 0.3 })), dotAlt: '일곱 정류장 중 ' + ix + '번째',
       stops: SQ.map(([w, t2], k) => ({ w, t: t2, n: k < done ? '✓' : k + 1, go: () => go(O[k + 1]), bd: k <= done ? 'var(--hot)' : 'var(--sub)', bg: k < done ? 'var(--hot)' : 'var(--page)', ink: k < done ? 'var(--onhot)' : k === done ? 'var(--hot)' : 'var(--sub)', lt: k ? '0' : '32px', lb: k === 6 ? 'calc(100% - 32px)' : '0' })),
       start: () => { if (done < 7) return go(O[done + 1]); this.setState(Object.assign(this.init(true), { sc: 's1' })); this.top(); }, startL: done > 6 ? '처음부터 다시 걷기' : done > 5 ? '문제 ' + (st.pi + 1) + '번부터 이어서 가기' : done ? '정류장 ' + (done + 1) + '부터 이어서 가기' : '첫 정류장으로',
       pres: DT.map((d, k) => ({ t: d.t, go: goD(k) })),
       story: C.s, hasTerm: !!C.term, termN: C.term ? C.term[0] : '', termH: C.term ? C.term[1] : '', termM: C.term ? C.term[2] : '', termOn: st.term, tTerm: () => set({ term: !st.term }),
       hasDet: C.d != null, detL: C.dl || '', goDet: goD(C.d || 0), src: C.src, srcOn: st.src, tSrc: () => set({ src: !st.src, rep: false }), repOn: st.rep, report: () => set({ rep: !st.rep, src: false }),
-      q: C.q, opts: mk(C.o, C.a, an, j => { const a = st.a.slice(); a[i] = j; set(Object.assign({ a }, j !== C.a ? {} : [{ k1: 2 }, { k2: 1 }, { k3: 1 }, { k4: 1 }, { k5: 0 }, { k6: 1 }][i])); }), msg: an < 0 ? '' : C.o[an][1], ok, notOk: !ok,
+      q: C.q, opts: mk(C.o, C.a, an, j => { if (j === C.a && !ok) this.play('ok'); const a = st.a.slice(); a[i] = j; set(Object.assign({ a }, j !== C.a ? {} : [{ k1: 2 }, { k2: 1 }, { k3: 1 }, { k4: 1 }, { k5: 0 }, { k6: 1 }][i])); }), msg: an < 0 ? '' : C.o[an][1], ok, notOk: !ok,
       si: i + 1, line: LINE[i], seal: ['알았다!', '노트에\n쏙', '딱\n맞아!', '바로\n그거!', '번쩍!', '멋진\n발견', '잘\n찾았다', '한 줄\n추가'][(i + 5) % 8], live: ['가 ' + (Z[0] / Z[1]) + '리, 나 ' + (Z[2] / Z[3]) + '리 (1시간에)', KN + '노트 = 시속 ' + F(KN * 1.852) + ' km', ['가까울 때', '중간일 때', '멀 때'][st.k3] + ', 빛이 오는 길이 달라요', '10 km를 ' + M4 + '분에, 시속 ' + A4 + ' km', '이 구간 1초에 ' + F(SP[st.k5]) + ' m', '갈 때 60, 올 때 ' + V6 + ', 평균 ' + A6][i],
       bookOn: st.book, tBook: () => set({ book: !st.book }), prev: LINE.slice(0, i).map(t2 => ({ t: t2 })), noPrev: i === 0, chev: st.book ? 'M6 9l6 6 6-6' : 'M6 15l6-6 6 6', book: LINE.map((t2, k) => ({ t: t2, w: k === 0 ? 700 : 400 })),
       zc: ['같은 시간', '같은 거리', '둘 다 달라'].map((t2, k) => ({ t: t2, pick: () => set({ k1: k }), ...chip(k === st.k1) })), zt, z1: bar(Z[0], 358), z2: bar(Z[2], 420), zl1: '가: ' + Z[1] + '시간에 ' + Z[0] + '리', zl2: '나: ' + Z[3] + '시간에 ' + Z[2] + '리',
@@ -191,15 +210,15 @@ class Component extends DCLogic {
       bc: ['~20', '~40', '~60', '~80', '~100'].map((t2, k) => ({ t: t2, pick: () => set({ k5: k }), ...chip(k === st.k5) })), bb: SP.map((v, k) => ({ p: 'M' + (28 + k * 68) + ' 452v' + F(-v * 18) + 'h60v' + F(v * 18) + 'z', f: k === st.k5 ? '#ffcf5c' : '#5c86c4' })), bbT: (st.k5 * 20) + '~' + (st.k5 * 20 + 20) + ' m, 1초에 ' + F(SP[st.k5]) + ' m',
       tc: ['60', '40', '30', '20'].map((t2, k) => ({ t: t2, pick: () => set({ k6: k }), ...chip(k === st.k6) })), bk: 'M114 336h' + F(80 * T6) + 'v32h' + F(-80 * T6) + 'z', bkT: T6 + '시간', tvT: '평균 시속 ' + A6 + ' km', tvS: '올 때 시속 ' + V6 + ' km로 오면',
       pNum: !pp[5], pCho: !!pp[5], pch: (pp[5] || []).map((t2, k) => { const on = st.pv === '' + k; return { t: t2, pick: () => { set({ pv: '' + k, ps: k === pp[1] ? 1 : 2 }); this.see(); }, bd: on ? (k === pp[1] ? 'var(--ink)' : 'var(--hot)') : 'var(--line)', bg: on && k === pp[1] ? 'var(--good)' : 'transparent' }; }),
-      dT: D.t, dS: D.s, dQ: D.q, dA: st.det === 0, dB: st.det === 1, dO: mk(D.o, D.a, st.da, j => set({ da: j })), dM: st.da < 0 ? '' : D.o[st.da][1], detBack: () => { set({ det: -1 }); this.top(); },
+      dT: D.t, dS: D.s, dQ: D.q, dA: st.det === 0, dB: st.det === 1, dO: mk(D.o, D.a, st.da, j => { if (j === D.a && st.da !== j) this.play('ok'); set({ da: j }); }), dM: st.da < 0 ? '' : D.o[st.da][1], detBack: () => { set({ det: -1 }); this.top(); },
       pn: st.pi + 1, pt: pp[0], pu: pp[2], pv: st.pv, pType: e => set({ pv: e && e.target ? e.target.value : '', ps: 0 }), pbd: st.ps === 1 ? 'var(--stats)' : st.ps === 2 ? 'var(--hot)' : 'var(--ink)',
-      pCheck: () => { const w = st.pv.replace(/\s/g, '').replace(/[−–—－]/g, '-'), v = parseFloat(/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(w) ? w.replace(/,/g, '') : w.replace(',', '.')); if (isNaN(v)) return set({ ps: 3 }); set({ ps: Math.abs(v - pp[1]) < 0.011 ? 1 : 2 }); this.see(); }, pm: ['', '맞아요.', hn > 2 ? '아직이에요. 풀이를 보고 다시 적어 볼까요?' : hn ? '아직이에요. 힌트를 더 볼까요?' : '아직이에요. 힌트를 볼까요?', '숫자로 답을 적어 주세요.'][st.ps], pHint: () => { set({ hn: hn + 1, ps: st.ps === 1 ? 1 : 0 }); this.see(); }, pOpen: st.ps !== 1 && hn < 3, hnL: ['힌트 보기', '힌트 더 보기', '풀이 보기'][hn] || '', hnA: hn > 0, hnB: hn > 1, hnS: hn > 2 || st.ps === 1, hnT1: pp[3], hnT2: pp[6], hnT3: pp[4], pMore: st.pi < 9, pNext: () => set({ pi: st.pi + 1, pv: '', hn: 0, ps: 0, ink: '' }),
+      pCheck: () => { const w = st.pv.replace(/\s/g, '').replace(/[−–—－]/g, '-'), v = parseFloat(/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(w) ? w.replace(/,/g, '') : w.replace(',', '.')); if (isNaN(v)) return set({ ps: 3 }); const good = Math.abs(v - pp[1]) < 0.011; if (good && st.ps !== 1) this.play('ok'); set({ ps: good ? 1 : 2 }); this.see(); }, pm: ['', '맞아요.', hn > 2 ? '아직이에요. 풀이를 보고 다시 적어 볼까요?' : hn ? '아직이에요. 힌트를 더 볼까요?' : '아직이에요. 힌트를 볼까요?', '숫자로 답을 적어 주세요.'][st.ps], pHint: () => { set({ hn: hn + 1, ps: st.ps === 1 ? 1 : 0 }); this.see(); }, pOpen: st.ps !== 1 && hn < 3, hnL: ['힌트 보기', '힌트 더 보기', '풀이 보기'][hn] || '', hnA: hn > 0, hnB: hn > 1, hnS: hn > 2 || st.ps === 1, hnT1: pp[3], hnT2: pp[6], hnT3: pp[4], pMore: st.pi < 9, pNext: () => set({ pi: st.pi + 1, pv: '', hn: 0, ps: 0, ink: this.ink(st.pi + 1) }),
       again: () => { this.setState(this.init(true)); this.top(); },
       hasRail: isStop || inS2, rail: NM.map((t2, k) => { const c = k + 1 === ix, d = k < done; return { t: t2, n: d && !c ? '✓' : k + 1, cur: c ? 'step' : 'false', go: () => go(O[k + 1]), l: k ? '0' : '50%', r: k < 6 ? '0' : '50%', w: c ? 700 : 400, tc: c ? 'var(--ink)' : 'var(--sub)', bd: c || d ? 'var(--hot)' : 'var(--line)', bg: c ? 'var(--hot)' : 'var(--page)', ink: c ? 'var(--onhot)' : d ? 'var(--hot)' : 'var(--sub)' }; }),
       hasNote: isStop || inS2, okNote: isStop && ok,
       notes: LINE.map((t2, k) => { const all = inS2 || k < i || (k < done && k !== i), cur = isStop && k === i; return { n: k + 1, t: cur ? (ok ? t2 : LIVE[i]) : all ? t2 : '아직 비어 있어요', w: cur ? 700 : 400, c: cur ? 'var(--ink)' : all ? 'var(--ink)' : 'var(--sub)' }; }),
-      inkD: st.ink || 'M0 0', inkNo: !st.ink, inkYes: !!st.ink, penClear: () => set({ ink: '' }),
-      penDown: e => { this._p = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} const q = pt(e); set({ ink: st.ink + 'M' + q + 'l0.1 0' }); }, penMove: e => { if (!this._p) return; const q = pt(e); this.setState(s => ({ ink: s.ink + 'L' + q })); }, penUp: () => { this._p = false; }
+      inkD: st.ink || 'M0 0', inkNo: !st.ink, inkYes: !!st.ink, penClear: () => { this.ink(st.pi, ''); set({ ink: '' }); },
+      penDown: e => { this._p = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} const q = pt(e); set({ ink: st.ink + 'M' + q + 'l0.1 0' }); }, penMove: e => { if (!this._p) return; const q = pt(e); this.setState(s => ({ ink: s.ink + 'L' + q })); }, penUp: () => { if (!this._p) return; this._p = false; setTimeout(() => this.ink(this.state.pi, this.state.ink), 0); }
     };
   }
 }

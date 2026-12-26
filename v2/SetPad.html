@@ -78,11 +78,21 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size
 <script src="run.js"></script>
 <script>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { night: (() => { try { return localStorage.getItem('sn.night') === '1'; } catch (x) { return false; } })(), toast: '', v: 'main', fs: (() => { try { return Math.min(2, Math.max(0, +localStorage.getItem('sn.fs') || 0)); } catch (x) { return 0; } })(), snd: true, er: false, k: -1, wh: '', tx: '', sent: false, msg: '' }; }
+  constructor(p) { super(p); this.state = { night: (() => { try { return localStorage.getItem('sn.night') === '1'; } catch (x) { return false; } })(), toast: '', v: 'main', fs: (() => { try { return Math.min(2, Math.max(0, +localStorage.getItem('sn.fs') || 0)); } catch (x) { return 0; } })(), snd: (() => { try { return localStorage.getItem('sn.snd') !== '0'; } catch (x) { return true; } })(), er: false, k: -1, wh: '', tx: '', sent: false, msg: '' }; }
   to(sel) { setTimeout(() => { try { const b = document.querySelector('[data-scroll]'), e = sel && document.querySelector(sel); b.scrollTop = e ? b.scrollTop + e.getBoundingClientRect().top - b.getBoundingClientRect().top - 24 : 0; } catch (x) {} }, 60); }
   // 기록 옮기기: 파일 하나로 내보내고, 불러올 때는 지우지 않고 합친다
+  play(k) {
+    try {
+      if (localStorage.getItem('sn.snd') === '0') return;
+    } catch (x) {}
+    try {
+      const A = window.AudioContext || window.webkitAudioContext, c = window.__sn || (window.__sn = new A());
+      const run = () => { const t = c.currentTime + 0.02; ({ ok: [[659.3, 0, 0.18, 0.12, 'sine'], [987.8, 0.09, 0.34, 0.12, 'sine']], stamp: [[150, 0, 0.16, 0.42, 'triangle'], [523.3, 0.2, 0.4, 0.1, 'sine'], [659.3, 0.3, 0.4, 0.1, 'sine'], [784, 0.4, 0.4, 0.1, 'sine'], [1046.5, 0.5, 0.7, 0.12, 'sine']] })[k].forEach(([f, s, d, v, w]) => { const o = c.createOscillator(), g = c.createGain(); o.type = w; o.frequency.setValueAtTime(f, t + s); if (w === 'triangle') o.frequency.exponentialRampToValueAtTime(55, t + s + d); g.gain.setValueAtTime(0.0001, t + s); g.gain.exponentialRampToValueAtTime(v, t + s + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(g); g.connect(c.destination); o.start(t + s); o.stop(t + s + d + 0.03); }); };
+      if (c.state === 'running') run(); else c.resume().then(run, () => {});
+    } catch (x) {}
+  }
   clean(d) {
-    const U = 'circle-area pythagoras probability-basic buoyancy light-shadow chance-elem bayes speed free-fall newton-second trig-ratio conic-sections gravitation decimal band-pie-graph scatter-correlation reflection-refraction doppler matter-wave uncertainty weight-mass energy-conservation general-relativity square-root prime-factorization discriminant remainder-theorem'.split(' '), got = [], at = {}, now = Date.now(), A = d && d.at;
+    const U = 'circle-area pythagoras probability-basic buoyancy light-shadow chance-elem bayes speed free-fall newton-second trig-ratio conic-sections gravitation decimal band-pie-graph scatter-correlation reflection-refraction doppler matter-wave uncertainty weight-mass energy-conservation general-relativity square-root prime-factorization discriminant remainder-theorem polygon-circle solid-volume integral multiplication division fraction-basic ratio-percent angles magnet circuit heat-elem sound motion-elem place-value add-sub divisor-multiple fraction-add area-polygon measurement-units fraction-mult proportion-elem volume-cuboid plane-moves shapes-classify congruence-symmetry solids cube-stacking order-of-operations pattern-correspondence rounding weight-lever float-sink air-elem electromagnet pendulum-elem lens energy-forms data-sort graphs-elem average counting-elem integers algebraic-expr linear-equation coordinate direct-inverse linear-function inequality simultaneous repeating-decimal exponent-laws multiplication-formula factorization quadratic-equation quadratic-function constructions parallel-angles congruence-conditions triangle-properties quadrilaterals similarity inscribed-angle counting-basic frequency statistics-basic box-plot elastic-friction force-balance newton-laws work-energy simple-machines pressure heat heat-transfer wave-basic color-light static-electricity ohm electric-power motor-principle line-equation circle-equation transformations complex-number sets-logic quadratic-inequality function-composition rational-function exponential log-function sequence math-induction limit function-limit derivative derivative-application trig-function trig-addition sine-cosine-law differentiation-rules natural-e integral-application vector space-coordinates'.split(' '), got = [], at = {}, now = Date.now(), A = d && d.at;
     if (d && Array.isArray(d.got)) d.got.forEach(u => { if (U.includes(u) && !got.includes(u)) got.push(u); });
     if (A && typeof A === 'object') U.forEach(u => {
       const m = Object.prototype.hasOwnProperty.call(A, u) && A[u];
@@ -128,7 +138,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const st = this.state, set = (o) => this.setState(Object.assign({ toast: '' }, o));
-    const soon = (t) => () => set({ toast: t + ' 도시는 아직 준비 중이에요. 지금은 여행 화면에 있는 스물일곱 도시만 갈 수 있어요.' });
+    const soon = (t) => () => set({ toast: t + ' 도시는 아직 준비 중이에요. 지금은 여행 화면에 있는 백서른하나 도시만 갈 수 있어요.' });
     const go = v => () => { set({ v, msg: '', er: false, sent: false }); this.to(); };
     return {
       theme: st.night ? 'night' : 'day', themeLabel: st.night ? '밝은 화면으로' : '어두운 화면으로', flip: () => { try { localStorage.setItem('sn.night', st.night ? '0' : '1'); } catch (x) {} set({ night: !st.night }); }, toast: st.toast,
@@ -136,10 +146,10 @@ class Component extends DCLogic {
       title: { main: '설정', move: '다른 기기로 옮기기', erase: '기록 지우기', rep: '이상한 내용 알려 주기', cred: '그림 출처' }[st.v],
       vMain: st.v === 'main', sub: st.v !== 'main', vMove: st.v === 'move', vErase: st.v === 'erase', vRep: st.v === 'rep', vCred: st.v === 'cred',
       goMain: go('main'), goMove: go('move'), goErase: go('erase'), goRep: go('rep'), goCred: go('cred'),
-      night: st.night, nX: st.night ? 24 : 4, nB: st.night ? 'var(--hot)' : 'var(--sub)', snd: st.snd, tSnd: () => set({ snd: !st.snd }), sX: st.snd ? 24 : 4, sB: st.snd ? 'var(--hot)' : 'var(--sub)',
+      night: st.night, nX: st.night ? 24 : 4, nB: st.night ? 'var(--hot)' : 'var(--sub)', snd: st.snd, tSnd: () => { try { localStorage.setItem('sn.snd', st.snd ? '0' : '1'); } catch (x) {} set({ snd: !st.snd }); if (!st.snd) this.play('ok'); }, sX: st.snd ? 24 : 4, sB: st.snd ? 'var(--hot)' : 'var(--sub)',
       sizes: ['보통', '크게', '아주 크게'].map((t, i) => ({ t, on: st.fs === i, pick: () => { try { localStorage.setItem('sn.fs', String(i)); document.documentElement.dataset.fs = i; } catch (x) {} set({ fs: i }); }, bg: st.fs === i ? 'var(--ink)' : 'transparent', ink: st.fs === i ? 'var(--page)' : 'var(--ink)' })), fs: ['1.0625rem', '1.25rem', '1.4375rem'][st.fs],
       msg: st.msg, mk: () => this.pack(), rd: () => this.unpack(),
-      eAsk: !st.er, eDone: st.er, doErase: () => { try { localStorage.removeItem('sn.got'); ['sn.new', 'sn.at', 'sn.go'].forEach(k => localStorage.removeItem(k)); } catch (x) {} set({ er: true }); },
+      eAsk: !st.er, eDone: st.er, doErase: () => { try { localStorage.removeItem('sn.got'); ['sn.new', 'sn.at', 'sn.go', 'sn.ink'].forEach(k => localStorage.removeItem(k)); } catch (x) {} set({ er: true }); },
       kinds: ['사실이 달라요', '정답이 틀려요', '글자가 틀려요', '그림이 이상해요'].map((t, i) => ({ t, on: st.k === i, pick: () => set({ k: i, msg: '' }), bd: st.k === i ? 'var(--ink)' : 'var(--line)', bg: st.k === i ? 'var(--ink)' : 'transparent', ink: st.k === i ? 'var(--page)' : 'var(--ink)' })),
       wh: st.wh, tx: st.tx, tWh: e => set({ wh: e.target.value }), tTx: e => set({ tx: e.target.value }), rAsk: !st.sent, rDone: st.sent,
       send: () => { if (st.k < 0 && !st.tx.trim()) return set({ msg: '무엇이 이상했는지 하나만 골라 주세요.' }); set({ sent: true }); this.to(); }
